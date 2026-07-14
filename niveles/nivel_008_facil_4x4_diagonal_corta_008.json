@@ -1,0 +1,142 @@
+{
+  "board_size": {
+    "height": 4,
+    "width": 4
+  },
+  "coordinate_system": {
+    "orientation": "y=3 arriba, y=0 abajo",
+    "x_values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "y_values": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "difficulty": "facil",
+  "initial_position": {
+    "black": [
+      {
+        "id": "BK",
+        "name": "Rey negro",
+        "piece": "king",
+        "position": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      {
+        "id": "BQ",
+        "name": "Dama negra",
+        "piece": "queen",
+        "position": {
+          "x": 3,
+          "y": 2
+        }
+      }
+    ],
+    "white": [
+      {
+        "id": "WK",
+        "name": "Rey blanco",
+        "piece": "king",
+        "position": {
+          "x": 0,
+          "y": 3
+        }
+      }
+    ]
+  },
+  "level_id": "nivel_008_facil_4x4_diagonal_corta_008",
+  "rules": {
+    "castling": false,
+    "continue_after_wrong_move": true,
+    "en_passant": false,
+    "lose_condition": "Si el jugador no cumple el objetivo exacto dentro del limite, pierde.",
+    "max_black_moves": 1,
+    "max_player_moves": 1,
+    "objective": "Dar jaque mate en exactamente 1 movimiento del jugador.",
+    "promotion": false,
+    "side_to_move": "black",
+    "wrong_move_behavior": "El rival responde con defensa maxima usando respuestas blindadas o motor defensivo."
+  },
+  "title": "Diagonal mate 008",
+  "ai_generated_responses": [],
+  "hint_route": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "description": "BQ 3,2 -> 0,2 da mate: la dama corta la columna y el rey negro cubre la captura.",
+      "from": {
+        "x": 3,
+        "y": 2
+      },
+      "hint": "Mueve BQ 3,2 -> 0,2 para cerrar la esquina del rey blanco.",
+      "notation": "1. BQ 3,2 -> 0,2#",
+      "player_move": 1,
+      "piece": "queen",
+      "piece_id": "BQ",
+      "side": "black",
+      "to": {
+        "x": 0,
+        "y": 2
+      }
+    }
+  ],
+  "main_line": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "description": "BQ 3,2 -> 0,2 da mate: la dama corta la columna y el rey negro cubre la captura.",
+      "from": {
+        "x": 3,
+        "y": 2
+      },
+      "hint": "Mueve BQ 3,2 -> 0,2 para cerrar la esquina del rey blanco.",
+      "notation": "1. BQ 3,2 -> 0,2#",
+      "player_move": 1,
+      "piece": "queen",
+      "piece_id": "BQ",
+      "side": "black",
+      "to": {
+        "x": 0,
+        "y": 2
+      }
+    }
+  ],
+  "winning_moves_only": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "from": {
+        "x": 3,
+        "y": 2
+      },
+      "player_move": 1,
+      "piece": "queen",
+      "piece_id": "BQ",
+      "side": "black",
+      "to": {
+        "x": 0,
+        "y": 2
+      }
+    }
+  ],
+  "export_metadata": {
+    "catalog_order": 75,
+    "generated_by": "tools/generate-pocket-level-pack.js",
+    "generated_pack": "pack_30_curva_inicial",
+    "saved_at": "2026-06-02T23:21:24.471Z",
+    "verified": true,
+    "curve_reordered_at": "2026-06-16T04:52:17.914Z",
+    "curve_reordered_pattern": "opener_ffmd_then_hard_with_relief"
+  }
+}

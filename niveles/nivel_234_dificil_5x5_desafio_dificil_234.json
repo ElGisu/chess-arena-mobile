@@ -1,0 +1,907 @@
+{
+  "board_size": {
+    "height": 5,
+    "width": 5
+  },
+  "coordinate_system": {
+    "orientation": "y=4 arriba, y=0 abajo",
+    "x_values": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "y_values": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "difficulty": "dificil",
+  "initial_position": {
+    "black": [
+      {
+        "id": "BK",
+        "name": "Rey negro",
+        "piece": "king",
+        "position": {
+          "x": 4,
+          "y": 0
+        }
+      },
+      {
+        "id": "BN",
+        "name": "Caballo negro",
+        "piece": "knight",
+        "position": {
+          "x": 1,
+          "y": 4
+        }
+      },
+      {
+        "id": "BR",
+        "name": "Torre negra",
+        "piece": "rook",
+        "position": {
+          "x": 4,
+          "y": 4
+        }
+      },
+      {
+        "id": "BN2",
+        "name": "Caballo negro",
+        "piece": "knight",
+        "position": {
+          "x": 1,
+          "y": 3
+        }
+      },
+      {
+        "id": "BB",
+        "name": "Alfil negro",
+        "piece": "bishop",
+        "position": {
+          "x": 3,
+          "y": 0
+        }
+      }
+    ],
+    "white": [
+      {
+        "id": "WK",
+        "name": "Rey blanco",
+        "piece": "king",
+        "position": {
+          "x": 4,
+          "y": 2
+        }
+      },
+      {
+        "id": "WP",
+        "name": "Peon blanco",
+        "piece": "pawn",
+        "position": {
+          "x": 2,
+          "y": 1
+        }
+      },
+      {
+        "id": "WP2",
+        "name": "Peon blanco",
+        "piece": "pawn",
+        "position": {
+          "x": 0,
+          "y": 1
+        }
+      },
+      {
+        "id": "WQ",
+        "name": "Dama blanca",
+        "piece": "queen",
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "WN",
+        "name": "Caballo blanco",
+        "piece": "knight",
+        "position": {
+          "x": 3,
+          "y": 4
+        }
+      },
+      {
+        "id": "WR",
+        "name": "Torre blanca",
+        "piece": "rook",
+        "position": {
+          "x": 4,
+          "y": 3
+        }
+      }
+    ]
+  },
+  "level_id": "nivel_234_dificil_5x5_desafio_dificil_234",
+  "rules": {
+    "castling": false,
+    "continue_after_wrong_move": true,
+    "en_passant": false,
+    "lose_condition": "Si el jugador no cumple el objetivo exacto dentro del limite, pierde.",
+    "max_player_moves": 3,
+    "max_white_moves": 3,
+    "objective": "Dar jaque mate en exactamente 3 movimientos de blancas.",
+    "promotion": false,
+    "side_to_move": "white",
+    "wrong_move_behavior": "El rival responde con defensa maxima usando respuestas blindadas o motor defensivo."
+  },
+  "title": "Desafio dificil 234",
+  "ai_generated_responses": [
+    {
+      "capture": "WR",
+      "check": true,
+      "checkmate": false,
+      "description": "BR 4,4 -> 4,3 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 4,
+        "y": 4
+      },
+      "generated_at": "2026-06-02T23:32:09.159Z",
+      "mode": "max_power_minimax",
+      "notation": "... BR 4,4 -> 4,3",
+      "player_still_forces_mate": false,
+      "piece": "rook",
+      "piece_id": "BR",
+      "position_key": "BB:black:bishop@3,0|BK:black:king@4,0|BN:black:knight@1,4|BR:black:rook@4,4|WK:white:king@4,2|WN:white:knight@1,3|WP2:white:pawn@0,1|WP:white:pawn@2,1|WQ:white:queen@0,0|WR:white:rook@4,3",
+      "reason": "Defensa que castiga la jugada del jugador.",
+      "score": 1020560,
+      "searched_legal_responses": 6,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 4,
+        "y": 3
+      }
+    },
+    {
+      "capture": null,
+      "check": false,
+      "checkmate": false,
+      "description": "BN 1,4 -> 3,3 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": 1,
+      "from": {
+        "x": 1,
+        "y": 4
+      },
+      "generated_at": "2026-06-02T23:32:08.459Z",
+      "mode": "max_power_minimax",
+      "notation": "... BN 1,4 -> 3,3",
+      "player_still_forces_mate": true,
+      "piece": "knight",
+      "piece_id": "BN",
+      "position_key": "BB:black:bishop@3,0|BK:black:king@4,0|BN:black:knight@1,4|WK:white:king@4,2|WP2:white:pawn@0,1|WP:white:pawn@2,1|WQ:white:queen@0,0|WR:white:rook@3,4",
+      "reason": "Defensa que alarga mas el mate forzado.",
+      "score": -974000,
+      "searched_legal_responses": 3,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 2,
+        "player_mates": 1
+      },
+      "to": {
+        "x": 3,
+        "y": 3
+      }
+    },
+    {
+      "capture": "WR",
+      "check": true,
+      "checkmate": false,
+      "description": "BR 4,4 -> 4,3 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 4,
+        "y": 4
+      },
+      "generated_at": "2026-06-02T23:32:09.102Z",
+      "mode": "max_power_minimax",
+      "notation": "... BR 4,4 -> 4,3",
+      "player_still_forces_mate": false,
+      "piece": "rook",
+      "piece_id": "BR",
+      "position_key": "BB:black:bishop@3,0|BK:black:king@4,0|BN2:black:knight@1,3|BN:black:knight@1,4|BR:black:rook@4,4|WK:white:king@4,2|WN:white:knight@2,2|WP2:white:pawn@0,1|WP:white:pawn@2,1|WQ:white:queen@0,0|WR:white:rook@4,3",
+      "reason": "Defensa que castiga la jugada del jugador.",
+      "score": 1024800,
+      "searched_legal_responses": 10,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 4,
+        "y": 3
+      }
+    },
+    {
+      "capture": "WR",
+      "check": true,
+      "checkmate": false,
+      "description": "BR 4,4 -> 4,3 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 4,
+        "y": 4
+      },
+      "generated_at": "2026-06-02T23:32:08.651Z",
+      "mode": "max_power_minimax",
+      "notation": "... BR 4,4 -> 4,3",
+      "player_still_forces_mate": false,
+      "piece": "rook",
+      "piece_id": "BR",
+      "position_key": "BB:black:bishop@3,0|BK:black:king@4,0|BN2:black:knight@1,3|BN:black:knight@1,4|BR:black:rook@4,4|WK:white:king@4,2|WN:white:knight@3,4|WP2:white:pawn@0,1|WP:white:pawn@2,1|WQ:white:queen@1,0|WR:white:rook@4,3",
+      "reason": "Defensa que castiga la jugada del jugador.",
+      "score": 1024800,
+      "searched_legal_responses": 9,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 4,
+        "y": 3
+      }
+    },
+    {
+      "capture": "WR",
+      "check": true,
+      "checkmate": false,
+      "description": "BR 4,4 -> 4,3 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 4,
+        "y": 4
+      },
+      "generated_at": "2026-06-02T23:32:08.849Z",
+      "mode": "max_power_minimax",
+      "notation": "... BR 4,4 -> 4,3",
+      "player_still_forces_mate": false,
+      "piece": "rook",
+      "piece_id": "BR",
+      "position_key": "BB:black:bishop@3,0|BK:black:king@4,0|BN2:black:knight@1,3|BN:black:knight@1,4|BR:black:rook@4,4|WK:white:king@4,2|WN:white:knight@3,4|WP2:white:pawn@0,1|WP:white:pawn@2,1|WQ:white:queen@1,1|WR:white:rook@4,3",
+      "reason": "Defensa que castiga la jugada del jugador.",
+      "score": 1026600,
+      "searched_legal_responses": 11,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 4,
+        "y": 3
+      }
+    },
+    {
+      "capture": "WR",
+      "check": true,
+      "checkmate": false,
+      "description": "BR 4,4 -> 4,3 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 4,
+        "y": 4
+      },
+      "generated_at": "2026-06-02T23:32:08.713Z",
+      "mode": "max_power_minimax",
+      "notation": "... BR 4,4 -> 4,3",
+      "player_still_forces_mate": false,
+      "piece": "rook",
+      "piece_id": "BR",
+      "position_key": "BB:black:bishop@3,0|BK:black:king@4,0|BN2:black:knight@1,3|BN:black:knight@1,4|BR:black:rook@4,4|WK:white:king@4,2|WN:white:knight@3,4|WP2:white:pawn@0,1|WP:white:pawn@2,1|WQ:white:queen@2,0|WR:white:rook@4,3",
+      "reason": "Defensa que castiga la jugada del jugador.",
+      "score": 1024800,
+      "searched_legal_responses": 9,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 4,
+        "y": 3
+      }
+    },
+    {
+      "capture": "WQ",
+      "check": false,
+      "checkmate": false,
+      "description": "BN 1,4 -> 2,2 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 1,
+        "y": 4
+      },
+      "generated_at": "2026-06-02T23:32:08.852Z",
+      "mode": "max_power_minimax",
+      "notation": "... BN 1,4 -> 2,2",
+      "player_still_forces_mate": false,
+      "piece": "knight",
+      "piece_id": "BN",
+      "position_key": "BB:black:bishop@3,0|BK:black:king@4,0|BN2:black:knight@1,3|BN:black:knight@1,4|BR:black:rook@4,4|WK:white:king@4,2|WN:white:knight@3,4|WP2:white:pawn@0,1|WP:white:pawn@2,1|WQ:white:queen@2,2|WR:white:rook@4,3",
+      "reason": "Defensa que castiga la jugada del jugador.",
+      "score": 1032000,
+      "searched_legal_responses": 1,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 1,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "capture": "WQ",
+      "check": false,
+      "checkmate": false,
+      "description": "BN 1,4 -> 3,3 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 1,
+        "y": 4
+      },
+      "generated_at": "2026-06-02T23:32:08.963Z",
+      "mode": "max_power_minimax",
+      "notation": "... BN 1,4 -> 3,3",
+      "player_still_forces_mate": false,
+      "piece": "knight",
+      "piece_id": "BN",
+      "position_key": "BB:black:bishop@3,0|BK:black:king@4,0|BN2:black:knight@1,3|BN:black:knight@1,4|BR:black:rook@4,4|WK:white:king@4,2|WN:white:knight@3,4|WP2:white:pawn@0,1|WP:white:pawn@2,1|WQ:white:queen@3,3|WR:white:rook@4,3",
+      "reason": "Defensa que castiga la jugada del jugador.",
+      "score": 1032000,
+      "searched_legal_responses": 11,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 1,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 3,
+        "y": 3
+      }
+    },
+    {
+      "capture": "WR",
+      "check": true,
+      "checkmate": false,
+      "description": "BR 4,4 -> 4,3 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 4,
+        "y": 4
+      },
+      "generated_at": "2026-06-02T23:32:08.517Z",
+      "mode": "max_power_minimax",
+      "notation": "... BR 4,4 -> 4,3",
+      "player_still_forces_mate": false,
+      "piece": "rook",
+      "piece_id": "BR",
+      "position_key": "BB:black:bishop@3,0|BK:black:king@4,0|BN2:black:knight@1,3|BN:black:knight@1,4|BR:black:rook@4,4|WK:white:king@4,2|WN:white:knight@3,4|WP2:white:pawn@0,1|WP:white:pawn@2,2|WQ:white:queen@0,0|WR:white:rook@4,3",
+      "reason": "Defensa que castiga la jugada del jugador.",
+      "score": 1024800,
+      "searched_legal_responses": 9,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 4,
+        "y": 3
+      }
+    },
+    {
+      "capture": "WR",
+      "check": true,
+      "checkmate": false,
+      "description": "BR 4,4 -> 4,3 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 4,
+        "y": 4
+      },
+      "generated_at": "2026-06-02T23:32:08.590Z",
+      "mode": "max_power_minimax",
+      "notation": "... BR 4,4 -> 4,3",
+      "player_still_forces_mate": false,
+      "piece": "rook",
+      "piece_id": "BR",
+      "position_key": "BB:black:bishop@3,0|BK:black:king@4,0|BN2:black:knight@1,3|BN:black:knight@1,4|BR:black:rook@4,4|WK:white:king@4,2|WN:white:knight@3,4|WP2:white:pawn@0,2|WP:white:pawn@2,1|WQ:white:queen@0,0|WR:white:rook@4,3",
+      "reason": "Defensa que castiga la jugada del jugador.",
+      "score": 1024800,
+      "searched_legal_responses": 9,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 4,
+        "y": 3
+      }
+    },
+    {
+      "capture": "WN",
+      "check": true,
+      "checkmate": false,
+      "description": "BN2 1,3 -> 3,4 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": 2,
+      "from": {
+        "x": 1,
+        "y": 3
+      },
+      "generated_at": "2026-06-02T23:32:08.457Z",
+      "mode": "max_power_minimax",
+      "notation": "... BN2 1,3 -> 3,4",
+      "player_still_forces_mate": true,
+      "piece": "knight",
+      "piece_id": "BN2",
+      "position_key": "BB:black:bishop@3,0|BK:black:king@4,0|BN2:black:knight@1,3|BN:black:knight@1,4|WK:white:king@4,2|WN:white:knight@3,4|WP2:white:pawn@0,1|WP:white:pawn@2,1|WQ:white:queen@0,0|WR:white:rook@4,4",
+      "reason": "Defensa que alarga mas el mate forzado.",
+      "score": -831360,
+      "searched_legal_responses": 7,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 1,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 3,
+        "y": 4
+      }
+    },
+    {
+      "capture": "WP",
+      "check": true,
+      "checkmate": false,
+      "description": "BN2 1,3 -> 2,1 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 1,
+        "y": 3
+      },
+      "generated_at": "2026-06-02T23:32:09.016Z",
+      "mode": "max_power_minimax",
+      "notation": "... BN2 1,3 -> 2,1",
+      "player_still_forces_mate": false,
+      "piece": "knight",
+      "piece_id": "BN2",
+      "position_key": "BB:black:bishop@3,0|BK:black:king@4,0|BN2:black:knight@1,3|BN:black:knight@1,4|WK:white:king@4,2|WN:white:knight@3,4|WP2:white:pawn@0,1|WP:white:pawn@2,1|WQ:white:queen@4,4|WR:white:rook@4,3",
+      "reason": "Defensa que castiga la jugada del jugador.",
+      "score": 1001400,
+      "searched_legal_responses": 9,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 1,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 2,
+        "y": 1
+      }
+    },
+    {
+      "capture": null,
+      "check": false,
+      "checkmate": false,
+      "description": "BN2 3,4 -> 4,2 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": 1,
+      "from": {
+        "x": 3,
+        "y": 4
+      },
+      "generated_at": "2026-06-02T23:32:09.200Z",
+      "mode": "max_power_minimax",
+      "notation": "... BN2 3,4 -> 4,2",
+      "player_still_forces_mate": true,
+      "piece": "knight",
+      "piece_id": "BN2",
+      "position_key": "BB:black:bishop@3,0|BK:black:king@4,0|BN2:black:knight@3,4|BN:black:knight@1,4|WK:white:king@3,2|WP2:white:pawn@0,1|WP:white:pawn@2,1|WQ:white:queen@0,0|WR:white:rook@4,4",
+      "reason": "Defensa que alarga mas el mate forzado.",
+      "score": -978260,
+      "searched_legal_responses": 1,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 3,
+        "player_mates": 1
+      },
+      "to": {
+        "x": 4,
+        "y": 2
+      }
+    },
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": false,
+      "description": "BN2 3,4 -> 2,2 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 3,
+        "y": 4
+      },
+      "generated_at": "2026-06-02T23:32:09.202Z",
+      "mode": "max_power_minimax",
+      "notation": "... BN2 3,4 -> 2,2",
+      "player_still_forces_mate": false,
+      "piece": "knight",
+      "piece_id": "BN2",
+      "position_key": "BB:black:bishop@3,0|BK:black:king@4,0|BN2:black:knight@3,4|BN:black:knight@1,4|WK:white:king@4,3|WP2:white:pawn@0,1|WP:white:pawn@2,1|WQ:white:queen@0,0|WR:white:rook@4,4",
+      "reason": "Defensa que castiga la jugada del jugador.",
+      "score": 994580,
+      "searched_legal_responses": 8,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 2,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "capture": "WQ",
+      "check": false,
+      "checkmate": false,
+      "description": "BK 4,0 -> 3,0 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 4,
+        "y": 0
+      },
+      "generated_at": "2026-06-02T23:32:08.715Z",
+      "mode": "max_power_minimax",
+      "notation": "... BK 4,0 -> 3,0",
+      "player_still_forces_mate": false,
+      "piece": "king",
+      "piece_id": "BK",
+      "position_key": "BK:black:king@4,0|BN2:black:knight@1,3|BN:black:knight@1,4|BR:black:rook@4,4|WK:white:king@4,2|WN:white:knight@3,4|WP2:white:pawn@0,1|WP:white:pawn@2,1|WQ:white:queen@3,0|WR:white:rook@4,3",
+      "reason": "Defensa que castiga la jugada del jugador.",
+      "score": 1030800,
+      "searched_legal_responses": 1,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 1,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 3,
+        "y": 0
+      }
+    }
+  ],
+  "finalPieces": [
+    {
+      "id": "BK",
+      "name": "Rey negro",
+      "piece": "king",
+      "side": "black",
+      "x": 4,
+      "y": 0
+    },
+    {
+      "id": "WK",
+      "name": "Rey blanco",
+      "piece": "king",
+      "side": "white",
+      "x": 4,
+      "y": 2
+    },
+    {
+      "id": "WP",
+      "name": "Peon blanco",
+      "piece": "pawn",
+      "side": "white",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "WP2",
+      "name": "Peon blanco",
+      "piece": "pawn",
+      "side": "white",
+      "x": 0,
+      "y": 1
+    },
+    {
+      "id": "WQ",
+      "name": "Dama blanca",
+      "piece": "queen",
+      "side": "white",
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": "WR",
+      "name": "Torre blanca",
+      "piece": "rook",
+      "side": "white",
+      "x": 3,
+      "y": 4
+    },
+    {
+      "id": "BN",
+      "name": "Caballo negro",
+      "piece": "knight",
+      "side": "black",
+      "x": 3,
+      "y": 3
+    },
+    {
+      "id": "BB",
+      "name": "Alfil negro",
+      "piece": "bishop",
+      "side": "black",
+      "x": 3,
+      "y": 0
+    }
+  ],
+  "hint_route": [
+    {
+      "capture": "BR",
+      "check": false,
+      "checkmate": false,
+      "description": "WR 4,3 -> 4,4 mantiene la red y obliga al rival a defender con precision.",
+      "from": {
+        "x": 4,
+        "y": 3
+      },
+      "hint": "Movimiento 1: WR 4,3 -> 4,4 es la mejor ruta porque conserva el mate forzado.",
+      "notation": "1. WR 4,3 -> 4,4",
+      "player_move": 1,
+      "piece": "rook",
+      "piece_id": "WR",
+      "side": "white",
+      "to": {
+        "x": 4,
+        "y": 4
+      }
+    },
+    {
+      "capture": "BN2",
+      "check": false,
+      "checkmate": false,
+      "description": "WR 4,4 -> 3,4 mantiene la red y obliga al rival a defender con precision.",
+      "from": {
+        "x": 4,
+        "y": 4
+      },
+      "hint": "Movimiento 2: WR 4,4 -> 3,4 es la mejor ruta porque conserva el mate forzado.",
+      "notation": "2. WR 4,4 -> 3,4",
+      "player_move": 2,
+      "piece": "rook",
+      "piece_id": "WR",
+      "side": "white",
+      "to": {
+        "x": 3,
+        "y": 4
+      }
+    },
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "description": "WQ 0,0 -> 2,2 remata el mate despues de cerrar las casillas de escape.",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "hint": "Movimiento 3: WQ 0,0 -> 2,2 da el mate exacto.",
+      "notation": "3. WQ 0,0 -> 2,2",
+      "player_move": 3,
+      "piece": "queen",
+      "piece_id": "WQ",
+      "side": "white",
+      "to": {
+        "x": 2,
+        "y": 2
+      }
+    }
+  ],
+  "main_line": [
+    {
+      "capture": "BR",
+      "check": false,
+      "checkmate": false,
+      "description": "WR 4,3 -> 4,4 mantiene la red y obliga al rival a defender con precision.",
+      "from": {
+        "x": 4,
+        "y": 3
+      },
+      "hint": "Movimiento 1: WR 4,3 -> 4,4 es la mejor ruta porque conserva el mate forzado.",
+      "notation": "1. WR 4,3 -> 4,4",
+      "player_move": 1,
+      "piece": "rook",
+      "piece_id": "WR",
+      "side": "white",
+      "to": {
+        "x": 4,
+        "y": 4
+      }
+    },
+    {
+      "capture": "WN",
+      "check": true,
+      "checkmate": false,
+      "description": "BN2 1,3 -> 3,4 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": 2,
+      "from": {
+        "x": 1,
+        "y": 3
+      },
+      "generated_at": "2026-06-02T23:32:08.457Z",
+      "mode": "max_power_minimax",
+      "notation": "... BN2 1,3 -> 3,4",
+      "player_still_forces_mate": true,
+      "piece": "knight",
+      "piece_id": "BN2",
+      "position_key": "BB:black:bishop@3,0|BK:black:king@4,0|BN2:black:knight@1,3|BN:black:knight@1,4|WK:white:king@4,2|WN:white:knight@3,4|WP2:white:pawn@0,1|WP:white:pawn@2,1|WQ:white:queen@0,0|WR:white:rook@4,4",
+      "reason": "Defensa que alarga mas el mate forzado.",
+      "score": -831360,
+      "searched_legal_responses": 7,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 1,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 3,
+        "y": 4
+      }
+    },
+    {
+      "capture": "BN2",
+      "check": false,
+      "checkmate": false,
+      "description": "WR 4,4 -> 3,4 mantiene la red y obliga al rival a defender con precision.",
+      "from": {
+        "x": 4,
+        "y": 4
+      },
+      "hint": "Movimiento 2: WR 4,4 -> 3,4 es la mejor ruta porque conserva el mate forzado.",
+      "notation": "2. WR 4,4 -> 3,4",
+      "player_move": 2,
+      "piece": "rook",
+      "piece_id": "WR",
+      "side": "white",
+      "to": {
+        "x": 3,
+        "y": 4
+      }
+    },
+    {
+      "capture": null,
+      "check": false,
+      "checkmate": false,
+      "description": "BN 1,4 -> 3,3 es la defensa mas fuerte encontrada por el motor.",
+      "forced_mate_distance": 1,
+      "from": {
+        "x": 1,
+        "y": 4
+      },
+      "generated_at": "2026-06-02T23:32:08.459Z",
+      "mode": "max_power_minimax",
+      "notation": "... BN 1,4 -> 3,3",
+      "player_still_forces_mate": true,
+      "piece": "knight",
+      "piece_id": "BN",
+      "position_key": "BB:black:bishop@3,0|BK:black:king@4,0|BN:black:knight@1,4|WK:white:king@4,2|WP2:white:pawn@0,1|WP:white:pawn@2,1|WQ:white:queen@0,0|WR:white:rook@3,4",
+      "reason": "Defensa que alarga mas el mate forzado.",
+      "score": -974000,
+      "searched_legal_responses": 3,
+      "side": "black",
+      "threats_after_move": {
+        "player_checks": 2,
+        "player_mates": 1
+      },
+      "to": {
+        "x": 3,
+        "y": 3
+      }
+    },
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "description": "WQ 0,0 -> 2,2 remata el mate despues de cerrar las casillas de escape.",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "hint": "Movimiento 3: WQ 0,0 -> 2,2 da el mate exacto.",
+      "notation": "3. WQ 0,0 -> 2,2",
+      "player_move": 3,
+      "piece": "queen",
+      "piece_id": "WQ",
+      "side": "white",
+      "to": {
+        "x": 2,
+        "y": 2
+      }
+    }
+  ],
+  "winning_moves_only": [
+    {
+      "capture": "BR",
+      "check": false,
+      "checkmate": false,
+      "from": {
+        "x": 4,
+        "y": 3
+      },
+      "player_move": 1,
+      "piece": "rook",
+      "piece_id": "WR",
+      "side": "white",
+      "to": {
+        "x": 4,
+        "y": 4
+      }
+    },
+    {
+      "capture": "BN2",
+      "check": false,
+      "checkmate": false,
+      "from": {
+        "x": 4,
+        "y": 4
+      },
+      "player_move": 2,
+      "piece": "rook",
+      "piece_id": "WR",
+      "side": "white",
+      "to": {
+        "x": 3,
+        "y": 4
+      }
+    },
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "player_move": 3,
+      "piece": "queen",
+      "piece_id": "WQ",
+      "side": "white",
+      "to": {
+        "x": 2,
+        "y": 2
+      }
+    }
+  ],
+  "export_metadata": {
+    "catalog_order": 298,
+    "generated_by": "tools/generate-pocket-level-pack.js",
+    "generated_pack": "pack_30_curva_inicial",
+    "saved_at": "2026-06-02T23:32:09.745Z",
+    "verified": true,
+    "curve_reordered_at": "2026-06-16T04:52:17.914Z",
+    "curve_reordered_pattern": "opener_ffmd_then_hard_with_relief"
+  }
+}

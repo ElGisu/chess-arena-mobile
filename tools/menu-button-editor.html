@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Editor de botones del menu</title>
+    <style>
+      :root {
+        --bg: #101432;
+        --panel: #171c42;
+        --panel-2: #202653;
+        --text: #ffffff;
+        --muted: #bfc2e7;
+        --accent: #8066e8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #0b0d21;
+        color: var(--text);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        margin: 0;
+        min-height: 100vh;
+      }
+
+      main {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: minmax(360px, 420px) minmax(320px, 1fr);
+        margin: 0 auto;
+        max-width: 1120px;
+        min-height: 100vh;
+        padding: 22px;
+      }
+
+      .phone-wrap {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+      }
+
+      .phone {
+        background: var(--bg);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 34px;
+        box-shadow: 0 26px 80px rgba(0, 0, 0, 0.38);
+        height: 760px;
+        overflow: hidden;
+        position: relative;
+        width: 390px;
+      }
+
+      .button-item {
+        align-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 22px;
+        cursor: grab;
+        display: flex;
+        font-weight: 900;
+        justify-content: center;
+        letter-spacing: 0;
+        position: absolute;
+        touch-action: none;
+        user-select: none;
+      }
+
+      .button-item:active {
+        cursor: grabbing;
+      }
+
+      .button-item.selected {
+        border: 3px solid #ffffff;
+      }
+
+      .resize-handle {
+        background: #ffffff;
+        border: 2px solid #101432;
+        border-radius: 7px;
+        bottom: -7px;
+        cursor: nwse-resize;
+        height: 14px;
+        position: absolute;
+        right: -7px;
+        width: 14px;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 18px;
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 22px;
+        line-height: 1.2;
+        margin: 0 0 12px;
+      }
+
+      p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+        margin: 0 0 16px;
+      }
+
+      .selector {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: repeat(3, 1fr);
+        margin-bottom: 14px;
+      }
+
+      button {
+        background: #30376d;
+        border: 0;
+        border-radius: 10px;
+        color: #ffffff;
+        cursor: pointer;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        min-height: 36px;
+        padding: 8px 10px;
+      }
+
+      button.active,
+      button:hover {
+        background: var(--accent);
+      }
+
+      .controls {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      label {
+        color: var(--muted);
+        display: grid;
+        font-size: 12px;
+        font-weight: 800;
+        gap: 6px;
+      }
+
+      input[type="number"],
+      input[type="text"],
+      input[type="color"] {
+        background: var(--panel-2);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+        color: #ffffff;
+        font: inherit;
+        height: 38px;
+        padding: 0 10px;
+        width: 100%;
+      }
+
+      input[type="range"] {
+        accent-color: var(--accent);
+        width: 100%;
+      }
+
+      .wide {
+        grid-column: 1 / -1;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .actions button {
+        flex: 1;
+      }
+
+      textarea {
+        background: #0f1330;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        color: #dfe1ff;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          monospace;
+        font-size: 12px;
+        min-height: 180px;
+        padding: 10px;
+        resize: vertical;
+        width: 100%;
+      }
+
+      @media (max-width: 860px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="phone-wrap">
+        <div id="phone" class="phone" aria-label="Vista previa del menu"></div>
+      </section>
+
+      <section class="panel">
+        <h1>Editor de botones</h1>
+        <p>
+          Arrastra los botones en el telefono o cambia los valores. Cuando te
+          guste, exporta el JSON y pasamelo.
+        </p>
+
+        <div id="selector" class="selector"></div>
+
+        <div class="controls">
+          <label>
+            Texto
+            <input id="labelInput" type="text" />
+          </label>
+          <label>
+            Tamano letra
+            <input id="fontSizeInput" min="8" max="72" type="number" />
+          </label>
+          <label>
+            X
+            <input id="xInput" min="0" type="number" />
+          </label>
+          <label>
+            Y
+            <input id="yInput" min="0" type="number" />
+          </label>
+          <label>
+            Ancho
+            <input id="widthInput" min="40" type="number" />
+          </label>
+          <label>
+            Alto
+            <input id="heightInput" min="30" type="number" />
+          </label>
+          <label>
+            Radio
+            <input id="radiusInput" min="0" max="80" type="number" />
+          </label>
+          <label>
+            Color boton
+            <input id="backgroundInput" type="color" />
+          </label>
+          <label>
+            Color texto
+            <input id="colorInput" type="color" />
+          </label>
+          <label>
+            Fondo
+            <input id="screenInput" type="color" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="copyButton">Copiar JSON</button>
+          <button id="downloadButton">Descargar JSON</button>
+          <button id="resetButton">Reiniciar</button>
+        </div>
+
+        <label class="wide" style="margin-top: 14px">
+          JSON
+          <textarea id="jsonOutput" spellcheck="false"></textarea>
+        </label>
+        <div class="actions">
+          <button id="applyJsonButton">Aplicar JSON del cuadro</button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const phone = document.querySelector("#phone");
+      const selector = document.querySelector("#selector");
+      const jsonOutput = document.querySelector("#jsonOutput");
+      const fields = {
+        backgroundColor: document.querySelector("#backgroundInput"),
+        borderRadius: document.querySelector("#radiusInput"),
+        color: document.querySelector("#colorInput"),
+        fontSize: document.querySelector("#fontSizeInput"),
+        height: document.querySelector("#heightInput"),
+        label: document.querySelector("#labelInput"),
+        screen: document.querySelector("#screenInput"),
+        width: document.querySelector("#widthInput"),
+        x: document.querySelector("#xInput"),
+        y: document.querySelector("#yInput"),
+      };
+
+      const initialLayout = {
+        screen: {
+          backgroundColor: "#101432",
+          height: 760,
+          width: 390,
+        },
+        buttons: [
+          {
+            backgroundColor: "#6681F2",
+            borderRadius: 22,
+            color: "#FFFFFF",
+            fontSize: 24,
+            height: 78,
+            id: "offline",
+            label: "Offline",
+            width: 156,
+            x: 28,
+            y: 52,
+          },
+          {
+            backgroundColor: "#8A63DF",
+            borderRadius: 22,
+            color: "#FFFFFF",
+            fontSize: 24,
+            height: 78,
+            id: "online",
+            label: "Online",
+            width: 156,
+            x: 198,
+            y: 52,
+          },
+          {
+            backgroundColor: "#61C7A6",
+            borderRadius: 22,
+            color: "#FFFFFF",
+            fontSize: 24,
+            height: 78,
+            id: "puzles",
+            label: "Puzles",
+            width: 156,
+            x: 28,
+            y: 146,
+          },
+        ],
+      };
+
+      let layout = structuredClone(initialLayout);
+      let selectedId = "offline";
+
+      function selectedButton() {
+        return layout.buttons.find(button => button.id === selectedId);
+      }
+
+      function render() {
+        phone.style.backgroundColor = layout.screen.backgroundColor;
+        phone.innerHTML = "";
+        selector.innerHTML = "";
+
+        layout.buttons.forEach(button => {
+          const node = document.createElement("div");
+          node.className = `button-item${button.id === selectedId ? " selected" : ""}`;
+          node.dataset.id = button.id;
+          node.style.backgroundColor = button.backgroundColor;
+          node.style.borderRadius = `${button.borderRadius}px`;
+          node.style.color = button.color;
+          node.style.fontSize = `${button.fontSize}px`;
+          node.style.height = `${button.height}px`;
+          node.style.left = `${button.x}px`;
+          node.style.lineHeight = `${button.fontSize + 4}px`;
+          node.style.top = `${button.y}px`;
+          node.style.width = `${button.width}px`;
+          node.textContent = button.label;
+
+          const handle = document.createElement("span");
+          handle.className = "resize-handle";
+          node.append(handle);
+          phone.append(node);
+          bindDrag(node, button);
+          bindResize(handle, button);
+
+          const tab = document.createElement("button");
+          tab.className = button.id === selectedId ? "active" : "";
+          tab.textContent = button.label;
+          tab.addEventListener("click", () => {
+            selectedId = button.id;
+            render();
+          });
+          selector.append(tab);
+        });
+
+        syncFields();
+        syncJson();
+      }
+
+      function bindDrag(node, button) {
+        node.addEventListener("pointerdown", event => {
+          if (event.target.classList.contains("resize-handle")) return;
+          selectedId = button.id;
+          const startX = event.clientX;
+          const startY = event.clientY;
+          const originX = button.x;
+          const originY = button.y;
+          node.setPointerCapture(event.pointerId);
+
+          function move(moveEvent) {
+            button.x = clamp(originX + moveEvent.clientX - startX, 0, 390 - button.width);
+            button.y = clamp(originY + moveEvent.clientY - startY, 0, 760 - button.height);
+            render();
+          }
+
+          function up() {
+            node.removeEventListener("pointermove", move);
+            node.removeEventListener("pointerup", up);
+          }
+
+          node.addEventListener("pointermove", move);
+          node.addEventListener("pointerup", up);
+        });
+      }
+
+      function bindResize(handle, button) {
+        handle.addEventListener("pointerdown", event => {
+          event.stopPropagation();
+          selectedId = button.id;
+          const startX = event.clientX;
+          const startY = event.clientY;
+          const originWidth = button.width;
+          const originHeight = button.height;
+          handle.setPointerCapture(event.pointerId);
+
+          function move(moveEvent) {
+            button.width = clamp(originWidth + moveEvent.clientX - startX, 40, 390 - button.x);
+            button.height = clamp(originHeight + moveEvent.clientY - startY, 30, 760 - button.y);
+            render();
+          }
+
+          function up() {
+            handle.removeEventListener("pointermove", move);
+            handle.removeEventListener("pointerup", up);
+          }
+
+          handle.addEventListener("pointermove", move);
+          handle.addEventListener("pointerup", up);
+        });
+      }
+
+      function syncFields() {
+        const button = selectedButton();
+        fields.backgroundColor.value = button.backgroundColor;
+        fields.borderRadius.value = button.borderRadius;
+        fields.color.value = button.color;
+        fields.fontSize.value = button.fontSize;
+        fields.height.value = Math.round(button.height);
+        fields.label.value = button.label;
+        fields.screen.value = layout.screen.backgroundColor;
+        fields.width.value = Math.round(button.width);
+        fields.x.value = Math.round(button.x);
+        fields.y.value = Math.round(button.y);
+      }
+
+      function syncJson() {
+        jsonOutput.value = JSON.stringify(layout, null, 2);
+      }
+
+      Object.entries(fields).forEach(([key, input]) => {
+        input.addEventListener("input", () => {
+          const button = selectedButton();
+          if (key === "screen") {
+            layout.screen.backgroundColor = input.value;
+          } else if (key === "label" || key === "backgroundColor" || key === "color") {
+            button[key] = input.value;
+          } else {
+            button[key] = Number(input.value);
+          }
+          render();
+        });
+      });
+
+      document.querySelector("#copyButton").addEventListener("click", async () => {
+        await navigator.clipboard.writeText(jsonOutput.value);
+      });
+
+      document.querySelector("#downloadButton").addEventListener("click", () => {
+        const blob = new Blob([jsonOutput.value], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.download = "menu-layout.json";
+        link.href = url;
+        link.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.querySelector("#resetButton").addEventListener("click", () => {
+        layout = structuredClone(initialLayout);
+        selectedId = "offline";
+        render();
+      });
+
+      document.querySelector("#applyJsonButton").addEventListener("click", () => {
+        try {
+          const next = JSON.parse(jsonOutput.value);
+          if (!Array.isArray(next.buttons) || !next.screen) return;
+          layout = next;
+          selectedId = layout.buttons[0]?.id ?? "offline";
+          render();
+        } catch (_error) {
+          alert("Ese JSON no se pudo leer.");
+        }
+      });
+
+      function clamp(value, min, max) {
+        return Math.min(Math.max(value, min), max);
+      }
+
+      render();
+    </script>
+  </body>
+</html>

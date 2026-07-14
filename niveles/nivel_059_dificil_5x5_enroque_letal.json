@@ -1,0 +1,324 @@
+{
+  "board_size": {
+    "height": 5,
+    "width": 5
+  },
+  "coordinate_system": {
+    "orientation": "y=4 arriba, y=0 abajo",
+    "x_values": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "y_values": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "difficulty": "dificil",
+  "initial_position": {
+    "black": [
+      {
+        "id": "BK",
+        "name": "Rey negro",
+        "piece": "king",
+        "position": {
+          "x": 1,
+          "y": 4
+        }
+      },
+      {
+        "id": "BR",
+        "name": "Torre negra",
+        "piece": "rook",
+        "position": {
+          "x": 2,
+          "y": 4
+        }
+      },
+      {
+        "id": "BP",
+        "name": "Peon negro",
+        "piece": "pawn",
+        "position": {
+          "x": 2,
+          "y": 2
+        }
+      },
+      {
+        "id": "BP2",
+        "name": "Peon negro",
+        "piece": "pawn",
+        "position": {
+          "x": 0,
+          "y": 4
+        }
+      },
+      {
+        "id": "BN",
+        "name": "Caballo negro",
+        "piece": "knight",
+        "position": {
+          "x": 4,
+          "y": 3
+        }
+      }
+    ],
+    "white": [
+      {
+        "id": "WK",
+        "name": "Rey blanco",
+        "piece": "king",
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "WR",
+        "name": "Torre blanca",
+        "piece": "rook",
+        "position": {
+          "x": 4,
+          "y": 0
+        }
+      },
+      {
+        "id": "WN",
+        "name": "Caballo blanco",
+        "piece": "knight",
+        "position": {
+          "x": 3,
+          "y": 2
+        }
+      },
+      {
+        "id": "WR2",
+        "name": "Torre blanca",
+        "piece": "rook",
+        "position": {
+          "x": 3,
+          "y": 3
+        }
+      },
+      {
+        "id": "WN2",
+        "name": "Caballo blanco",
+        "piece": "knight",
+        "position": {
+          "x": 4,
+          "y": 1
+        }
+      }
+    ]
+  },
+  "level_id": "nivel_059_dificil_5x5_enroque_letal",
+  "rules": {
+    "castling": true,
+    "continue_after_wrong_move": true,
+    "en_passant": false,
+    "lose_condition": "Si el jugador no cumple el objetivo exacto dentro del limite, pierde.",
+    "max_player_moves": 1,
+    "max_white_moves": 1,
+    "objective": "Dar jaque mate en exactamente 1 movimiento de blancas.",
+    "promotion": false,
+    "side_to_move": "white",
+    "wrong_move_behavior": "El rival responde con defensa maxima usando respuestas blindadas o motor defensivo."
+  },
+  "title": "Enroque letal",
+  "ai_generated_responses": [],
+  "finalPieces": [
+    {
+      "id": "WK",
+      "name": "Rey blanco",
+      "piece": "king",
+      "side": "white",
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "WR",
+      "name": "Torre blanca",
+      "piece": "rook",
+      "side": "white",
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "BK",
+      "name": "Rey negro",
+      "piece": "king",
+      "side": "black",
+      "x": 1,
+      "y": 4
+    },
+    {
+      "id": "WN",
+      "name": "Caballo blanco",
+      "piece": "knight",
+      "side": "white",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "id": "WR2",
+      "name": "Torre blanca",
+      "piece": "rook",
+      "side": "white",
+      "x": 3,
+      "y": 3
+    },
+    {
+      "id": "WN2",
+      "name": "Caballo blanco",
+      "piece": "knight",
+      "side": "white",
+      "x": 4,
+      "y": 1
+    },
+    {
+      "id": "BR",
+      "name": "Torre negra",
+      "piece": "rook",
+      "side": "black",
+      "x": 2,
+      "y": 4
+    },
+    {
+      "id": "BP",
+      "name": "Peon negro",
+      "piece": "pawn",
+      "side": "black",
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": "BP2",
+      "name": "Peon negro",
+      "piece": "pawn",
+      "side": "black",
+      "x": 0,
+      "y": 4
+    },
+    {
+      "id": "BN",
+      "name": "Caballo negro",
+      "piece": "knight",
+      "side": "black",
+      "x": 4,
+      "y": 3
+    }
+  ],
+  "hint_route": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "description": "WK 0,0 -> 2,0 remata el mate despues de cerrar las casillas de escape.",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "hint": "Movimiento 1: WK 0,0 -> 2,0 da el mate exacto.",
+      "notation": "1. WK 0,0 -> 2,0",
+      "player_move": 1,
+      "piece": "king",
+      "piece_id": "WK",
+      "rook_from": {
+        "x": 4,
+        "y": 0
+      },
+      "rook_id": "WR",
+      "rook_to": {
+        "x": 1,
+        "y": 0
+      },
+      "side": "white",
+      "special": "castle",
+      "to": {
+        "x": 2,
+        "y": 0
+      }
+    }
+  ],
+  "main_line": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "description": "WK 0,0 -> 2,0 remata el mate despues de cerrar las casillas de escape.",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "hint": "Movimiento 1: WK 0,0 -> 2,0 da el mate exacto.",
+      "notation": "1. WK 0,0 -> 2,0",
+      "player_move": 1,
+      "piece": "king",
+      "piece_id": "WK",
+      "rook_from": {
+        "x": 4,
+        "y": 0
+      },
+      "rook_id": "WR",
+      "rook_to": {
+        "x": 1,
+        "y": 0
+      },
+      "side": "white",
+      "special": "castle",
+      "to": {
+        "x": 2,
+        "y": 0
+      }
+    }
+  ],
+  "winning_moves_only": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "player_move": 1,
+      "piece": "king",
+      "piece_id": "WK",
+      "rook_from": {
+        "x": 4,
+        "y": 0
+      },
+      "rook_id": "WR",
+      "rook_to": {
+        "x": 1,
+        "y": 0
+      },
+      "side": "white",
+      "special": "castle",
+      "to": {
+        "x": 2,
+        "y": 0
+      }
+    }
+  ],
+  "theme": "enroque",
+  "export_metadata": {
+    "catalog_order": 74,
+    "generated_by": "tools/generate-pocket-level-pack.js",
+    "generated_pack": "pack_30_curva_inicial",
+    "saved_at": "2026-06-02T18:25:43.308Z",
+    "verified": true,
+    "compacted_at": "2026-06-02T19:20:10.655Z",
+    "response_limit": 24,
+    "shifted_from_order": 49,
+    "shifted_at": "2026-06-02T23:21:15.680Z",
+    "curve_reordered_at": "2026-06-16T04:52:17.914Z",
+    "curve_reordered_pattern": "opener_ffmd_then_hard_with_relief"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "board_size": {
+    "height": 4,
+    "width": 4
+  },
+  "coordinate_system": {
+    "orientation": "y=3 arriba, y=0 abajo",
+    "x_values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "y_values": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "difficulty": "facil",
+  "initial_position": {
+    "black": [
+      {
+        "id": "BK",
+        "name": "Rey negro",
+        "piece": "king",
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "BN",
+        "name": "Caballo negro",
+        "piece": "knight",
+        "position": {
+          "x": 3,
+          "y": 1
+        }
+      },
+      {
+        "id": "BQ",
+        "name": "Dama negra",
+        "piece": "queen",
+        "position": {
+          "x": 3,
+          "y": 3
+        }
+      }
+    ],
+    "white": [
+      {
+        "id": "WK",
+        "name": "Rey blanco",
+        "piece": "king",
+        "position": {
+          "x": 2,
+          "y": 0
+        }
+      },
+      {
+        "id": "WB",
+        "name": "Alfil blanco",
+        "piece": "bishop",
+        "position": {
+          "x": 3,
+          "y": 0
+        }
+      }
+    ]
+  },
+  "level_id": "nivel_007_facil_3x3_rey_ayuda_007",
+  "rules": {
+    "castling": false,
+    "continue_after_wrong_move": true,
+    "en_passant": false,
+    "lose_condition": "Si el jugador no cumple el objetivo exacto dentro del limite, pierde.",
+    "max_black_moves": 1,
+    "max_player_moves": 1,
+    "objective": "Dar jaque mate en exactamente 1 movimiento de negras.",
+    "promotion": false,
+    "side_to_move": "black",
+    "wrong_move_behavior": "El rival responde con defensa maxima usando respuestas blindadas o motor defensivo."
+  },
+  "title": "Mate variado 007",
+  "ai_generated_responses": [],
+  "finalPieces": [
+    {
+      "id": "WK",
+      "name": "Rey blanco",
+      "piece": "king",
+      "side": "white",
+      "x": 2,
+      "y": 0
+    },
+    {
+      "id": "BK",
+      "name": "Rey negro",
+      "piece": "king",
+      "side": "black",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "BN",
+      "name": "Caballo negro",
+      "piece": "knight",
+      "side": "black",
+      "x": 3,
+      "y": 1
+    },
+    {
+      "id": "BQ",
+      "name": "Dama negra",
+      "piece": "queen",
+      "side": "black",
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": "WB",
+      "name": "Alfil blanco",
+      "piece": "bishop",
+      "side": "white",
+      "x": 3,
+      "y": 0
+    }
+  ],
+  "hint_route": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "description": "BQ 3,3 -> 1,1 remata un patron nuevo para evitar repeticion.",
+      "from": {
+        "x": 3,
+        "y": 3
+      },
+      "hint": "Movimiento 1: BQ 3,3 -> 1,1.",
+      "notation": "1. BQ 3,3 -> 1,1#",
+      "player_move": 1,
+      "piece": "queen",
+      "piece_id": "BQ",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 1
+      }
+    }
+  ],
+  "main_line": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "description": "BQ 3,3 -> 1,1 remata un patron nuevo para evitar repeticion.",
+      "from": {
+        "x": 3,
+        "y": 3
+      },
+      "hint": "Movimiento 1: BQ 3,3 -> 1,1.",
+      "notation": "1. BQ 3,3 -> 1,1#",
+      "player_move": 1,
+      "piece": "queen",
+      "piece_id": "BQ",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 1
+      }
+    }
+  ],
+  "winning_moves_only": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "from": {
+        "x": 3,
+        "y": 3
+      },
+      "piece": "queen",
+      "piece_id": "BQ",
+      "player_move": 1,
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 1
+      }
+    }
+  ],
+  "export_metadata": {
+    "catalog_order": 64,
+    "generated_by": "tools/generate-pocket-level-pack.js",
+    "generated_pack": "pack_30_curva_inicial",
+    "saved_at": "2026-06-02T23:21:24.471Z",
+    "verified": true,
+    "repaired_from_similarity": true,
+    "repaired_at": "2026-06-16T04:02:35.659Z",
+    "repaired_template": "nivel_307_facil_4x4_mate_variado_307",
+    "curve_reordered_at": "2026-06-16T04:52:17.914Z",
+    "curve_reordered_pattern": "opener_ffmd_then_hard_with_relief"
+  }
+}

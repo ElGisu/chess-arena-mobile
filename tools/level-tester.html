@@ -1,0 +1,2445 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Probador de niveles</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #050912;
+        --panel: #0c1420;
+        --panel-2: #07111d;
+        --line: #22354c;
+        --text: #f7fbff;
+        --muted: #8ca4bd;
+        --blue: #379bff;
+        --blue-2: #123353;
+        --green: #30c36b;
+        --red: #ff5c65;
+        --gold: #f0c75e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        margin: 0;
+      }
+
+      button,
+      textarea,
+      select,
+      input {
+        font: inherit;
+      }
+
+      button {
+        border: 0;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 900;
+        min-height: 42px;
+        padding: 0 14px;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+
+      .app {
+        margin: 0 auto;
+        max-width: 1500px;
+        padding: 20px;
+      }
+
+      .topbar,
+      .head,
+      .actions,
+      .stats {
+        align-items: center;
+        display: flex;
+        gap: 12px;
+      }
+
+      .topbar,
+      .head {
+        justify-content: space-between;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 32px;
+        line-height: 38px;
+      }
+
+      .eyebrow {
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 950;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      .layout {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 360px minmax(460px, 1fr) 360px;
+        margin-top: 18px;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+        padding: 14px;
+      }
+
+      .stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      textarea,
+      select,
+      input[type="file"] {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: var(--text);
+        outline: 0;
+        padding: 10px;
+        width: 100%;
+      }
+
+      textarea {
+        min-height: 480px;
+        resize: vertical;
+      }
+
+      select {
+        min-height: 42px;
+      }
+
+      .control-grid {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .field {
+        display: grid;
+        gap: 6px;
+      }
+
+      .field label {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .prompt-box {
+        min-height: 310px;
+      }
+
+      .json-box {
+        min-height: 360px;
+      }
+
+      .primary {
+        background: var(--blue);
+        color: #fff;
+      }
+
+      .secondary {
+        background: var(--blue-2);
+        color: var(--text);
+      }
+
+      .ghost {
+        background: #18263a;
+        color: var(--text);
+      }
+
+      .danger {
+        background: #3c151d;
+        color: #ffb0b7;
+      }
+
+      .status {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--muted);
+        font-weight: 850;
+        line-height: 20px;
+        padding: 12px;
+      }
+
+      .status.good {
+        border-color: rgba(48, 195, 107, 0.8);
+        color: #b8ffd5;
+      }
+
+      .status.bad {
+        border-color: rgba(255, 92, 101, 0.8);
+        color: #ffc2c7;
+      }
+
+      .board-wrap {
+        display: grid;
+        gap: 14px;
+      }
+
+      .board {
+        aspect-ratio: var(--board-ratio, 1);
+        border: 3px solid #2a5c8d;
+        border-radius: 12px;
+        display: grid;
+        overflow: hidden;
+        width: 100%;
+      }
+
+      .square {
+        align-items: center;
+        display: flex;
+        font-size: clamp(38px, 7vw, 72px);
+        font-weight: 950;
+        justify-content: center;
+        line-height: 1;
+        overflow: hidden;
+        position: relative;
+        user-select: none;
+      }
+
+      .square.light {
+        background: #e8cc8f;
+      }
+
+      .square.dark {
+        background: #a96838;
+      }
+
+      .square.selected {
+        background: #f3cf46;
+        box-shadow: inset 0 0 0 5px #14314c;
+      }
+
+      .square.legal {
+        background: #8cd2ff;
+      }
+
+      .square.from {
+        box-shadow: inset 0 0 0 5px #10375e;
+      }
+
+      .square.to {
+        background: #61d684;
+        box-shadow: inset 0 0 0 5px #0d713b;
+      }
+
+      .square.hint-from {
+        box-shadow:
+          inset 0 0 0 5px #8f1717,
+          inset 0 0 22px rgba(255, 88, 88, 0.7);
+      }
+
+      .square.hint-to {
+        background: #ff6767;
+        box-shadow: inset 0 0 0 5px #8f1717;
+      }
+
+      .square.check {
+        background: #ff7474;
+      }
+
+      .piece {
+        filter: drop-shadow(0 3px 1px rgba(0, 0, 0, 0.45));
+        transform: translateY(-1px);
+      }
+
+      .piece.white {
+        color: #fffdf7;
+        text-shadow:
+          0 2px 0 #132a42,
+          0 0 10px rgba(0, 0, 0, 0.48);
+      }
+
+      .piece.black {
+        color: #1f2734;
+        text-shadow:
+          0 2px 0 rgba(255, 255, 255, 0.78),
+          0 0 9px rgba(255, 255, 255, 0.22);
+      }
+
+      .card-grid {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metric {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        display: grid;
+        gap: 4px;
+        padding: 10px;
+      }
+
+      .metric span {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .metric strong {
+        font-size: 20px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .line-list {
+        display: grid;
+        gap: 8px;
+        max-height: 520px;
+        overflow: auto;
+      }
+
+      .line-item {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: var(--muted);
+        line-height: 18px;
+        padding: 10px;
+      }
+
+      .line-item.active {
+        border-color: var(--gold);
+        color: var(--text);
+      }
+
+      .line-item.good {
+        border-color: rgba(48, 195, 107, 0.65);
+      }
+
+      .line-item.bad {
+        border-color: rgba(255, 92, 101, 0.65);
+      }
+
+      .small {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 18px;
+      }
+
+      @media (max-width: 1180px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        textarea {
+          min-height: 260px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Pocket puzzle tester</p>
+          <h1>Probador de niveles</h1>
+        </div>
+        <div class="actions">
+          <button id="loadButton" class="primary" type="button">Cargar JSON</button>
+          <button id="validateButton" class="secondary" disabled type="button">Validar</button>
+          <button id="exhaustiveButton" class="secondary" disabled type="button">Blindar todo</button>
+          <button id="resetButton" class="ghost" disabled type="button">Reiniciar</button>
+        </div>
+      </header>
+
+      <section class="layout">
+        <aside class="panel stack">
+          <div class="head">
+            <h2>Generador IA</h2>
+          </div>
+          <div class="control-grid">
+            <div class="field">
+              <label for="promptBoardSize">Tablero</label>
+              <select id="promptBoardSize">
+                <option value="3x3">3x3</option>
+                <option value="4x4" selected>4x4</option>
+                <option value="5x5">5x5</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="promptDifficulty">Dificultad</label>
+              <select id="promptDifficulty">
+                <option value="facil">Facil</option>
+                <option value="medio">Medio</option>
+                <option value="dificil" selected>Dificil</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="promptSide">Jugar con</label>
+              <select id="promptSide">
+                <option value="white" selected>Blancas</option>
+                <option value="black">Negras</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="promptObjective">Objetivo</label>
+              <select id="promptObjective">
+                <option value="check_1">Jaque en 1</option>
+                <option value="mate_1">Mate en 1</option>
+                <option value="mate_2">Mate en 2</option>
+                <option value="mate_3" selected>Mate en 3</option>
+                <option value="mate_4">Mate en 4</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="promptTheme">Estilo</label>
+              <select id="promptTheme">
+                <option value="aleatorio" selected>Aleatorio</option>
+                <option value="rey_peon">Rey y peon</option>
+                <option value="torres">Torres</option>
+                <option value="dama">Dama</option>
+                <option value="mixto">Piezas mixtas</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="generatePromptButton" class="secondary" type="button">Generar prompt</button>
+            <button id="similarPromptButton" class="ghost" type="button">Otro parecido</button>
+          </div>
+          <textarea id="promptOutput" class="prompt-box" readonly spellcheck="false" placeholder="Aqui sale el prompt para copiarlo y meterlo a tu IA"></textarea>
+          <button id="copyPromptButton" class="primary" type="button">Copiar prompt</button>
+
+          <div class="head">
+            <h2>Respuesta IA</h2>
+          </div>
+          <input id="fileInput" accept=".json,application/json" type="file" />
+          <textarea id="jsonInput" class="json-box" spellcheck="false" placeholder="Pega aqui SOLO el JSON que te regreso la IA"></textarea>
+          <button id="exportFolderButton" class="primary" disabled type="button">Exportar a niveles</button>
+          <button id="importGameButton" class="secondary" type="button">Importar al juego</button>
+          <button id="viewImportedButton" class="ghost" type="button">Ver niveles importados</button>
+          <button id="downloadButton" class="ghost" disabled type="button">Descargar JSON</button>
+          <p class="small">Flujo: genera prompt, copialo a tu IA, pega aqui su JSON, presiona Cargar JSON, Validar, Blindar todo, Exportar a niveles e Importar al juego. El tablero usa y=alto-1 arriba, y=0 abajo.</p>
+        </aside>
+
+        <section class="panel board-wrap">
+          <div class="head">
+            <div>
+              <p id="levelEyebrow" class="eyebrow">Sin nivel</p>
+              <h2 id="levelTitle">Carga un JSON</h2>
+            </div>
+            <div class="actions">
+              <button id="hintButton" class="ghost" disabled type="button">Pista</button>
+              <button id="playMainButton" class="secondary" disabled type="button">Probar linea</button>
+            </div>
+          </div>
+
+          <div id="status" class="status">Pega el nivel y presiona Cargar JSON.</div>
+
+          <div class="status">
+            <strong>Probar jugando</strong><br />
+            Toca una pieza de tu bando y luego una casilla legal. Pista marca el mejor movimiento de la ruta ganadora; Probar linea ejecuta esa ruta automaticamente.
+          </div>
+
+          <div id="board" class="board"></div>
+
+          <div class="card-grid">
+            <div class="metric"><span>Dificultad</span><strong id="difficultyValue">-</strong></div>
+            <div class="metric"><span>Objetivo</span><strong id="objectiveValue">-</strong></div>
+            <div class="metric"><span>Movimientos jugador</span><strong id="playerMovesValue">-</strong></div>
+            <div class="metric"><span>Estado</span><strong id="stateValue">-</strong></div>
+            <div class="metric"><span>Calidad</span><strong id="qualityValue">-</strong></div>
+          </div>
+        </section>
+
+        <aside class="panel stack">
+          <div class="head">
+            <h2>Linea</h2>
+          </div>
+          <div id="lineList" class="line-list"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script>
+      const pieceMap = {
+        king: { short: "K", symbol: { black: "♚", white: "♔" } },
+        queen: { short: "Q", symbol: { black: "♛", white: "♕" } },
+        rook: { short: "R", symbol: { black: "♜", white: "♖" } },
+        bishop: { short: "B", symbol: { black: "♝", white: "♗" } },
+        knight: { short: "N", symbol: { black: "♞", white: "♘" } },
+        pawn: { short: "P", symbol: { black: "♟", white: "♙" } },
+      };
+      const pieceValue = {
+        bishop: 330,
+        king: 0,
+        knight: 320,
+        pawn: 100,
+        queen: 900,
+        rook: 500,
+      };
+
+      const state = {
+        activeLine: null,
+        exhaustiveReport: null,
+        exhaustiveRunning: false,
+        exporting: false,
+        hintMove: null,
+        importing: false,
+        importedLevels: null,
+        lastMove: null,
+        level: null,
+        pieces: [],
+        selectedId: null,
+        stepIndex: 0,
+        validation: null,
+        playerMoves: 0,
+      };
+
+      const $ = (selector) => document.querySelector(selector);
+      const boardEl = $("#board");
+      const statusEl = $("#status");
+      const lineListEl = $("#lineList");
+
+      function clone(value) {
+        return JSON.parse(JSON.stringify(value));
+      }
+
+      function setStatus(message, kind = "") {
+        statusEl.className = `status ${kind}`;
+        statusEl.textContent = message;
+      }
+
+      function sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      function randomSeed() {
+        const values = new Uint32Array(2);
+
+        if (globalThis.crypto?.getRandomValues) {
+          globalThis.crypto.getRandomValues(values);
+        } else {
+          values[0] = Math.floor(Math.random() * 2 ** 32);
+          values[1] = Date.now();
+        }
+
+        return `${Date.now().toString(36)}-${values[0].toString(36)}-${values[1].toString(36)}`;
+      }
+
+      function promptSideConfig(value) {
+        const playerSide = value === "black" ? "black" : "white";
+        const defenderSide = playerSide === "white" ? "black" : "white";
+
+        return {
+          defenderKingId: defenderSide === "white" ? "WK" : "BK",
+          defenderLabel: defenderSide === "white" ? "blancas" : "negras",
+          defenderPrefix: defenderSide === "white" ? "W" : "B",
+          defenderSide,
+          playerKingId: playerSide === "white" ? "WK" : "BK",
+          playerLabel: playerSide === "white" ? "blancas" : "negras",
+          playerPrefix: playerSide === "white" ? "W" : "B",
+          playerSide,
+        };
+      }
+
+      function promptObjectiveConfig(value, playerLabel) {
+        if (value === "check_1") {
+          return {
+            finalFlag: "check=true y checkmate=false",
+            maxPlayerMoves: 1,
+            movementRule: "exactamente 1 movimiento del jugador",
+            objective: `Dar jaque en 1 movimiento de ${playerLabel}.`,
+            target: "jaque",
+          };
+        }
+
+        const maxPlayerMoves = Number(value.replace("mate_", "")) || 1;
+
+        return {
+          finalFlag: "check=true y checkmate=true",
+          maxPlayerMoves,
+          movementRule: `exactamente ${maxPlayerMoves} movimiento${maxPlayerMoves === 1 ? "" : "s"} del jugador`,
+          objective: `Dar jaque mate en exactamente ${maxPlayerMoves} movimiento${maxPlayerMoves === 1 ? "" : "s"} de ${playerLabel}.`,
+          target: "jaque mate",
+        };
+      }
+
+      function difficultyProfile(difficulty, width, height, objective) {
+        const area = width * height;
+
+        if (difficulty === "facil") {
+          return {
+            enemyStyle: "El rival puede defender con el rey o una pieza simple.",
+            hardRules: `- FACIL debe sentirse claro: una idea principal, pocas piezas y pista directa.
+- Evita defensas largas o sacrificios escondidos.
+- Puede haber una jugada evidente, siempre que sea legal y limpia.`,
+            pieceBudget: area >= 25 ? "4 a 6 piezas totales" : "3 a 4 piezas totales",
+          };
+        }
+
+        if (difficulty === "medio") {
+          return {
+            enemyStyle: "El rival debe tener al menos una respuesta legal interesante si el jugador falla.",
+            hardRules: `- MEDIO debe requerir calcular al menos una respuesta del rival.
+- Incluye una pieza rival activa que pueda castigar una jugada incorrecta.
+- Evita que la primera jugada sea mate o jaque obvio, salvo si el objetivo es jaque en 1.`,
+            pieceBudget: area >= 25 ? "6 a 8 piezas totales" : "4 a 6 piezas totales",
+          };
+        }
+
+        return {
+          enemyStyle: "El rival debe jugar la defensa mas fuerte posible, no cooperar. Sus respuestas en main_line deben ser defensas duras y legales.",
+          hardRules: `- DIFICIL debe ser realmente dificil: el jugador debe pensar, no solo mover la pieza mas obvia.
+- Usa ${area >= 25 ? "8 a 11" : "6 a 8"} piezas totales si el tablero lo permite, con minimo 2 piezas rivales activas ademas del rey.
+- El primer movimiento del jugador debe ser preferentemente tranquilo, de preparacion, sacrificio o bloqueo; evita jaque inmediato salvo que el objetivo sea jaque en 1.
+- Debe haber al menos 2 jugadas legales tentadoras que parezcan buenas pero fallen ante una respuesta fuerte del rival.
+- La ruta principal debe incluir una idea tactica clara: atraccion, bloqueo, pieza clavada, desvio, sacrificio, zugzwang, corte de escape o red de mate.
+- El rival debe tener una pieza que pueda capturar, bloquear, escapar o dar contrajuego si el jugador falla.
+- No uses una dama que simplemente viaje en linea recta a dar mate obvio.
+- Si el nivel puede resolverse antes de ${objective.maxPlayerMoves} movimientos del jugador, descartalo y genera otro.
+- Para dificultad dificil real, 5x5 suele funcionar mejor que 3x3/4x4 porque permite defensas y trampas mas interesantes.`,
+          pieceBudget: area >= 25 ? "8 a 11 piezas totales" : "6 a 8 piezas totales",
+        };
+      }
+
+      function buildAiPrompt() {
+        const boardSize = $("#promptBoardSize").value;
+        const [width, height] = boardSize.split("x").map(Number);
+        const difficulty = $("#promptDifficulty").value;
+        const theme = $("#promptTheme").value;
+        const side = promptSideConfig($("#promptSide").value);
+        const objective = promptObjectiveConfig($("#promptObjective").value, side.playerLabel);
+        const seed = randomSeed();
+        const profile = difficultyProfile(difficulty, width, height, objective);
+
+        return `Necesito que generes UN nivel JSON para mi validador de ajedrez reducido.
+Responde SOLO JSON valido. No uses markdown, no explicaciones, no texto fuera del JSON.
+
+CONFIGURACION PEDIDA
+- Semilla aleatoria obligatoria: ${seed}
+- Tablero: ${width}x${height}
+- Coordenadas validas: x=0..${width - 1}, y=0..${height - 1}
+- Orientacion: y=${height - 1} arriba, y=0 abajo
+- Dificultad: ${difficulty}
+- Bando del jugador: ${side.playerLabel} (${side.playerSide})
+- Bando rival: ${side.defenderLabel} (${side.defenderSide})
+- Estilo tactico: ${theme}
+- Objetivo: ${objective.objective}
+- Cantidad exacta de movimientos del jugador: ${objective.maxPlayerMoves}
+- Piezas sugeridas: ${profile.pieceBudget}
+
+DIFICULTAD REAL
+${profile.hardRules}
+
+REGLAS IMPORTANTES
+- Debe ser una posicion legal dentro del tablero.
+- side_to_move siempre debe ser "${side.playerSide}".
+- No uses enroque, en passant ni promocion.
+- Todas las piezas deben tener id unico: WK, WQ, WR, WB, WN, WP1, BK, BQ, BR, BB, BN, BP1, etc.
+- Nunca se captura un rey. El mate o jaque se marca sobre el rey rival, no se captura.
+- Prohibido poner "capture": "BK" o "capture": "WK".
+- Prohibido dejar texto de razonamiento o errores internos como "CORRECCION INTERNA", "recalculando", "no, espera" o contradicciones dentro de notation/description/hint.
+- Si al revisar internamente detectas que una jugada no es legal o no da jaque/mate, descarta TODO ese nivel y genera otro antes de responder.
+- No marques "check": true si despues de aplicar la jugada la pieza no ataca realmente al rey rival.
+- No marques "checkmate": true si el rey rival todavia tiene una jugada legal.
+- main_line debe alternar ${side.playerSide}/${side.defenderSide} cuando haya respuestas rivales.
+- La ultima jugada del jugador (${side.playerSide}) debe cumplir exactamente: ${objective.finalFlag}.
+- main_line debe contener ${objective.movementRule}. No puede resolver antes.
+- winning_moves_only debe contener exactamente ${objective.maxPlayerMoves} jugada${objective.maxPlayerMoves === 1 ? "" : "s"} del jugador.
+- hint_route debe contener exactamente ${objective.maxPlayerMoves} pista${objective.maxPlayerMoves === 1 ? "" : "s"}, una por cada movimiento del jugador.
+- Si el objetivo es jaque en 1, main_line debe tener solo una jugada del jugador.
+- Si el objetivo es mate en N, main_line debe terminar con mate real exactamente en la jugada N del jugador; las jugadas anteriores NO deben ser mate.
+- La posicion inicial no debe estar ya resuelta; ${side.playerSide} debe tener que mover.
+- Si el jugador se equivoca, el rival deberia tener forma de responder con una jugada legal fuerte. ${profile.enemyStyle}
+- winning_moves_only debe contener SOLO las jugadas del jugador en orden, sin respuestas rivales.
+- hint_route debe contener la misma ruta optima que winning_moves_only y sera usada por la app para el boton Pista.
+- Cada entrada de hint_route debe traer piece_id, piece, from, to, capture, checkmate y una frase "hint" que explique por que es el mejor movimiento.
+- Las coordenadas de las jugadas del jugador en main_line, winning_moves_only y hint_route deben coincidir exactamente.
+
+VARIEDAD / ALEATORIEDAD
+- Usa la semilla ${seed} para variar de verdad el nivel.
+- No repitas siempre el mismo patron de dama/torre.
+- Elige aleatoriamente entre piezas, esquinas, columnas, diagonales, bloqueos, capturas y redes de rey.
+- Cambia tema tactico si la primera idea parece comun.
+- Antes de responder, revisa internamente que la linea sea legal y que la ultima jugada cumpla el objetivo.
+
+FORMATO EXACTO DE SALIDA
+{
+  "level_id": "nivel_auto_${difficulty}_${boardSize.replace("x", "_")}_${seed}",
+  "title": "Nombre corto del nivel",
+  "difficulty": "${difficulty}",
+  "board_size": { "width": ${width}, "height": ${height} },
+  "coordinate_system": {
+    "x_values": [${Array.from({ length: width }, (_, index) => index).join(", ")}],
+    "y_values": [${Array.from({ length: height }, (_, index) => index).join(", ")}],
+    "orientation": "y=${height - 1} arriba, y=0 abajo"
+  },
+  "rules": {
+    "side_to_move": "${side.playerSide}",
+    "objective": "${objective.objective}",
+    "max_player_moves": ${objective.maxPlayerMoves},
+    ${side.playerSide === "white" ? `"max_white_moves": ${objective.maxPlayerMoves},` : `"max_black_moves": ${objective.maxPlayerMoves},`}
+    "promotion": false,
+    "castling": false,
+    "en_passant": false,
+    "lose_condition": "Si el jugador no cumple el objetivo exactamente en el numero pedido de movimientos, pierde.",
+    "continue_after_wrong_move": true,
+    "wrong_move_behavior": "Si el jugador no sigue la linea correcta, el rival responde con una jugada fuerte y el nivel puede perderse."
+  },
+  "initial_position": {
+    "white": [
+      {
+        "id": "WK",
+        "piece": "king",
+        "name": "Rey blanco",
+        "position": { "x": ${side.playerSide === "white" ? 0 : width - 1}, "y": ${side.playerSide === "white" ? 0 : height - 1} }
+      }${side.playerSide === "white" ? `,
+      {
+        "id": "WR",
+        "piece": "rook",
+        "name": "Torre blanca",
+        "position": { "x": 0, "y": 1 }
+      }` : ""}
+    ],
+    "black": [
+      {
+        "id": "BK",
+        "piece": "king",
+        "name": "Rey negro",
+        "position": { "x": ${side.playerSide === "white" ? width - 1 : 0}, "y": ${side.playerSide === "white" ? height - 1 : 0} }
+      }${side.playerSide === "black" ? `,
+      {
+        "id": "BR",
+        "piece": "rook",
+        "name": "Torre negra",
+        "position": { "x": 0, "y": 1 }
+      }` : ""}
+    ]
+  },
+  "main_line": [
+    {
+      "turn": 1,
+      "side": "${side.playerSide}",
+      "move_number_player": 1,
+      "piece_id": "${side.playerPrefix}R",
+      "piece": "rook",
+      "from": { "x": 0, "y": 1 },
+      "to": { "x": ${width - 1}, "y": 1 },
+      "capture": null,
+      "check": true,
+      "checkmate": ${objective.target === "jaque mate" && objective.maxPlayerMoves === 1 ? "true" : "false"},
+      "notation": "1. descripcion corta",
+      "description": "Por que esta jugada funciona."
+    }
+  ],
+  "winning_moves_only": [
+    {
+      "player_move": 1,
+      "side": "${side.playerSide}",
+      "piece_id": "${side.playerPrefix}R",
+      "piece": "rook",
+      "from": { "x": 0, "y": 1 },
+      "to": { "x": ${width - 1}, "y": 1 },
+      "capture": null,
+      "checkmate": ${objective.target === "jaque mate" && objective.maxPlayerMoves === 1 ? "true" : "false"}
+    }
+  ],
+  "hint_route": [
+    {
+      "player_move": 1,
+      "side": "${side.playerSide}",
+      "piece_id": "${side.playerPrefix}R",
+      "piece": "rook",
+      "from": { "x": 0, "y": 1 },
+      "to": { "x": ${width - 1}, "y": 1 },
+      "capture": null,
+      "checkmate": ${objective.target === "jaque mate" && objective.maxPlayerMoves === 1 ? "true" : "false"},
+      "hint": "Explica aqui por que esta es la mejor jugada."
+    }
+  ]
+}
+
+IMPORTANTE: reemplaza el ejemplo por una posicion real, legal, creativa y distinta usando la semilla. El campo hint_route debe coincidir con la mejor ruta real de main_line. Responde solamente el objeto JSON final.`;
+      }
+
+      async function copyPrompt() {
+        const text = $("#promptOutput").value;
+
+        if (!text.trim()) {
+          return;
+        }
+
+        try {
+          await navigator.clipboard.writeText(text);
+          setStatus("Prompt copiado. Pegalo en tu IA y vuelve con el JSON.", "good");
+        } catch {
+          $("#promptOutput").select();
+          document.execCommand("copy");
+          setStatus("Prompt seleccionado/copiadito. Pegalo en tu IA.", "good");
+        }
+      }
+
+      function refreshPrompt() {
+        $("#promptOutput").value = buildAiPrompt();
+        setStatus("Prompt nuevo listo para copiar.", "");
+      }
+
+      function refreshSimilarPrompt() {
+        $("#promptOutput").value = buildAiPrompt();
+        setStatus("Prompt parecido listo, con nueva semilla.", "");
+      }
+
+      function normalizeSide(side) {
+        return side === "black" || side === "negras" ? "black" : "white";
+      }
+
+      function otherSide(side) {
+        return side === "white" ? "black" : "white";
+      }
+
+      function pieceAt(pieces, x, y) {
+        return pieces.find((piece) => piece.x === x && piece.y === y);
+      }
+
+      function getKing(pieces, side) {
+        return pieces.find((piece) => piece.side === side && piece.piece === "king");
+      }
+
+      function sameMove(first, second) {
+        return Boolean(
+          first &&
+            second &&
+            first.from.x === second.from.x &&
+            first.from.y === second.from.y &&
+            first.to.x === second.to.x &&
+            first.to.y === second.to.y,
+        );
+      }
+
+      function sizeOf(level) {
+        return {
+          height: Number(level?.board_size?.height ?? 4),
+          width: Number(level?.board_size?.width ?? 4),
+        };
+      }
+
+      function inBoard(level, x, y) {
+        const { width, height } = sizeOf(level);
+        return x >= 0 && y >= 0 && x < width && y < height;
+      }
+
+      function initialPieces(level) {
+        const pieces = [];
+
+        for (const side of ["white", "black"]) {
+          for (const item of level?.initial_position?.[side] ?? []) {
+            pieces.push({
+              id: item.id,
+              name: item.name,
+              piece: item.piece,
+              side,
+              symbol: item.symbol ?? pieceMap[item.piece]?.symbol?.[side] ?? "?",
+              x: item.position.x,
+              y: item.position.y,
+            });
+          }
+        }
+
+        return pieces;
+      }
+
+      function pathClear(piece, to, pieces) {
+        const dx = Math.sign(to.x - piece.x);
+        const dy = Math.sign(to.y - piece.y);
+        let x = piece.x + dx;
+        let y = piece.y + dy;
+
+        while (x !== to.x || y !== to.y) {
+          if (pieceAt(pieces, x, y)) {
+            return false;
+          }
+
+          x += dx;
+          y += dy;
+        }
+
+        return true;
+      }
+
+      function attacks(piece, to, pieces) {
+        if (piece.x === to.x && piece.y === to.y) {
+          return false;
+        }
+
+        const dx = Math.abs(to.x - piece.x);
+        const dy = Math.abs(to.y - piece.y);
+
+        if (piece.piece === "king") {
+          return dx <= 1 && dy <= 1;
+        }
+
+        if (piece.piece === "queen") {
+          return (dx === dy || dx === 0 || dy === 0) && pathClear(piece, to, pieces);
+        }
+
+        if (piece.piece === "rook") {
+          return (dx === 0 || dy === 0) && pathClear(piece, to, pieces);
+        }
+
+        if (piece.piece === "bishop") {
+          return dx === dy && pathClear(piece, to, pieces);
+        }
+
+        if (piece.piece === "knight") {
+          return (dx === 1 && dy === 2) || (dx === 2 && dy === 1);
+        }
+
+        if (piece.piece === "pawn") {
+          const direction = piece.side === "white" ? 1 : -1;
+          return to.y === piece.y + direction && dx === 1;
+        }
+
+        return false;
+      }
+
+      function canMoveRaw(level, piece, to, pieces) {
+        if (!inBoard(level, to.x, to.y)) {
+          return false;
+        }
+
+        const target = pieceAt(pieces, to.x, to.y);
+
+        if (target?.side === piece.side || target?.piece === "king") {
+          return false;
+        }
+
+        if (piece.piece === "pawn") {
+          const direction = piece.side === "white" ? 1 : -1;
+
+          if (to.x === piece.x && to.y === piece.y + direction) {
+            return !target;
+          }
+
+          return attacks(piece, to, pieces) && Boolean(target);
+        }
+
+        return attacks(piece, to, pieces);
+      }
+
+      function applyMove(pieces, move) {
+        const moving = pieces.find((piece) => piece.id === move.piece_id);
+
+        if (!moving) {
+          return pieces;
+        }
+
+        return pieces
+          .filter((piece) => piece.id === moving.id || piece.x !== move.to.x || piece.y !== move.to.y)
+          .map((piece) =>
+            piece.id === moving.id
+              ? {
+                  ...piece,
+                  x: move.to.x,
+                  y: move.to.y,
+                }
+              : piece,
+          );
+      }
+
+      function isInCheck(level, pieces, side) {
+        const king = getKing(pieces, side);
+
+        if (!king) {
+          return false;
+        }
+
+        return pieces.some(
+          (piece) => piece.side !== side && attacks(piece, { x: king.x, y: king.y }, pieces),
+        );
+      }
+
+      function legalMovesForPiece(level, piece, pieces) {
+        const { width, height } = sizeOf(level);
+        const moves = [];
+
+        for (let y = 0; y < height; y += 1) {
+          for (let x = 0; x < width; x += 1) {
+            const move = {
+              from: { x: piece.x, y: piece.y },
+              piece_id: piece.id,
+              side: piece.side,
+              to: { x, y },
+            };
+
+            if (!canMoveRaw(level, piece, move.to, pieces)) {
+              continue;
+            }
+
+            if (isInCheck(level, applyMove(pieces, move), piece.side)) {
+              continue;
+            }
+
+            moves.push(move);
+          }
+        }
+
+        return moves;
+      }
+
+      function legalMovesForSide(level, pieces, side) {
+        return pieces
+          .filter((piece) => piece.side === side)
+          .flatMap((piece) => legalMovesForPiece(level, piece, pieces));
+      }
+
+      function isCheckmate(level, pieces, side) {
+        return isInCheck(level, pieces, side) && legalMovesForSide(level, pieces, side).length === 0;
+      }
+
+      function objectiveKind(level) {
+        const playerSide = normalizeSide(level?.rules?.side_to_move ?? "white");
+        const finalPlayerMove = [...(level?.main_line ?? [])]
+          .reverse()
+          .find((move) => normalizeSide(move.side) === playerSide);
+        const objective = String(level?.rules?.objective ?? "").toLowerCase();
+
+        return finalPlayerMove?.checkmate || objective.includes("mate") ? "checkmate" : "check";
+      }
+
+      function objectiveMet(level, pieces) {
+        const playerSide = normalizeSide(level?.rules?.side_to_move ?? "white");
+        const defenderSide = otherSide(playerSide);
+
+        return objectiveKind(level) === "checkmate"
+          ? isCheckmate(level, pieces, defenderSide)
+          : isInCheck(level, pieces, defenderSide);
+      }
+
+      function positionKey(pieces) {
+        return pieces
+          .map((piece) => `${piece.id}:${piece.side}:${piece.piece}@${piece.x},${piece.y}`)
+          .sort()
+          .join("|");
+      }
+
+      function countMateThreats(level, pieces, side) {
+        return legalMovesForSide(level, pieces, side).filter((move) =>
+          isCheckmate(level, applyMove(pieces, move), otherSide(side)),
+        ).length;
+      }
+
+      function countCheckThreats(level, pieces, side) {
+        return legalMovesForSide(level, pieces, side).filter((move) =>
+          isInCheck(level, applyMove(pieces, move), otherSide(side)),
+        ).length;
+      }
+
+      function materialBalance(pieces, side) {
+        return pieces.reduce((total, piece) => {
+          const value = pieceValue[piece.piece] ?? 0;
+          return total + (piece.side === side ? value : -value);
+        }, 0);
+      }
+
+      function moveSortValue(level, pieces, move, attackingSide) {
+        const target = pieceAt(pieces, move.to.x, move.to.y);
+        const after = applyMove(pieces, move);
+
+        return (
+          Number(isCheckmate(level, after, otherSide(attackingSide))) * 1000000 +
+          Number(isInCheck(level, after, otherSide(attackingSide))) * 100000 +
+          (target?.side === otherSide(attackingSide) ? pieceValue[target.piece] ?? 0 : 0) * 100 +
+          (pieceValue[pieces.find((piece) => piece.id === move.piece_id)?.piece] ?? 0)
+        );
+      }
+
+      function canPlayerForceMate(level, pieces, playerSide, playerMovesLeft, cache = new Map()) {
+        const defenderSide = otherSide(playerSide);
+
+        if (isCheckmate(level, pieces, defenderSide)) {
+          return true;
+        }
+
+        if (playerMovesLeft <= 0) {
+          return false;
+        }
+
+        const key = `${playerSide}:${playerMovesLeft}:${positionKey(pieces)}`;
+
+        if (cache.has(key)) {
+          return cache.get(key);
+        }
+
+        const playerMoves = legalMovesForSide(level, pieces, playerSide).sort(
+          (first, second) =>
+            moveSortValue(level, pieces, second, playerSide) -
+            moveSortValue(level, pieces, first, playerSide),
+        );
+
+        for (const playerMove of playerMoves) {
+          const afterPlayer = applyMove(pieces, playerMove);
+
+          if (isCheckmate(level, afterPlayer, defenderSide)) {
+            cache.set(key, true);
+            return true;
+          }
+
+          if (playerMovesLeft <= 1) {
+            continue;
+          }
+
+          const defenderMoves = legalMovesForSide(level, afterPlayer, defenderSide);
+
+          if (!defenderMoves.length) {
+            continue;
+          }
+
+          const allDefensesFail = defenderMoves.every((defenderMove) =>
+            canPlayerForceMate(
+              level,
+              applyMove(afterPlayer, defenderMove),
+              playerSide,
+              playerMovesLeft - 1,
+              cache,
+            ),
+          );
+
+          if (allDefensesFail) {
+            cache.set(key, true);
+            return true;
+          }
+        }
+
+        cache.set(key, false);
+        return false;
+      }
+
+      function forcedMateDistance(level, pieces, playerSide, playerMovesLeft, cache = new Map()) {
+        const defenderSide = otherSide(playerSide);
+
+        if (isCheckmate(level, pieces, defenderSide)) {
+          return 0;
+        }
+
+        if (playerMovesLeft <= 0) {
+          return Infinity;
+        }
+
+        const key = `${playerSide}:${playerMovesLeft}:${positionKey(pieces)}`;
+
+        if (cache.has(key)) {
+          return cache.get(key);
+        }
+
+        let bestDistance = Infinity;
+        const playerMoves = legalMovesForSide(level, pieces, playerSide).sort(
+          (first, second) =>
+            moveSortValue(level, pieces, second, playerSide) -
+            moveSortValue(level, pieces, first, playerSide),
+        );
+
+        for (const playerMove of playerMoves) {
+          const afterPlayer = applyMove(pieces, playerMove);
+
+          if (isCheckmate(level, afterPlayer, defenderSide)) {
+            bestDistance = Math.min(bestDistance, 1);
+            continue;
+          }
+
+          if (playerMovesLeft <= 1) {
+            continue;
+          }
+
+          const defenderMoves = legalMovesForSide(level, afterPlayer, defenderSide);
+
+          if (!defenderMoves.length) {
+            continue;
+          }
+
+          const distances = defenderMoves.map((defenderMove) =>
+            forcedMateDistance(
+              level,
+              applyMove(afterPlayer, defenderMove),
+              playerSide,
+              playerMovesLeft - 1,
+              cache,
+            ),
+          );
+
+          if (distances.every(Number.isFinite)) {
+            bestDistance = Math.min(bestDistance, 1 + Math.max(...distances));
+          }
+        }
+
+        cache.set(key, bestDistance);
+        return bestDistance;
+      }
+
+      function evaluateAiResponse(level, pieces, move, playerSide, playerMovesLeft, cache = new Map()) {
+        const defenderSide = otherSide(playerSide);
+        const target = pieceAt(pieces, move.to.x, move.to.y);
+        const after = applyMove(pieces, move);
+        const mateDistance = forcedMateDistance(
+          level,
+          after,
+          playerSide,
+          playerMovesLeft,
+          cache,
+        );
+        const playerStillForcesMate = Number.isFinite(mateDistance);
+        const defenderKing = getKing(after, defenderSide);
+        const mobility = defenderKing
+          ? legalMovesForPiece(level, defenderKing, after).length
+          : 0;
+        const score =
+          (playerStillForcesMate ? -1000000 + mateDistance * 80000 : 1000000) +
+          (target?.side === playerSide ? pieceValue[target.piece] ?? 0 : 0) * 35 -
+          countMateThreats(level, after, playerSide) * 45000 -
+          countCheckThreats(level, after, playerSide) * 4000 +
+          countCheckThreats(level, after, defenderSide) * 900 +
+          (isInCheck(level, after, defenderSide) ? -70000 : 0) +
+          materialBalance(after, defenderSide) * 2 +
+          mobility * 120;
+
+        return {
+          move,
+          mateDistance,
+          mobility,
+          playerStillForcesMate,
+          score,
+          threats: {
+            player_checks: countCheckThreats(level, after, playerSide),
+            player_mates: countMateThreats(level, after, playerSide),
+          },
+        };
+      }
+
+      function scoreAiResponse(level, pieces, move, playerSide, playerMovesLeft) {
+        return evaluateAiResponse(level, pieces, move, playerSide, playerMovesLeft).score;
+      }
+
+      function chooseAiResponse(level, pieces, playerSide, playerMovesLeft) {
+        const defenderSide = otherSide(playerSide);
+        const moves = legalMovesForSide(level, pieces, defenderSide);
+
+        if (!moves.length) {
+          return null;
+        }
+
+        const cache = new Map();
+        const evaluated = moves
+          .map((move) =>
+            evaluateAiResponse(level, pieces, move, playerSide, playerMovesLeft, cache),
+          )
+          .sort((first, second) => second.score - first.score);
+        const mateBreakers = evaluated.filter((item) => !item.playerStillForcesMate);
+        const best = (mateBreakers.length ? mateBreakers : evaluated)[0];
+
+        return {
+          ...best,
+          mode: "max_power_minimax",
+          searchedLegalResponses: moves.length,
+        };
+      }
+
+      function moveRecord(move, piecesBefore, extra = {}) {
+        const piece = piecesBefore.find((item) => item.id === move.piece_id);
+        const target = pieceAt(piecesBefore, move.to.x, move.to.y);
+
+        return {
+          capture: target?.side !== piece?.side ? target?.id ?? null : null,
+          from: clone(move.from),
+          piece: piece?.piece ?? null,
+          piece_id: move.piece_id,
+          side: move.side,
+          to: clone(move.to),
+          ...extra,
+        };
+      }
+
+      function registerGeneratedResponse(level, move, score, reason, piecesBefore = state.pieces, metadata = {}) {
+        const record = moveRecord(move, piecesBefore, {
+          generated_at: new Date().toISOString(),
+          position_key: positionKey(piecesBefore),
+          reason,
+          score: Math.round(score),
+          ...metadata,
+        });
+
+        level.ai_generated_responses ??= [];
+        const exists = level.ai_generated_responses.some(
+          (item) =>
+            item.position_key === record.position_key &&
+            item.piece_id === record.piece_id &&
+            item.from?.x === record.from.x &&
+            item.from?.y === record.from.y &&
+            item.to?.x === record.to.x &&
+            item.to?.y === record.to.y,
+        );
+
+        if (!exists) {
+          level.ai_generated_responses.push(record);
+        }
+
+        return !exists;
+      }
+
+      function moveLabel(move) {
+        return `(${move.from.x},${move.from.y}) -> (${move.to.x},${move.to.y})`;
+      }
+
+      function validateMove(level, pieces, move, index) {
+        const piece = pieces.find((item) => item.id === move.piece_id);
+
+        if (!piece) {
+          return {
+            ok: false,
+            message: `${index + 1}. No existe la pieza ${move.piece_id}.`,
+          };
+        }
+
+        if (piece.x !== move.from.x || piece.y !== move.from.y) {
+          return {
+            ok: false,
+            message: `${index + 1}. ${move.piece_id} no esta en (${move.from.x},${move.from.y}).`,
+          };
+        }
+
+        if (piece.side !== normalizeSide(move.side)) {
+          return {
+            ok: false,
+            message: `${index + 1}. El turno dice ${move.side}, pero ${move.piece_id} es ${piece.side}.`,
+          };
+        }
+
+        const legal = legalMovesForPiece(level, piece, pieces).some((candidate) =>
+          sameMove(candidate, move),
+        );
+
+        if (!legal) {
+          return {
+            ok: false,
+            message: `${index + 1}. ${move.piece_id} ${moveLabel(move)} no es legal.`,
+          };
+        }
+
+        const target = pieceAt(pieces, move.to.x, move.to.y);
+
+        if (target?.piece === "king" || move.capture === "BK" || move.capture === "WK") {
+          return {
+            ok: false,
+            message: `${index + 1}. No se captura el rey; se debe marcar jaque o mate sin quitarlo del tablero.`,
+          };
+        }
+
+        if (move.capture && target?.id !== move.capture) {
+          return {
+            ok: false,
+            message: `${index + 1}. Esperaba capturar ${move.capture}, pero hay ${target?.id ?? "nada"}.`,
+          };
+        }
+
+        const afterMove = applyMove(pieces, move);
+        const defenderSide = otherSide(piece.side);
+        const actualCheck = isInCheck(level, afterMove, defenderSide);
+        const actualMate = isCheckmate(level, afterMove, defenderSide);
+
+        if (move.check === true && !actualCheck) {
+          return {
+            ok: false,
+            message: `${index + 1}. Esta marcada como jaque, pero el motor no ve jaque real.`,
+          };
+        }
+
+        if (move.check === false && actualCheck) {
+          return {
+            ok: false,
+            message: `${index + 1}. La jugada da jaque real, pero check esta en false.`,
+          };
+        }
+
+        if (move.checkmate === true && !actualMate) {
+          return {
+            ok: false,
+            message: `${index + 1}. Esta marcada como mate, pero el motor no ve mate real.`,
+          };
+        }
+
+        return {
+          ok: true,
+          message: `${index + 1}. ${move.notation ?? moveLabel(move)} legal.`,
+        };
+      }
+
+      function validateLevel(level) {
+        const details = [];
+        let pieces = initialPieces(level);
+        const playerSide = normalizeSide(level?.rules?.side_to_move ?? "white");
+        const defenderSide = otherSide(playerSide);
+        let playerMoves = 0;
+        let finalMate = false;
+
+        if (!level?.main_line?.length) {
+          return {
+            details: ["No hay main_line."],
+            ok: false,
+            pieces,
+            summary: "No hay linea principal.",
+          };
+        }
+
+        for (const [index, move] of level.main_line.entries()) {
+          const expectedSide = index % 2 === 0 ? playerSide : defenderSide;
+
+          if (normalizeSide(move.side) !== expectedSide) {
+            const result = {
+              ok: false,
+              message: `${index + 1}. Turno incorrecto: esperaba ${expectedSide}, pero la jugada dice ${move.side}.`,
+            };
+            details.push(result);
+
+            return {
+              details,
+              ok: false,
+              pieces,
+              summary: result.message,
+            };
+          }
+
+          const result = validateMove(level, pieces, move, index);
+          details.push(result);
+
+          if (!result.ok) {
+            return {
+              details,
+              ok: false,
+              pieces,
+              summary: result.message,
+            };
+          }
+
+          pieces = applyMove(pieces, move);
+
+          if (normalizeSide(move.side) === playerSide) {
+            playerMoves += 1;
+          }
+
+          if (move.checkmate) {
+            finalMate = isCheckmate(level, pieces, otherSide(normalizeSide(move.side)));
+            details.push({
+              ok: finalMate,
+              message: finalMate
+                ? `${index + 1}. El checkmate marcado es real.`
+                : `${index + 1}. Esta marcado como mate, pero el motor no ve mate.`,
+            });
+          }
+        }
+
+        const limit =
+          level?.rules?.max_player_moves ??
+          (playerSide === "white" ? level?.rules?.max_white_moves : level?.rules?.max_black_moves) ??
+          playerMoves;
+        const goal = objectiveKind(level);
+        const goalMet =
+          goal === "checkmate"
+            ? finalMate || isCheckmate(level, pieces, defenderSide)
+            : isInCheck(level, pieces, defenderSide);
+        const exactMoveCount = playerMoves === limit;
+        const ok = goalMet && exactMoveCount;
+
+        return {
+          details,
+          mate: goal === "checkmate" ? goalMet : false,
+          ok,
+          pieces,
+          playerMoves,
+          playerSide,
+          summary: ok
+            ? `Aceptable: ${goal === "checkmate" ? "mate" : "jaque"} real en ${playerMoves} movimientos del jugador (${playerSide}).`
+            : goalMet && !exactMoveCount
+              ? `Hay ${goal === "checkmate" ? "mate" : "jaque"}, pero fue en ${playerMoves} movimientos del jugador y se pidieron exactamente ${limit}.`
+              : `No aceptable: la linea principal no termina en ${goal === "checkmate" ? "mate" : "jaque"} real.`,
+        };
+      }
+
+      function qualityReport(level, validation, report) {
+        if (!level) {
+          return {
+            label: "-",
+            message: "Sin nivel cargado.",
+            status: "",
+          };
+        }
+
+        if (!validation?.ok) {
+          return {
+            label: "rechazado",
+            message: validation?.summary ?? "La linea principal no paso validacion.",
+            status: "bad",
+          };
+        }
+
+        const totalPieces =
+          (level.initial_position?.white?.length ?? 0) +
+          (level.initial_position?.black?.length ?? 0);
+        const boardArea = Number(level.board_size?.width ?? 0) * Number(level.board_size?.height ?? 0);
+
+        if (level.difficulty === "dificil" && totalPieces < 6) {
+          return {
+            label: "pocas piezas",
+            message: "Para dificultad dificil normalmente conviene mas material y mas defensas.",
+            status: "bad",
+          };
+        }
+
+        if (level.difficulty === "dificil" && boardArea < 16) {
+          return {
+            label: "tablero chico",
+            message: "Puede ser dificil, pero 4x4 o 5x5 suele dar mas calculo real.",
+            status: "bad",
+          };
+        }
+
+        if (!report) {
+          return {
+            label: "sin blindar",
+            message: "Valido en linea principal, falta Blindar todo para revisar defensas y mates alternativos.",
+            status: "",
+          };
+        }
+
+        const warnings = report.warnings ?? [];
+
+        if (!warnings.length) {
+          return {
+            label: "alta",
+            message: "Sin advertencias del blindaje.",
+            status: "good",
+          };
+        }
+
+        const warningText = warnings.map((warning) => warning.message ?? "").join(" | ").toLowerCase();
+
+        if (warningText.includes("mate alternativo")) {
+          return {
+            label: "mate alternativo",
+            message: "Hay otra solucion fuera de la ruta principal.",
+            status: "bad",
+          };
+        }
+
+        if (warningText.includes("conserva mate forzado")) {
+          return {
+            label: "muy facil",
+            message: "Aun con la mejor defensa, el jugador conserva mate forzado en alguna rama.",
+            status: "bad",
+          };
+        }
+
+        if (warningText.includes("sin jugadas legales") || warningText.includes("sin estar en mate")) {
+          return {
+            label: "rival debil",
+            message: "El rival puede quedarse sin respuesta util sin que sea mate.",
+            status: "bad",
+          };
+        }
+
+        return {
+          label: `${warnings.length} alertas`,
+          message: "Revisa las advertencias del blindaje.",
+          status: "bad",
+        };
+      }
+
+      function findPunishment(level, playerMove) {
+        for (const item of level?.wrong_first_move_punishments ?? []) {
+          if (sameMove(item.example_player_move, playerMove)) {
+            return (
+              item.defender_punishment ??
+              item.enemy_punishment ??
+              item.rival_punishment ??
+              item.black_punishment ??
+              null
+            );
+          }
+        }
+
+        return null;
+      }
+
+      function findVariantAfterFirstMove(level, pieces) {
+        for (const variant of level?.secondary_lines_after_correct_first_move ?? []) {
+          const defenderMove =
+            variant?.trigger?.defender_move ??
+            variant?.trigger?.enemy_move ??
+            variant?.trigger?.rival_move ??
+            variant?.trigger?.black_move;
+
+          if (!defenderMove) {
+            continue;
+          }
+
+          const piece = pieces.find((item) => item.id === defenderMove.piece_id);
+
+          if (piece && legalMovesForPiece(level, piece, pieces).some((move) => sameMove(move, defenderMove))) {
+            return {
+              line: [defenderMove, ...(variant.continuation ?? [])],
+              variant,
+            };
+          }
+        }
+
+        return null;
+      }
+
+      function expectedMove() {
+        const line = state.activeLine ?? state.level?.main_line ?? [];
+        return line[state.stepIndex] ?? null;
+      }
+
+      function nextPlayerMove() {
+        const line = state.activeLine ?? state.level?.main_line ?? [];
+        const playerSide = normalizeSide(state.level?.rules?.side_to_move ?? "white");
+
+        return line.slice(state.stepIndex).find((move) => normalizeSide(move.side) === playerSide) ?? null;
+      }
+
+      function runAutoBlackMove(wasCorrect) {
+        const expected = expectedMove();
+        const playerSide = normalizeSide(state.level?.rules?.side_to_move ?? "white");
+        const defenderSide = otherSide(playerSide);
+
+        if (expected && normalizeSide(expected.side) === defenderSide) {
+          const piece = state.pieces.find((item) => item.id === expected.piece_id);
+
+          if (piece && legalMovesForPiece(state.level, piece, state.pieces).some((move) => sameMove(move, expected))) {
+            state.pieces = applyMove(state.pieces, expected);
+            state.lastMove = expected;
+            state.stepIndex += 1;
+            setStatus(expected.description ?? expected.notation ?? "El rival respondio.", "");
+            return;
+          }
+        }
+
+        if (wasCorrect && state.playerMoves === 1) {
+          const variant = findVariantAfterFirstMove(state.level, state.pieces);
+
+          if (variant) {
+            state.activeLine = [
+              ...(state.level.main_line ?? []).slice(0, 1),
+              ...variant.line,
+            ];
+            state.stepIndex = 1;
+            runAutoBlackMove(true);
+            return;
+          }
+        }
+
+        const remainingPlayerMoves = Math.max(
+          0,
+          playerMoveLimit(state.level) - state.playerMoves,
+        );
+        const ai = chooseAiResponse(state.level, state.pieces, playerSide, remainingPlayerMoves);
+
+        if (!ai) {
+          setStatus("El rival no tiene movimientos legales.", "");
+          return;
+        }
+
+        const piecesBeforeAi = clone(state.pieces);
+        state.pieces = applyMove(state.pieces, ai.move);
+        state.lastMove = ai.move;
+        registerGeneratedResponse(
+          state.level,
+          ai.move,
+          ai.score,
+          wasCorrect
+            ? "faltaba respuesta guardada despues de una jugada correcta"
+            : "castigo IA despues de una jugada fuera de la linea",
+          piecesBeforeAi,
+          {
+            forced_mate_distance: Number.isFinite(ai.mateDistance) ? ai.mateDistance : null,
+            mode: ai.mode,
+            player_still_forces_mate: ai.playerStillForcesMate,
+            searched_legal_responses: ai.searchedLegalResponses,
+            threats_after_move: ai.threats,
+          },
+        );
+        setStatus(
+          `Respuesta IA maxima: ${ai.move.piece_id} ${moveLabel(ai.move)}. Reviso ${ai.searchedLegalResponses} defensas y quedo guardada.`,
+          "",
+        );
+      }
+
+      function playMove(move) {
+        const piece = state.pieces.find((item) => item.id === move.piece_id);
+        const playerSide = normalizeSide(state.level?.rules?.side_to_move ?? "white");
+
+        if (!piece) {
+          setStatus("Esa pieza ya no existe.", "bad");
+          return;
+        }
+
+        const legal = legalMovesForPiece(state.level, piece, state.pieces).some((candidate) =>
+          sameMove(candidate, move),
+        );
+
+        if (!legal) {
+          setStatus("Movimiento ilegal.", "bad");
+          state.selectedId = null;
+          render();
+          return;
+        }
+
+        const expected = expectedMove();
+        const wasCorrect = Boolean(
+          expected && normalizeSide(expected.side) === playerSide && sameMove(expected, move),
+        );
+        const punishment = wasCorrect ? null : findPunishment(state.level, move);
+
+        state.pieces = applyMove(state.pieces, move);
+        state.lastMove = move;
+        state.hintMove = null;
+        state.selectedId = null;
+        state.playerMoves += piece.side === playerSide ? 1 : 0;
+
+        if (wasCorrect) {
+          state.stepIndex += 1;
+        }
+
+        if (piece.side === playerSide && objectiveMet(state.level, state.pieces)) {
+          setStatus(`Victoria: ${objectiveKind(state.level) === "checkmate" ? "mate" : "jaque"} real.`, "good");
+          render();
+          return;
+        }
+
+        if (state.playerMoves >= playerMoveLimit(state.level)) {
+          setStatus("Derrota: se acabaron los movimientos del jugador sin mate.", "bad");
+          render();
+          return;
+        }
+
+        if (punishment) {
+          const defenderPiece = state.pieces.find((item) => item.id === punishment.piece_id);
+
+          if (defenderPiece && legalMovesForPiece(state.level, defenderPiece, state.pieces).some((candidate) => sameMove(candidate, punishment))) {
+            state.pieces = applyMove(state.pieces, punishment);
+            state.lastMove = punishment;
+            setStatus(punishment.description ?? "Castigo aplicado.", "bad");
+          } else {
+            setStatus("Linea incorrecta. El castigo guardado no es legal en esta posicion.", "bad");
+          }
+
+          render();
+          return;
+        }
+
+        runAutoBlackMove(wasCorrect);
+        render();
+      }
+
+      function playerSideOf(level) {
+        return normalizeSide(level?.rules?.side_to_move ?? "white");
+      }
+
+      function playerMoveLimit(level) {
+        const playerSide = playerSideOf(level);
+        return Number(
+          level?.rules?.max_player_moves ??
+            (playerSide === "white" ? level?.rules?.max_white_moves : level?.rules?.max_black_moves) ??
+            3,
+        );
+      }
+
+      function expectedPlayerMove(level, playerSide, moveNumber) {
+        return (
+          (level?.main_line ?? [])
+            .filter((move) => normalizeSide(move.side) === playerSide)
+            [moveNumber - 1] ?? null
+        );
+      }
+
+      function sameFullMove(first, second) {
+        return Boolean(first?.piece_id === second?.piece_id && sameMove(first, second));
+      }
+
+      function addWarning(report, message, data = {}) {
+        report.warnings.push({
+          message,
+          ...data,
+        });
+      }
+
+      function compactPath(path) {
+        return path.map((move) => `${move.piece_id} ${moveLabel(move)}`);
+      }
+
+      function appendExhaustiveBranch(report, branch) {
+        report.branches.push(branch);
+      }
+
+      function evaluatedResponses(level, pieces, playerSide, playerMovesLeft) {
+        const cache = new Map();
+
+        return legalMovesForSide(level, pieces, otherSide(playerSide))
+          .map((move) =>
+            evaluateAiResponse(level, pieces, move, playerSide, playerMovesLeft, cache),
+          )
+          .sort((first, second) => second.score - first.score);
+      }
+
+      async function animateAnalysisMove(pieces, move, message, kind = "") {
+        state.pieces = applyMove(pieces, move);
+        state.lastMove = move;
+        setStatus(message, kind);
+        render();
+        await sleep(90);
+        return clone(state.pieces);
+      }
+
+      async function exhaustivelyFillResponses() {
+        if (!state.level || state.exhaustiveRunning) {
+          return;
+        }
+
+        state.exhaustiveRunning = true;
+        state.exhaustiveReport = null;
+        render();
+
+        const level = state.level;
+        const playerSide = playerSideOf(level);
+        const defenderSide = otherSide(playerSide);
+        const maxPlayerMoves = playerMoveLimit(level);
+        const initial = clone(state.pieces);
+        const report = {
+          branches: [],
+          generated_at: new Date().toISOString(),
+          max_player_moves: maxPlayerMoves,
+          mode: "max_power_minimax_exhaustive",
+          player_side: playerSide,
+          totals: {
+            generated_responses: 0,
+            player_moves: 0,
+            positions: 0,
+            reviewed_black_responses: 0,
+          },
+          warnings: [],
+        };
+        const visited = new Set();
+
+        async function walk(pieces, playerMovesUsed, path) {
+          if (
+            playerMovesUsed >= maxPlayerMoves ||
+            isCheckmate(level, pieces, defenderSide)
+          ) {
+            return;
+          }
+
+          const key = `${playerMovesUsed}:${positionKey(pieces)}`;
+
+          if (visited.has(key)) {
+            return;
+          }
+
+          visited.add(key);
+          report.totals.positions += 1;
+
+          const playerMoves = legalMovesForSide(level, pieces, playerSide).sort(
+            (first, second) =>
+              moveSortValue(level, pieces, second, playerSide) -
+              moveSortValue(level, pieces, first, playerSide),
+          );
+
+          for (const playerMove of playerMoves) {
+            report.totals.player_moves += 1;
+            const playerMoveNumber = playerMovesUsed + 1;
+            const expected = expectedPlayerMove(level, playerSide, playerMoveNumber);
+            const afterPlayer = await animateAnalysisMove(
+              pieces,
+              playerMove,
+              `Blindando: jugada ${report.totals.player_moves}. ${playerMove.piece_id} ${moveLabel(playerMove)}`,
+            );
+            const branch = {
+              path: compactPath(path),
+              player_move: moveRecord(playerMove, pieces, {
+                move_number: playerMoveNumber,
+                matches_main_line: sameFullMove(expected, playerMove),
+              }),
+            };
+
+            if (isCheckmate(level, afterPlayer, defenderSide)) {
+              branch.outcome = "checkmate";
+              appendExhaustiveBranch(report, branch);
+
+              if (!sameFullMove(expected, playerMove)) {
+                addWarning(report, "Mate alternativo encontrado fuera de la linea principal.", {
+                  move: branch.player_move,
+                  path: branch.path,
+                });
+              }
+
+              continue;
+            }
+
+            if (playerMoveNumber >= maxPlayerMoves) {
+              branch.outcome = "no_mate_within_limit";
+              appendExhaustiveBranch(report, branch);
+              continue;
+            }
+
+            const remainingPlayerMoves = maxPlayerMoves - playerMoveNumber;
+            const responses = evaluatedResponses(level, afterPlayer, playerSide, remainingPlayerMoves);
+            report.totals.reviewed_black_responses += responses.length;
+            branch.black_responses_reviewed = responses.map((item) =>
+              moveRecord(item.move, afterPlayer, {
+                mode: "max_power_minimax",
+                forced_mate_distance: Number.isFinite(item.mateDistance) ? item.mateDistance : null,
+                player_still_forces_mate: item.playerStillForcesMate,
+                score: Math.round(item.score),
+                threats_after_move: item.threats,
+              }),
+            );
+
+            if (!responses.length) {
+              branch.outcome = "defender_without_legal_moves";
+              appendExhaustiveBranch(report, branch);
+              addWarning(report, "El rival se quedo sin jugadas legales sin estar en mate.", {
+                move: branch.player_move,
+                path: branch.path,
+              });
+              continue;
+            }
+
+            const mateBreakers = responses.filter((item) => !item.playerStillForcesMate);
+            const ai = mateBreakers.length ? mateBreakers[0] : responses[0];
+            branch.black_response = moveRecord(ai.move, afterPlayer, {
+              mode: "max_power_minimax",
+              forced_mate_distance: Number.isFinite(ai.mateDistance) ? ai.mateDistance : null,
+              player_still_forces_mate: ai.playerStillForcesMate,
+              score: Math.round(ai.score),
+              searched_legal_responses: responses.length,
+              threats_after_move: ai.threats,
+            });
+
+            if (
+              registerGeneratedResponse(
+                level,
+                ai.move,
+                ai.score,
+                "respuesta blindada por busqueda exhaustiva",
+                afterPlayer,
+                {
+                  forced_mate_distance: Number.isFinite(ai.mateDistance) ? ai.mateDistance : null,
+                  mode: "max_power_minimax",
+                  player_still_forces_mate: ai.playerStillForcesMate,
+                  searched_legal_responses: responses.length,
+                  threats_after_move: ai.threats,
+                },
+              )
+            ) {
+              report.totals.generated_responses += 1;
+            }
+
+            if (ai.playerStillForcesMate) {
+              addWarning(report, "Aun con la mejor defensa, el jugador conserva mate forzado.", {
+                move: branch.player_move,
+                response: branch.black_response,
+                path: branch.path,
+              });
+            }
+
+            appendExhaustiveBranch(report, branch);
+
+            const afterDefender = await animateAnalysisMove(
+              afterPlayer,
+              ai.move,
+              `Defensa maxima: ${ai.move.piece_id} ${moveLabel(ai.move)}. Revisadas ${responses.length}.`,
+            );
+
+            await walk(afterDefender, playerMoveNumber, [...path, playerMove, ai.move]);
+          }
+        }
+
+        try {
+          await walk(initial, 0, []);
+          level.exhaustive_response_map = report;
+          state.exhaustiveReport = report;
+          state.pieces = initial;
+          state.lastMove = null;
+          state.selectedId = null;
+          state.hintMove = null;
+          setStatus(
+            `Listo: ${report.totals.player_moves} jugadas del jugador, ${report.totals.reviewed_black_responses} defensas revisadas, ${report.totals.generated_responses} respuestas guardadas. Advertencias: ${report.warnings.length}.`,
+            report.warnings.length ? "bad" : "good",
+          );
+        } catch (error) {
+          setStatus(`Error blindando el nivel: ${error.message}`, "bad");
+        } finally {
+          state.exhaustiveRunning = false;
+          render();
+        }
+      }
+
+      function renderBoard() {
+        boardEl.innerHTML = "";
+
+        if (!state.level) {
+          boardEl.style.gridTemplateColumns = "repeat(4, 1fr)";
+          boardEl.style.gridTemplateRows = "repeat(4, 1fr)";
+          boardEl.style.setProperty("--board-ratio", "1");
+          return;
+        }
+
+        const { width, height } = sizeOf(state.level);
+        const checkedBlack = isInCheck(state.level, state.pieces, "black") ? getKing(state.pieces, "black") : null;
+        const checkedWhite = isInCheck(state.level, state.pieces, "white") ? getKing(state.pieces, "white") : null;
+        const selected = state.pieces.find((piece) => piece.id === state.selectedId);
+        const legalTargets = selected ? legalMovesForPiece(state.level, selected, state.pieces) : [];
+
+        boardEl.style.gridTemplateColumns = `repeat(${width}, 1fr)`;
+        boardEl.style.gridTemplateRows = `repeat(${height}, 1fr)`;
+        boardEl.style.setProperty("--board-ratio", `${width} / ${height}`);
+
+        for (let y = height - 1; y >= 0; y -= 1) {
+          for (let x = 0; x < width; x += 1) {
+            const piece = pieceAt(state.pieces, x, y);
+            const square = document.createElement("button");
+            const legal = legalTargets.find((move) => move.to.x === x && move.to.y === y);
+            square.className = `square ${(x + y) % 2 === 0 ? "light" : "dark"}`;
+            square.type = "button";
+
+            if (piece?.id === state.selectedId) {
+              square.classList.add("selected");
+            }
+
+            if (legal) {
+              square.classList.add("legal");
+            }
+
+            if (state.lastMove?.from.x === x && state.lastMove?.from.y === y) {
+              square.classList.add("from");
+            }
+
+            if (state.lastMove?.to.x === x && state.lastMove?.to.y === y) {
+              square.classList.add("to");
+            }
+
+            if (state.hintMove?.from.x === x && state.hintMove?.from.y === y) {
+              square.classList.add("hint-from");
+            }
+
+            if (state.hintMove?.to.x === x && state.hintMove?.to.y === y) {
+              square.classList.add("hint-to");
+            }
+
+            if (
+              (checkedBlack?.x === x && checkedBlack?.y === y) ||
+              (checkedWhite?.x === x && checkedWhite?.y === y)
+            ) {
+              square.classList.add("check");
+            }
+
+            square.addEventListener("click", () => {
+              if (!state.level) {
+                return;
+              }
+
+              if (legal) {
+                playMove(legal);
+                return;
+              }
+
+              if (piece?.side === normalizeSide(state.level.rules?.side_to_move ?? "white")) {
+                state.selectedId = piece.id;
+                state.hintMove = null;
+                render();
+              }
+            });
+
+            if (piece) {
+              const pieceEl = document.createElement("span");
+              pieceEl.className = `piece ${piece.side}`;
+              pieceEl.textContent = piece.symbol ?? pieceMap[piece.piece]?.symbol?.[piece.side] ?? "?";
+              square.appendChild(pieceEl);
+            }
+
+            boardEl.appendChild(square);
+          }
+        }
+      }
+
+      function renderLine() {
+        lineListEl.innerHTML = "";
+
+        if (state.importedLevels) {
+          const summary = document.createElement("div");
+          summary.className = "line-item good";
+          summary.textContent = `Importados: ${state.importedLevels.level_count ?? 0} niveles -> ${state.importedLevels.generated_catalog ?? "catalogo"}`;
+          lineListEl.appendChild(summary);
+
+          for (const level of state.importedLevels.levels ?? []) {
+            const item = document.createElement("div");
+            item.className = level.error ? "line-item bad" : "line-item";
+            item.textContent = level.error
+              ? `${level.filename}: ${level.error}`
+              : `${level.title} · ${level.board} · ${level.difficulty} · ${level.path}`;
+            lineListEl.appendChild(item);
+          }
+        }
+
+        if (!state.level) {
+          return;
+        }
+
+        const details = state.validation?.details ?? [];
+
+        for (const [index, move] of (state.activeLine ?? state.level.main_line ?? []).entries()) {
+          const item = document.createElement("div");
+          const result = details[index];
+          item.className = [
+            "line-item",
+            index === state.stepIndex ? "active" : "",
+            result?.ok === true ? "good" : "",
+            result?.ok === false ? "bad" : "",
+          ].filter(Boolean).join(" ");
+          item.textContent = `${index + 1}. ${move.notation ?? `${move.piece_id} ${moveLabel(move)}`} ${move.description ? "- " + move.description : ""}`;
+          lineListEl.appendChild(item);
+        }
+
+        const report = state.exhaustiveReport ?? state.level.exhaustive_response_map;
+
+        if (report) {
+          const summary = document.createElement("div");
+          summary.className = "line-item good";
+          summary.textContent = `Blindaje: ${report.totals?.player_moves ?? 0} jugadas, ${report.totals?.reviewed_black_responses ?? 0} defensas revisadas, ${report.totals?.generated_responses ?? 0} respuestas nuevas.`;
+          lineListEl.appendChild(summary);
+
+          for (const warning of (report.warnings ?? []).slice(0, 8)) {
+            const item = document.createElement("div");
+            item.className = "line-item bad";
+            item.textContent = `Advertencia: ${warning.message}`;
+            lineListEl.appendChild(item);
+          }
+
+          if ((report.warnings ?? []).length > 8) {
+            const item = document.createElement("div");
+            item.className = "line-item bad";
+            item.textContent = `Hay ${(report.warnings ?? []).length - 8} advertencias mas en el JSON exportado.`;
+            lineListEl.appendChild(item);
+          }
+        }
+      }
+
+      function renderMeta() {
+        if (!state.level) {
+          $("#levelEyebrow").textContent = "Sin nivel";
+          $("#levelTitle").textContent = "Carga un JSON";
+          $("#difficultyValue").textContent = "-";
+          $("#objectiveValue").textContent = "-";
+          $("#playerMovesValue").textContent = "-";
+          $("#stateValue").textContent = "-";
+          $("#qualityValue").textContent = "-";
+          return;
+        }
+
+        const quality = qualityReport(
+          state.level,
+          state.validation,
+          state.exhaustiveReport ?? state.level.exhaustive_response_map,
+        );
+
+        $("#levelEyebrow").textContent = state.level.level_id ?? "nivel";
+        $("#levelTitle").textContent = state.level.title ?? "Sin titulo";
+        $("#difficultyValue").textContent = state.level.difficulty ?? "-";
+        $("#objectiveValue").textContent = state.level.rules?.objective ?? "-";
+        $("#playerMovesValue").textContent = `${state.playerMoves}/${playerMoveLimit(state.level)}`;
+        $("#stateValue").textContent = state.validation?.ok ? "aceptado" : "por probar";
+        $("#qualityValue").textContent = quality.label;
+      }
+
+      function render() {
+        const hasLevel = Boolean(state.level);
+        const busy = state.exhaustiveRunning || state.exporting || state.importing;
+        $("#validateButton").disabled = !hasLevel || busy;
+        $("#exhaustiveButton").disabled = !hasLevel || busy;
+        $("#exhaustiveButton").textContent = state.exhaustiveRunning ? "Blindando..." : "Blindar todo";
+        $("#resetButton").disabled = !hasLevel || busy;
+        $("#hintButton").disabled = !hasLevel || busy;
+        $("#playMainButton").disabled = !hasLevel || busy;
+        $("#exportFolderButton").disabled = !hasLevel || busy;
+        $("#exportFolderButton").textContent = state.exporting ? "Exportando..." : "Exportar a niveles";
+        $("#importGameButton").disabled = busy;
+        $("#importGameButton").textContent = state.importing ? "Importando..." : "Importar al juego";
+        $("#downloadButton").disabled = !hasLevel || busy;
+        renderBoard();
+        renderLine();
+        renderMeta();
+      }
+
+      function loadLevel(level) {
+        state.level = level;
+        state.pieces = initialPieces(level);
+        state.activeLine = level.main_line ?? [];
+        state.stepIndex = 0;
+        state.playerMoves = 0;
+        state.selectedId = null;
+        state.hintMove = null;
+        state.lastMove = null;
+        state.validation = validateLevel(level);
+        state.exhaustiveReport = level.exhaustive_response_map ?? null;
+        setStatus(state.validation.summary, state.validation.ok ? "good" : "bad");
+        render();
+      }
+
+      function parseJsonFromText(text) {
+        const trimmed = text.trim();
+
+        try {
+          return JSON.parse(trimmed);
+        } catch {
+          const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+
+          if (fenced?.[1]) {
+            return JSON.parse(fenced[1].trim());
+          }
+
+          const firstBrace = trimmed.indexOf("{");
+          const lastBrace = trimmed.lastIndexOf("}");
+
+          if (firstBrace >= 0 && lastBrace > firstBrace) {
+            return JSON.parse(trimmed.slice(firstBrace, lastBrace + 1));
+          }
+
+          throw new Error("No encontre un objeto JSON para cargar.");
+        }
+      }
+
+      function loadFromText() {
+        try {
+          const level = parseJsonFromText($("#jsonInput").value);
+          $("#jsonInput").value = `${JSON.stringify(level, null, 2)}\n`;
+          loadLevel(level);
+        } catch (error) {
+          setStatus(`JSON invalido: ${error.message}`, "bad");
+        }
+      }
+
+      function resetLevel() {
+        if (state.level) {
+          loadLevel(state.level);
+        }
+      }
+
+      function showHint() {
+        const move = nextPlayerMove();
+
+        if (!move) {
+          setStatus("No hay pista pendiente para el jugador.", "");
+          return;
+        }
+
+        state.hintMove = move;
+        setStatus(move.hint ?? move.description ?? move.notation ?? "Pista marcada.", "");
+        render();
+      }
+
+      function playMainLine() {
+        const move = expectedMove();
+        const playerSide = normalizeSide(state.level?.rules?.side_to_move ?? "white");
+
+        if (!move) {
+          return;
+        }
+
+        if (normalizeSide(move.side) !== playerSide) {
+          runAutoBlackMove(true);
+          render();
+          return;
+        }
+
+        playMove(move);
+      }
+
+      function downloadValidated() {
+        if (!state.level) {
+          return;
+        }
+
+        const blob = new Blob([`${JSON.stringify(state.level, null, 2)}\n`], {
+          type: "application/json",
+        });
+        const anchor = document.createElement("a");
+        anchor.download = `${state.level.level_id ?? "nivel_validado"}.json`;
+        anchor.href = URL.createObjectURL(blob);
+        anchor.click();
+        URL.revokeObjectURL(anchor.href);
+      }
+
+      function levelForExport() {
+        const level = clone(state.level);
+
+        level.export_metadata = {
+          exported_at: new Date().toISOString(),
+          exported_from: "tools/level-tester.html",
+          has_ai_generated_responses: Boolean(level.ai_generated_responses?.length),
+          has_exhaustive_response_map: Boolean(level.exhaustive_response_map),
+          validation_ok: Boolean(state.validation?.ok),
+          validation_summary: state.validation?.summary ?? null,
+        };
+
+        return level;
+      }
+
+      async function exportToLevelsFolder() {
+        if (!state.level || state.exporting) {
+          return;
+        }
+
+        if (!state.level.exhaustive_response_map) {
+          setStatus("Primero presiona Blindar todo para exportarlo con todas las respuestas guardadas.", "bad");
+          return;
+        }
+
+        state.exporting = true;
+        render();
+        setStatus("Exportando a carpeta niveles...", "");
+
+        try {
+          const payload = levelForExport();
+          const response = await fetch("/api/export-level", {
+            body: JSON.stringify(payload),
+            headers: { "Content-Type": "application/json" },
+            method: "POST",
+          });
+          const result = await response.json();
+
+          if (!response.ok || !result.ok) {
+            throw new Error(result.error ?? "No se pudo exportar el nivel.");
+          }
+
+          state.level = result.level ?? payload;
+          $("#jsonInput").value = `${JSON.stringify(state.level, null, 2)}\n`;
+          setStatus(`Exportado: ${result.path}`, "good");
+        } catch (error) {
+          setStatus(`No se pudo exportar a niveles/: ${error.message}`, "bad");
+        } finally {
+          state.exporting = false;
+          render();
+        }
+      }
+
+      async function importLevelsToGame() {
+        if (state.importing) {
+          return;
+        }
+
+        state.importing = true;
+        render();
+        setStatus("Importando niveles al catalogo del juego...", "");
+
+        try {
+          const response = await fetch("/api/import-levels-to-app", {
+            method: "POST",
+          });
+          const result = await response.json();
+
+          if (!response.ok || !result.ok) {
+            throw new Error(result.error ?? "No se pudo importar al juego.");
+          }
+
+          setStatus(
+            `Importado: ${result.level_count} niveles en ${result.path}. Ya estan listos para la app.`,
+            "good",
+          );
+        } catch (error) {
+          setStatus(`No se pudo importar al juego: ${error.message}`, "bad");
+        } finally {
+          state.importing = false;
+          render();
+        }
+      }
+
+      async function viewImportedLevels() {
+        try {
+          const response = await fetch("/api/list-imported-levels", {
+            method: "POST",
+          });
+          const result = await response.json();
+
+          if (!response.ok || !result.ok) {
+            throw new Error(result.error ?? "No se pudieron leer los niveles importados.");
+          }
+
+          state.importedLevels = result;
+          setStatus(`Hay ${result.level_count} niveles exportados en niveles/.`, "good");
+          render();
+        } catch (error) {
+          setStatus(`No pude leer niveles importados: ${error.message}`, "bad");
+        }
+      }
+
+      $("#generatePromptButton").addEventListener("click", refreshPrompt);
+      $("#similarPromptButton").addEventListener("click", refreshSimilarPrompt);
+      $("#copyPromptButton").addEventListener("click", copyPrompt);
+      $("#promptBoardSize").addEventListener("change", refreshPrompt);
+      $("#promptDifficulty").addEventListener("change", refreshPrompt);
+      $("#promptSide").addEventListener("change", refreshPrompt);
+      $("#promptObjective").addEventListener("change", refreshPrompt);
+      $("#promptTheme").addEventListener("change", refreshPrompt);
+      $("#loadButton").addEventListener("click", loadFromText);
+      $("#validateButton").addEventListener("click", () => {
+        if (!state.level) {
+          return;
+        }
+
+        state.validation = validateLevel(state.level);
+        setStatus(state.validation.summary, state.validation.ok ? "good" : "bad");
+        render();
+      });
+      $("#resetButton").addEventListener("click", resetLevel);
+      $("#hintButton").addEventListener("click", showHint);
+      $("#playMainButton").addEventListener("click", playMainLine);
+      $("#exhaustiveButton").addEventListener("click", exhaustivelyFillResponses);
+      $("#exportFolderButton").addEventListener("click", exportToLevelsFolder);
+      $("#importGameButton").addEventListener("click", importLevelsToGame);
+      $("#viewImportedButton").addEventListener("click", viewImportedLevels);
+      $("#downloadButton").addEventListener("click", downloadValidated);
+      $("#fileInput").addEventListener("change", async (event) => {
+        const file = event.target.files?.[0];
+
+        if (!file) {
+          return;
+        }
+
+        $("#jsonInput").value = await file.text();
+        loadFromText();
+      });
+
+      refreshPrompt();
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,300 @@
+{
+  "board_size": {
+    "height": 5,
+    "width": 5
+  },
+  "coordinate_system": {
+    "orientation": "y=4 arriba, y=0 abajo",
+    "x_values": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "y_values": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "difficulty": "dificil",
+  "initial_position": {
+    "black": [
+      {
+        "id": "BP",
+        "name": "Peon negro",
+        "piece": "pawn",
+        "position": {
+          "x": 3,
+          "y": 1
+        }
+      },
+      {
+        "id": "BK",
+        "name": "Rey negro",
+        "piece": "king",
+        "position": {
+          "x": 2,
+          "y": 3
+        }
+      },
+      {
+        "id": "BN",
+        "name": "Caballo negro",
+        "piece": "knight",
+        "position": {
+          "x": 0,
+          "y": 3
+        }
+      },
+      {
+        "id": "BQ",
+        "name": "Dama negra",
+        "piece": "queen",
+        "position": {
+          "x": 0,
+          "y": 2
+        }
+      },
+      {
+        "id": "BQ2",
+        "name": "Dama negra",
+        "piece": "queen",
+        "position": {
+          "x": 4,
+          "y": 2
+        }
+      }
+    ],
+    "white": [
+      {
+        "id": "WK",
+        "name": "Rey blanco",
+        "piece": "king",
+        "position": {
+          "x": 1,
+          "y": 0
+        }
+      },
+      {
+        "id": "WB",
+        "name": "Alfil blanco",
+        "piece": "bishop",
+        "position": {
+          "x": 2,
+          "y": 4
+        }
+      },
+      {
+        "id": "WB2",
+        "name": "Alfil blanco",
+        "piece": "bishop",
+        "position": {
+          "x": 1,
+          "y": 3
+        }
+      },
+      {
+        "id": "WP",
+        "name": "Peon blanco",
+        "piece": "pawn",
+        "position": {
+          "x": 0,
+          "y": 4
+        }
+      },
+      {
+        "id": "WN",
+        "name": "Caballo blanco",
+        "piece": "knight",
+        "position": {
+          "x": 1,
+          "y": 4
+        }
+      }
+    ]
+  },
+  "level_id": "nivel_058_dificil_5x5_coronacion_oscura",
+  "rules": {
+    "castling": false,
+    "continue_after_wrong_move": true,
+    "en_passant": false,
+    "lose_condition": "Si el jugador no cumple el objetivo exacto dentro del limite, pierde.",
+    "max_black_moves": 1,
+    "max_player_moves": 1,
+    "objective": "Dar jaque mate en exactamente 1 movimiento de negras.",
+    "promotion": true,
+    "side_to_move": "black",
+    "wrong_move_behavior": "El rival responde con defensa maxima usando respuestas blindadas o motor defensivo."
+  },
+  "title": "Coronacion oscura",
+  "ai_generated_responses": [],
+  "finalPieces": [
+    {
+      "id": "BP",
+      "name": "Peon negro",
+      "piece": "queen",
+      "side": "black",
+      "x": 3,
+      "y": 0
+    },
+    {
+      "id": "BK",
+      "name": "Rey negro",
+      "piece": "king",
+      "side": "black",
+      "x": 2,
+      "y": 3
+    },
+    {
+      "id": "WK",
+      "name": "Rey blanco",
+      "piece": "king",
+      "side": "white",
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "BN",
+      "name": "Caballo negro",
+      "piece": "knight",
+      "side": "black",
+      "x": 0,
+      "y": 3
+    },
+    {
+      "id": "BQ",
+      "name": "Dama negra",
+      "piece": "queen",
+      "side": "black",
+      "x": 0,
+      "y": 2
+    },
+    {
+      "id": "BQ2",
+      "name": "Dama negra",
+      "piece": "queen",
+      "side": "black",
+      "x": 4,
+      "y": 2
+    },
+    {
+      "id": "WB",
+      "name": "Alfil blanco",
+      "piece": "bishop",
+      "side": "white",
+      "x": 2,
+      "y": 4
+    },
+    {
+      "id": "WB2",
+      "name": "Alfil blanco",
+      "piece": "bishop",
+      "side": "white",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "id": "WP",
+      "name": "Peon blanco",
+      "piece": "pawn",
+      "side": "white",
+      "x": 0,
+      "y": 4
+    },
+    {
+      "id": "WN",
+      "name": "Caballo blanco",
+      "piece": "knight",
+      "side": "white",
+      "x": 1,
+      "y": 4
+    }
+  ],
+  "hint_route": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "description": "BP 3,1 -> 3,0 remata el mate despues de cerrar las casillas de escape.",
+      "from": {
+        "x": 3,
+        "y": 1
+      },
+      "hint": "Movimiento 1: BP 3,1 -> 3,0 da el mate exacto.",
+      "notation": "1. BP 3,1 -> 3,0",
+      "player_move": 1,
+      "piece": "pawn",
+      "piece_id": "BP",
+      "promote_to": "queen",
+      "side": "black",
+      "special": "promotion",
+      "to": {
+        "x": 3,
+        "y": 0
+      }
+    }
+  ],
+  "main_line": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "description": "BP 3,1 -> 3,0 remata el mate despues de cerrar las casillas de escape.",
+      "from": {
+        "x": 3,
+        "y": 1
+      },
+      "hint": "Movimiento 1: BP 3,1 -> 3,0 da el mate exacto.",
+      "notation": "1. BP 3,1 -> 3,0",
+      "player_move": 1,
+      "piece": "pawn",
+      "piece_id": "BP",
+      "promote_to": "queen",
+      "side": "black",
+      "special": "promotion",
+      "to": {
+        "x": 3,
+        "y": 0
+      }
+    }
+  ],
+  "winning_moves_only": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "from": {
+        "x": 3,
+        "y": 1
+      },
+      "player_move": 1,
+      "piece": "pawn",
+      "piece_id": "BP",
+      "promote_to": "queen",
+      "side": "black",
+      "special": "promotion",
+      "to": {
+        "x": 3,
+        "y": 0
+      }
+    }
+  ],
+  "theme": "promocion",
+  "export_metadata": {
+    "catalog_order": 54,
+    "generated_by": "tools/generate-pocket-level-pack.js",
+    "generated_pack": "pack_30_curva_inicial",
+    "saved_at": "2026-06-02T18:25:42.823Z",
+    "verified": true,
+    "compacted_at": "2026-06-02T19:20:10.652Z",
+    "response_limit": 24,
+    "shifted_from_order": 48,
+    "shifted_at": "2026-06-02T23:21:15.681Z",
+    "curve_reordered_at": "2026-06-16T04:52:17.914Z",
+    "curve_reordered_pattern": "opener_ffmd_then_hard_with_relief"
+  }
+}

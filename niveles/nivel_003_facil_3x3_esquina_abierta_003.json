@@ -1,0 +1,183 @@
+{
+  "board_size": {
+    "height": 3,
+    "width": 3
+  },
+  "coordinate_system": {
+    "orientation": "y=2 arriba, y=0 abajo",
+    "x_values": [
+      0,
+      1,
+      2
+    ],
+    "y_values": [
+      0,
+      1,
+      2
+    ]
+  },
+  "difficulty": "facil",
+  "initial_position": {
+    "black": [
+      {
+        "id": "BK",
+        "name": "Rey negro",
+        "piece": "king",
+        "position": {
+          "x": 0,
+          "y": 2
+        }
+      }
+    ],
+    "white": [
+      {
+        "id": "WK",
+        "name": "Rey blanco",
+        "piece": "king",
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "WN",
+        "name": "Caballo blanco",
+        "piece": "knight",
+        "position": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      {
+        "id": "WR",
+        "name": "Torre blanca",
+        "piece": "rook",
+        "position": {
+          "x": 2,
+          "y": 0
+        }
+      }
+    ]
+  },
+  "level_id": "nivel_003_facil_3x3_esquina_abierta_003",
+  "rules": {
+    "castling": false,
+    "continue_after_wrong_move": true,
+    "en_passant": false,
+    "lose_condition": "Si el jugador no cumple el objetivo exacto dentro del limite, pierde.",
+    "max_player_moves": 1,
+    "max_white_moves": 1,
+    "objective": "Dar jaque mate en exactamente 1 movimiento de blancas.",
+    "promotion": false,
+    "side_to_move": "white",
+    "wrong_move_behavior": "El rival responde con defensa maxima usando respuestas blindadas o motor defensivo."
+  },
+  "title": "Esquina abierta 003",
+  "ai_generated_responses": [],
+  "finalPieces": [
+    {
+      "id": "BK",
+      "name": "Rey negro",
+      "piece": "king",
+      "side": "black",
+      "x": 0,
+      "y": 2
+    },
+    {
+      "id": "WK",
+      "name": "Rey blanco",
+      "piece": "king",
+      "side": "white",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "WN",
+      "name": "Caballo blanco",
+      "piece": "knight",
+      "side": "white",
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": "WR",
+      "name": "Torre blanca",
+      "piece": "rook",
+      "side": "white",
+      "x": 2,
+      "y": 2
+    }
+  ],
+  "hint_route": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "description": "WR 2,0 -> 2,2 remata el mate despues de cerrar las casillas de escape.",
+      "from": {
+        "x": 2,
+        "y": 0
+      },
+      "hint": "Movimiento 1: WR 2,0 -> 2,2 da el mate exacto.",
+      "notation": "1. WR 2,0 -> 2,2",
+      "player_move": 1,
+      "piece": "rook",
+      "piece_id": "WR",
+      "side": "white",
+      "to": {
+        "x": 2,
+        "y": 2
+      }
+    }
+  ],
+  "main_line": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "description": "WR 2,0 -> 2,2 remata el mate despues de cerrar las casillas de escape.",
+      "from": {
+        "x": 2,
+        "y": 0
+      },
+      "hint": "Movimiento 1: WR 2,0 -> 2,2 da el mate exacto.",
+      "notation": "1. WR 2,0 -> 2,2",
+      "player_move": 1,
+      "piece": "rook",
+      "piece_id": "WR",
+      "side": "white",
+      "to": {
+        "x": 2,
+        "y": 2
+      }
+    }
+  ],
+  "winning_moves_only": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "from": {
+        "x": 2,
+        "y": 0
+      },
+      "player_move": 1,
+      "piece": "rook",
+      "piece_id": "WR",
+      "side": "white",
+      "to": {
+        "x": 2,
+        "y": 2
+      }
+    }
+  ],
+  "export_metadata": {
+    "catalog_order": 9,
+    "generated_by": "tools/generate-pocket-level-pack.js",
+    "generated_pack": "pack_30_curva_inicial",
+    "saved_at": "2026-06-02T23:21:24.468Z",
+    "verified": true,
+    "curve_reordered_at": "2026-06-16T04:52:17.914Z",
+    "curve_reordered_pattern": "opener_ffmd_then_hard_with_relief"
+  }
+}

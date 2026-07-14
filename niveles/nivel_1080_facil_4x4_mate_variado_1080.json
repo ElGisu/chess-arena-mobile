@@ -1,0 +1,202 @@
+{
+  "board_size": {
+    "height": 4,
+    "width": 4
+  },
+  "coordinate_system": {
+    "orientation": "y=3 arriba, y=0 abajo",
+    "x_values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "y_values": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "difficulty": "facil",
+  "initial_position": {
+    "black": [
+      {
+        "id": "BK",
+        "name": "Rey negro",
+        "piece": "king",
+        "position": {
+          "x": 3,
+          "y": 0
+        }
+      },
+      {
+        "id": "BP",
+        "name": "Peon negro",
+        "piece": "pawn",
+        "position": {
+          "x": 0,
+          "y": 1
+        }
+      }
+    ],
+    "white": [
+      {
+        "id": "WK",
+        "name": "Rey blanco",
+        "piece": "king",
+        "position": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      {
+        "id": "WB",
+        "name": "Alfil blanco",
+        "piece": "bishop",
+        "position": {
+          "x": 2,
+          "y": 2
+        }
+      },
+      {
+        "id": "WB2",
+        "name": "Alfil blanco",
+        "piece": "bishop",
+        "position": {
+          "x": 1,
+          "y": 0
+        }
+      }
+    ]
+  },
+  "level_id": "nivel_1080_facil_4x4_mate_variado_1080",
+  "rules": {
+    "castling": false,
+    "continue_after_wrong_move": true,
+    "en_passant": false,
+    "lose_condition": "Si el jugador no cumple el objetivo exacto dentro del limite, pierde.",
+    "max_player_moves": 1,
+    "max_white_moves": 1,
+    "objective": "Dar jaque mate en exactamente 1 movimiento de blancas.",
+    "promotion": false,
+    "side_to_move": "white",
+    "wrong_move_behavior": "El rival responde con defensa maxima usando respuestas blindadas o motor defensivo."
+  },
+  "title": "Mate variado 1080",
+  "ai_generated_responses": [],
+  "finalPieces": [
+    {
+      "id": "BK",
+      "name": "Rey negro",
+      "piece": "king",
+      "side": "black",
+      "x": 3,
+      "y": 0
+    },
+    {
+      "id": "WK",
+      "name": "Rey blanco",
+      "piece": "king",
+      "side": "white",
+      "x": 1,
+      "y": 1
+    },
+    {
+      "id": "WB",
+      "name": "Alfil blanco",
+      "piece": "bishop",
+      "side": "white",
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": "WB2",
+      "name": "Alfil blanco",
+      "piece": "bishop",
+      "side": "white",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "id": "BP",
+      "name": "Peon negro",
+      "piece": "pawn",
+      "side": "black",
+      "x": 0,
+      "y": 1
+    }
+  ],
+  "hint_route": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "description": "WB2 1,0 -> 2,1 remata el mate despues de cerrar las casillas de escape.",
+      "from": {
+        "x": 1,
+        "y": 0
+      },
+      "hint": "Movimiento 1: WB2 1,0 -> 2,1 da el mate exacto.",
+      "notation": "1. WB2 1,0 -> 2,1",
+      "player_move": 1,
+      "piece": "bishop",
+      "piece_id": "WB2",
+      "side": "white",
+      "to": {
+        "x": 2,
+        "y": 1
+      }
+    }
+  ],
+  "main_line": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "description": "WB2 1,0 -> 2,1 remata el mate despues de cerrar las casillas de escape.",
+      "from": {
+        "x": 1,
+        "y": 0
+      },
+      "hint": "Movimiento 1: WB2 1,0 -> 2,1 da el mate exacto.",
+      "notation": "1. WB2 1,0 -> 2,1",
+      "player_move": 1,
+      "piece": "bishop",
+      "piece_id": "WB2",
+      "side": "white",
+      "to": {
+        "x": 2,
+        "y": 1
+      }
+    }
+  ],
+  "winning_moves_only": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "from": {
+        "x": 1,
+        "y": 0
+      },
+      "player_move": 1,
+      "piece": "bishop",
+      "piece_id": "WB2",
+      "side": "white",
+      "to": {
+        "x": 2,
+        "y": 1
+      }
+    }
+  ],
+  "export_metadata": {
+    "catalog_order": 361,
+    "generated_by": "tools/generate-pocket-level-pack.js",
+    "generated_pack": "pack_30_curva_inicial",
+    "saved_at": "2026-06-16T04:50:37.398Z",
+    "verified": true,
+    "curve_reordered_at": "2026-06-16T04:52:17.914Z",
+    "curve_reordered_pattern": "opener_ffmd_then_hard_with_relief"
+  }
+}

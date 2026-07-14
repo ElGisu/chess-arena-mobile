@@ -1,0 +1,971 @@
+{
+  "level_id": "nivel_01_dificil_torre_fantasma",
+  "title": "La torre fantasma",
+  "difficulty": "dificil",
+  "board_size": {
+    "width": 4,
+    "height": 4
+  },
+  "coordinate_system": {
+    "x_values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "y_values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "orientation": "y=3 arriba, y=0 abajo"
+  },
+  "rules": {
+    "side_to_move": "white",
+    "objective": "Dar jaque mate en máximo 3 movimientos blancos.",
+    "max_white_moves": 3,
+    "promotion": false,
+    "castling": false,
+    "en_passant": false,
+    "lose_condition": "Si el jugador no da mate en su tercer movimiento blanco, pierde.",
+    "continue_after_wrong_move": true,
+    "wrong_move_behavior": "Si el jugador no sigue la línea principal, el rival responde con una jugada de castigo y el juego continúa, pero el jugador debe encontrar mate antes de completar 3 movimientos blancos.",
+    "max_player_moves": 3
+  },
+  "initial_position": {
+    "white": [
+      {
+        "id": "WK",
+        "piece": "king",
+        "name": "Rey blanco",
+        "symbol": "♔",
+        "position": {
+          "x": 2,
+          "y": 3
+        }
+      },
+      {
+        "id": "WQ",
+        "piece": "queen",
+        "name": "Dama blanca",
+        "symbol": "♕",
+        "position": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      {
+        "id": "WR",
+        "piece": "rook",
+        "name": "Torre blanca",
+        "symbol": "♖",
+        "position": {
+          "x": 1,
+          "y": 2
+        }
+      }
+    ],
+    "black": [
+      {
+        "id": "BK",
+        "piece": "king",
+        "name": "Rey negro",
+        "symbol": "♚",
+        "position": {
+          "x": 3,
+          "y": 0
+        }
+      },
+      {
+        "id": "BR",
+        "piece": "rook",
+        "name": "Torre negra",
+        "symbol": "♜",
+        "position": {
+          "x": 0,
+          "y": 2
+        }
+      },
+      {
+        "id": "BB",
+        "piece": "bishop",
+        "name": "Alfil negro",
+        "symbol": "♝",
+        "position": {
+          "x": 2,
+          "y": 1
+        }
+      }
+    ]
+  },
+  "ai_generated_responses": [
+    {
+      "capture": "WR",
+      "from": {
+        "x": 0,
+        "y": 2
+      },
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:05:53.263Z",
+      "position_key": "BB:black:bishop@1,0|BK:black:king@3,0|BR:black:rook@0,2|WK:white:king@1,3|WR:white:rook@1,2",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1025820,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 10,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": null,
+      "from": {
+        "x": 0,
+        "y": 2
+      },
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 2,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:05:52.449Z",
+      "position_key": "BB:black:bishop@1,0|BK:black:king@3,0|BR:black:rook@0,2|WK:white:king@2,3|WR:white:rook@1,3",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1008220,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 12,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WR",
+      "from": {
+        "x": 0,
+        "y": 2
+      },
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 2,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:05:51.997Z",
+      "position_key": "BB:black:bishop@1,0|BK:black:king@3,0|BR:black:rook@0,2|WK:white:king@2,3|WR:white:rook@2,2",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1026720,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 9,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WR",
+      "from": {
+        "x": 0,
+        "y": 2
+      },
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:05:53.715Z",
+      "position_key": "BB:black:bishop@1,0|BK:black:king@3,0|BR:black:rook@0,2|WK:white:king@3,3|WR:white:rook@1,2",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1021320,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 10,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WR",
+      "from": {
+        "x": 0,
+        "y": 2
+      },
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:05:57.337Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@2,0|BR:black:rook@0,2|WK:white:king@1,3|WR:white:rook@1,2",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1027740,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 10,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WR",
+      "from": {
+        "x": 0,
+        "y": 2
+      },
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:05:56.975Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@2,0|BR:black:rook@0,2|WK:white:king@2,2|WR:white:rook@1,2",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1024800,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 9,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WQ",
+      "from": {
+        "x": 2,
+        "y": 1
+      },
+      "piece": "bishop",
+      "piece_id": "BB",
+      "side": "black",
+      "to": {
+        "x": 3,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:06:05.026Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@2,0|BR:black:rook@0,2|WK:white:king@2,3|WQ:white:queen@3,2|WR:white:rook@1,2",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1038820,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 8,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": null,
+      "from": {
+        "x": 2,
+        "y": 1
+      },
+      "piece": "bishop",
+      "piece_id": "BB",
+      "side": "black",
+      "to": {
+        "x": 3,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:06:06.928Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@2,0|BR:black:rook@0,2|WK:white:king@2,3|WQ:white:queen@3,3|WR:white:rook@1,3",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1006420,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 11,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WR",
+      "from": {
+        "x": 2,
+        "y": 1
+      },
+      "piece": "bishop",
+      "piece_id": "BB",
+      "side": "black",
+      "to": {
+        "x": 3,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:06:06.565Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@2,0|BR:black:rook@0,2|WK:white:king@2,3|WQ:white:queen@3,3|WR:white:rook@3,2",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1025940,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 12,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WR",
+      "from": {
+        "x": 2,
+        "y": 0
+      },
+      "piece": "king",
+      "piece_id": "BK",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 1
+      },
+      "generated_at": "2026-05-28T05:05:55.256Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@2,0|BR:black:rook@0,2|WK:white:king@2,3|WR:white:rook@1,1",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1023240,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 14,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": null,
+      "from": {
+        "x": 2,
+        "y": 1
+      },
+      "piece": "bishop",
+      "piece_id": "BB",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:05:56.433Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@2,0|BR:black:rook@0,2|WK:white:king@2,3|WR:white:rook@1,3",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1009360,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 13,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WR",
+      "from": {
+        "x": 0,
+        "y": 2
+      },
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 2,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:05:55.618Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@2,0|BR:black:rook@0,2|WK:white:king@2,3|WR:white:rook@2,2",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1027740,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 9,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WR",
+      "from": {
+        "x": 2,
+        "y": 1
+      },
+      "piece": "bishop",
+      "piece_id": "BB",
+      "side": "black",
+      "to": {
+        "x": 3,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:05:56.071Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@2,0|BR:black:rook@0,2|WK:white:king@2,3|WR:white:rook@3,2",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1028760,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 13,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WR",
+      "from": {
+        "x": 0,
+        "y": 2
+      },
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:05:57.699Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@2,0|BR:black:rook@0,2|WK:white:king@3,3|WR:white:rook@1,2",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1021440,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 10,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WR",
+      "from": {
+        "x": 2,
+        "y": 1
+      },
+      "piece": "bishop",
+      "piece_id": "BB",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:05:48.643Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@3,0|BR:black:rook@0,0|WK:white:king@1,3|WR:white:rook@1,2",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1020420,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 10,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WR",
+      "from": {
+        "x": 0,
+        "y": 0
+      },
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 0,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:05:46.384Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@3,0|BR:black:rook@0,0|WK:white:king@2,3|WR:white:rook@0,2",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1023000,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 10,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": null,
+      "from": {
+        "x": 2,
+        "y": 1
+      },
+      "piece": "bishop",
+      "piece_id": "BB",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:05:45.661Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@3,0|BR:black:rook@0,0|WK:white:king@2,3|WR:white:rook@1,1",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1007080,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 11,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": null,
+      "from": {
+        "x": 2,
+        "y": 1
+      },
+      "piece": "bishop",
+      "piece_id": "BB",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:05:47.378Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@3,0|BR:black:rook@0,0|WK:white:king@2,3|WR:white:rook@1,3",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1009120,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 11,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": null,
+      "from": {
+        "x": 2,
+        "y": 1
+      },
+      "piece": "bishop",
+      "piece_id": "BB",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:05:46.746Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@3,0|BR:black:rook@0,0|WK:white:king@2,3|WR:white:rook@2,2",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1007080,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 11,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WR",
+      "from": {
+        "x": 2,
+        "y": 1
+      },
+      "piece": "bishop",
+      "piece_id": "BB",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 2
+      },
+      "generated_at": "2026-05-28T05:05:49.005Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@3,0|BR:black:rook@0,0|WK:white:king@3,3|WR:white:rook@1,2",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1020420,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 10,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WR",
+      "from": {
+        "x": 0,
+        "y": 1
+      },
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 1
+      },
+      "generated_at": "2026-05-28T05:06:23.870Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@3,0|BR:black:rook@0,1|WK:white:king@2,3|WR:white:rook@1,1",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1022100,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 10,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WQ",
+      "from": {
+        "x": 0,
+        "y": 3
+      },
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 3
+      },
+      "generated_at": "2026-05-28T05:06:28.819Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@3,0|BR:black:rook@0,3|WK:white:king@2,3|WQ:white:queen@1,3|WR:white:rook@2,2",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1038700,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 9,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WQ",
+      "from": {
+        "x": 1,
+        "y": 2
+      },
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 1
+      },
+      "generated_at": "2026-05-28T05:06:32.618Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@3,0|BR:black:rook@1,2|WK:white:king@0,3|WQ:white:queen@1,1",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1038800,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 8,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    },
+    {
+      "capture": "WQ",
+      "from": {
+        "x": 1,
+        "y": 2
+      },
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 1,
+        "y": 1
+      },
+      "generated_at": "2026-05-28T05:06:31.411Z",
+      "position_key": "BB:black:bishop@2,1|BK:black:king@3,0|BR:black:rook@1,2|WK:white:king@2,3|WQ:white:queen@1,1",
+      "reason": "respuesta blindada por busqueda exhaustiva",
+      "score": 1036100,
+      "forced_mate_distance": null,
+      "mode": "max_power_minimax",
+      "player_still_forces_mate": false,
+      "searched_legal_responses": 8,
+      "threats_after_move": {
+        "player_checks": 0,
+        "player_mates": 0
+      }
+    }
+  ],
+  "main_line": [
+    {
+      "turn": 1,
+      "side": "white",
+      "move_number_white": 1,
+      "piece_id": "WR",
+      "piece": "rook",
+      "from": {
+        "x": 1,
+        "y": 2
+      },
+      "to": {
+        "x": 0,
+        "y": 2
+      },
+      "capture": "BR",
+      "check": false,
+      "checkmate": false,
+      "notation": "1. Torre blanca captura torre negra",
+      "description": "La torre blanca captura la torre negra. Esta es la jugada clave. No es jaque, pero elimina la defensa más peligrosa."
+    },
+    {
+      "turn": 2,
+      "side": "black",
+      "piece_id": "BB",
+      "piece": "bishop",
+      "from": {
+        "x": 2,
+        "y": 1
+      },
+      "to": {
+        "x": 3,
+        "y": 2
+      },
+      "capture": null,
+      "check": true,
+      "checkmate": false,
+      "notation": "1... Alfil negro a (3,2)",
+      "description": "El alfil negro intenta salir de la presión y defender casillas de escape. Tambien da jaque al rey blanco, obligando a responder con precision."
+    },
+    {
+      "turn": 3,
+      "side": "white",
+      "move_number_white": 2,
+      "piece_id": "WK",
+      "piece": "king",
+      "from": {
+        "x": 2,
+        "y": 3
+      },
+      "to": {
+        "x": 2,
+        "y": 2
+      },
+      "capture": null,
+      "check": false,
+      "checkmate": false,
+      "notation": "2. Rey blanco a (2,2)",
+      "description": "El rey blanco baja para controlar casillas importantes y cerrar la red de mate."
+    },
+    {
+      "turn": 4,
+      "side": "black",
+      "piece_id": "BB",
+      "piece": "bishop",
+      "from": {
+        "x": 3,
+        "y": 2
+      },
+      "to": {
+        "x": 2,
+        "y": 1
+      },
+      "capture": null,
+      "check": false,
+      "checkmate": false,
+      "notation": "2... Alfil negro regresa a (2,1)",
+      "description": "El alfil negro vuelve a bloquear, pero queda expuesto."
+    },
+    {
+      "turn": 5,
+      "side": "white",
+      "move_number_white": 3,
+      "piece_id": "WQ",
+      "piece": "queen",
+      "from": {
+        "x": 1,
+        "y": 1
+      },
+      "to": {
+        "x": 2,
+        "y": 1
+      },
+      "capture": "BB",
+      "check": true,
+      "checkmate": true,
+      "notation": "3. Dama blanca captura alfil negro jaque mate",
+      "description": "La dama blanca captura el alfil y da jaque mate. El rey negro no puede escapar."
+    }
+  ],
+  "winning_moves_only": [
+    {
+      "player_move": 1,
+      "side": "white",
+      "piece_id": "WR",
+      "piece": "rook",
+      "from": {
+        "x": 1,
+        "y": 2
+      },
+      "to": {
+        "x": 0,
+        "y": 2
+      },
+      "capture": "BR",
+      "check": false,
+      "checkmate": false
+    },
+    {
+      "player_move": 2,
+      "side": "white",
+      "piece_id": "WK",
+      "piece": "king",
+      "from": {
+        "x": 2,
+        "y": 3
+      },
+      "to": {
+        "x": 2,
+        "y": 2
+      },
+      "capture": null,
+      "check": false,
+      "checkmate": false
+    },
+    {
+      "player_move": 3,
+      "side": "white",
+      "piece_id": "WQ",
+      "piece": "queen",
+      "from": {
+        "x": 1,
+        "y": 1
+      },
+      "to": {
+        "x": 2,
+        "y": 1
+      },
+      "capture": "BB",
+      "check": true,
+      "checkmate": true
+    }
+  ],
+  "hint_route": [
+    {
+      "player_move": 1,
+      "side": "white",
+      "piece_id": "WR",
+      "piece": "rook",
+      "from": {
+        "x": 1,
+        "y": 2
+      },
+      "to": {
+        "x": 0,
+        "y": 2
+      },
+      "capture": "BR",
+      "check": false,
+      "checkmate": false,
+      "hint": "Primero elimina la torre rival para que no rompa la red.",
+      "description": "La torre blanca captura la torre negra. Esta es la jugada clave. No es jaque, pero elimina la defensa más peligrosa."
+    },
+    {
+      "player_move": 2,
+      "side": "white",
+      "piece_id": "WK",
+      "piece": "king",
+      "from": {
+        "x": 2,
+        "y": 3
+      },
+      "to": {
+        "x": 2,
+        "y": 2
+      },
+      "capture": null,
+      "check": false,
+      "checkmate": false,
+      "hint": "Acerca el rey para cerrar las casillas de escape antes del mate.",
+      "description": "El rey blanco baja para controlar casillas importantes y cerrar la red de mate."
+    },
+    {
+      "player_move": 3,
+      "side": "white",
+      "piece_id": "WQ",
+      "piece": "queen",
+      "from": {
+        "x": 1,
+        "y": 1
+      },
+      "to": {
+        "x": 2,
+        "y": 1
+      },
+      "capture": "BB",
+      "check": true,
+      "checkmate": true,
+      "hint": "Remata capturando la pieza que sostiene la defensa del rey.",
+      "description": "La dama blanca captura el alfil y da jaque mate. El rey negro no puede escapar."
+    }
+  ],
+  "export_metadata": {
+    "exported_at": "2026-05-28T05:18:55.088Z",
+    "exported_from": "tools/level-tester.html",
+    "has_ai_generated_responses": true,
+    "has_exhaustive_response_map": true,
+    "validation_ok": true,
+    "validation_summary": "Aceptable: mate real en 3 movimientos blancos.",
+    "saved_at": "2026-05-28T05:18:55.102751+00:00",
+    "saved_by": "tools/level-tester-server.py",
+    "saved_file": "niveles/nivel_01_dificil_torre_fantasma.json",
+    "normalized_at": "2026-06-02T19:16:08.437Z",
+    "normalized_by": "tools/generate-pocket-level-pack.js",
+    "compacted_at": "2026-06-02T19:21:56.136Z",
+    "response_limit": 24,
+    "compacted_heavy_fields_at": "2026-06-02T19:22:27.313Z",
+    "removed_heavy_fields": [
+      "board_visual",
+      "board_visual_text",
+      "secondary_lines_after_correct_first_move",
+      "wrong_first_move_punishments",
+      "ai_logic_suggestion",
+      "player_hint",
+      "victory_message",
+      "defeat_message",
+      "design_note",
+      "exhaustive_response_map"
+    ],
+    "catalog_order": 404,
+    "curve_reordered_at": "2026-06-16T04:52:17.914Z",
+    "curve_reordered_pattern": "opener_ffmd_then_hard_with_relief"
+  }
+}

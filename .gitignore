@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# React Native and Metro
+*.jsbundle
+.metro-health-check*
+coverage/
+
+# Android
+android/.gradle/
+android/.kotlin/
+android/.cxx/
+android/app/.cxx/
+**/.cxx/
+android/build/
+android/app/build/
+android/local.properties
+android/app/debug.keystore
+*.apk
+*.aab
+
+# iOS
+ios/Pods/
+ios/build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+**/.xcode.env.local
+
+# Ruby
+.bundle/
+vendor/bundle/
+
+# Local and generated
+.local-toolchain/
+tmp/
+exports/
+__pycache__/
+*.py[cod]
+*.log
+*.zip
+*.tar.gz
+.DS_Store
+.idea/
+.vscode/

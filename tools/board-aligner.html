@@ -1,0 +1,1608 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chess Board Aligner</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        --bg: #20221f;
+        --panel: #2c2f2a;
+        --panel-soft: #34392f;
+        --line: #4a5440;
+        --text: #f4f4ee;
+        --muted: #b8c3ad;
+        --green: #81b64c;
+        --yellow: #f5df57;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 20% 0%, rgba(129, 182, 76, 0.16), transparent 28%),
+          var(--bg);
+        color: var(--text);
+        margin: 0;
+        min-height: 100vh;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      .app {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: minmax(360px, 680px) minmax(320px, 420px);
+        margin: 0 auto;
+        max-width: 1160px;
+        padding: 18px;
+      }
+
+      .topbar {
+        align-items: center;
+        display: flex;
+        gap: 12px;
+        grid-column: 1 / -1;
+        justify-content: space-between;
+      }
+
+      h1 {
+        font-size: 20px;
+        letter-spacing: 0;
+        margin: 0;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .button {
+        background: #3b4435;
+        border: 1px solid #59664c;
+        border-radius: 8px;
+        color: var(--text);
+        cursor: pointer;
+        font-weight: 800;
+        padding: 9px 12px;
+      }
+
+      .button.primary {
+        background: var(--green);
+        border-color: #9ccc65;
+        color: #1d211a;
+      }
+
+      .stageShell,
+      .panel {
+        background: rgba(44, 47, 42, 0.94);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.26);
+      }
+
+      .stageShell {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        min-height: 700px;
+        overflow: auto;
+        padding: 18px;
+      }
+
+      .stage {
+        height: 620px;
+        position: relative;
+        width: 620px;
+      }
+
+      .boardImage {
+        cursor: move;
+        height: 100%;
+        inset: 0;
+        position: absolute;
+        width: 100%;
+      }
+
+      .square {
+        border: 1px solid rgba(247, 247, 242, 0.48);
+        position: absolute;
+      }
+
+      .gridSquare {
+        cursor: grab;
+      }
+
+      .gridSquare.selectedCell {
+        background: rgba(129, 182, 76, 0.18);
+        border-color: rgba(129, 182, 76, 0.95);
+        border-width: 2px;
+      }
+
+      .gridSquare.errorCell {
+        border-color: rgba(255, 94, 94, 0.95);
+        border-width: 2px;
+      }
+
+      .square.highlight {
+        background: rgba(245, 223, 87, 0.42);
+        border-color: rgba(245, 223, 87, 0.8);
+        pointer-events: none;
+      }
+
+      .square.selection {
+        pointer-events: none;
+      }
+
+      .stage.draggingGrid,
+      .stage.draggingGrid * {
+        cursor: move;
+      }
+
+      .stage.draggingCell,
+      .stage.draggingCell * {
+        cursor: grabbing;
+      }
+
+      .stage.draggingPiece,
+      .stage.draggingPiece * {
+        cursor: grabbing;
+      }
+
+      .piece {
+        object-fit: contain;
+        pointer-events: auto;
+        position: absolute;
+        touch-action: none;
+      }
+
+      .piece.selected {
+        filter: drop-shadow(0 0 8px rgba(245, 223, 87, 0.95));
+      }
+
+      .dot {
+        background: rgba(20, 20, 18, 0.34);
+        border: 2px solid rgba(247, 247, 242, 0.34);
+        border-radius: 999px;
+        pointer-events: none;
+        position: absolute;
+      }
+
+      .panel {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        max-height: calc(100vh - 92px);
+        overflow: auto;
+        padding: 14px;
+      }
+
+      .section {
+        background: var(--panel-soft);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
+        padding: 12px;
+      }
+
+      .sectionTitle {
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 900;
+        margin: 0 0 10px;
+        text-transform: uppercase;
+      }
+
+      .control {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: 116px 1fr 64px;
+        margin: 8px 0;
+      }
+
+      .control label {
+        align-self: center;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      input[type="range"] {
+        accent-color: var(--green);
+        width: 100%;
+      }
+
+      input[type="number"],
+      select {
+        background: #1f241e;
+        border: 1px solid #536248;
+        border-radius: 6px;
+        color: var(--text);
+        font-weight: 800;
+        min-width: 0;
+        padding: 7px 8px;
+      }
+
+      .toggles {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .selectRow {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: 1fr auto;
+        margin-bottom: 10px;
+      }
+
+      .buttonRow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .check {
+        align-items: center;
+        color: var(--muted);
+        display: flex;
+        font-size: 13px;
+        font-weight: 700;
+        gap: 8px;
+      }
+
+      .assetHelp {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 17px;
+        margin: 8px 0 0;
+      }
+
+      .hiddenFile {
+        display: none;
+      }
+
+      textarea {
+        background: #171a16;
+        border: 1px solid #536248;
+        border-radius: 8px;
+        color: #e8f0df;
+        min-height: 180px;
+        padding: 10px;
+        resize: vertical;
+        width: 100%;
+      }
+
+      .toast {
+        color: var(--green);
+        font-size: 13px;
+        font-weight: 800;
+        min-height: 18px;
+      }
+
+      @media (max-width: 980px) {
+        .app {
+          grid-template-columns: 1fr;
+        }
+
+        .stageShell {
+          min-height: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <h1>Chess Board Aligner</h1>
+        <div class="actions">
+          <button class="button" id="resetButton" type="button">Reset</button>
+          <button class="button" id="downloadButton" type="button">Descargar JSON</button>
+          <button class="button primary" id="copyButton" type="button">Copiar JSON</button>
+        </div>
+      </header>
+
+      <section class="stageShell">
+        <div class="stage" id="stage"></div>
+      </section>
+
+      <aside class="panel">
+        <section class="section">
+          <p class="sectionTitle">Assets de prueba</p>
+          <div class="buttonRow">
+            <button class="button primary" id="changeBoardAssetButton" type="button">Cambiar tablero</button>
+            <button class="button primary" id="changePieceAssetsButton" type="button">Cambiar piezas</button>
+            <button class="button" id="resetAssetsButton" type="button">Assets default</button>
+          </div>
+          <input class="hiddenFile" id="boardAssetInput" type="file" accept="image/png,image/jpeg,image/webp" />
+          <input class="hiddenFile" id="pieceAssetsInput" type="file" accept="image/png,image/jpeg,image/webp" multiple />
+          <p class="assetHelp">
+            Piezas: sube PNG con nombres como white_pawn.png, white_king.png,
+            black_pawn.png, black_king.png. Tablero: ideal 1254x1254.
+          </p>
+        </section>
+
+        <section class="section">
+          <p class="sectionTitle">Celdas individuales</p>
+          <div class="selectRow">
+            <select id="cellSelect"></select>
+            <button class="button" id="deleteCellButton" type="button">Borrar</button>
+          </div>
+          <div class="control" data-cell-key="x" data-min="-180" data-max="1350" data-step="1">
+            <label>X</label>
+          </div>
+          <div class="control" data-cell-key="y" data-min="-180" data-max="1350" data-step="1">
+            <label>Y</label>
+          </div>
+          <div class="control" data-cell-key="width" data-min="40" data-max="260" data-step="0.5">
+            <label>Ancho</label>
+          </div>
+          <div class="control" data-cell-key="height" data-min="40" data-max="260" data-step="0.5">
+            <label>Alto</label>
+          </div>
+          <div class="buttonRow">
+            <button class="button primary" id="autoDetectButton" type="button">Auto detectar tablero</button>
+            <button class="button" id="generateCellsButton" type="button">Generar 64</button>
+            <button class="button primary" id="validateButton" type="button">Guardar / validar</button>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="sectionTitle">Grid rapido</p>
+          <div class="control" data-key="board.insetX" data-min="-150" data-max="150" data-step="1">
+            <label>Inset X</label>
+          </div>
+          <div class="control" data-key="board.insetY" data-min="-150" data-max="150" data-step="1">
+            <label>Inset Y</label>
+          </div>
+          <div class="control" data-key="board.squareWidth" data-min="90" data-max="220" data-step="0.5">
+            <label>Cuadro X</label>
+          </div>
+          <div class="control" data-key="board.squareHeight" data-min="90" data-max="220" data-step="0.5">
+            <label>Cuadro Y</label>
+          </div>
+          <div class="buttonRow">
+            <button class="button" id="applyGridWidthButton" type="button">X a todas</button>
+            <button class="button" id="applyGridHeightButton" type="button">Y a todas</button>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="sectionTitle">Preview juego</p>
+          <div class="buttonRow">
+            <button class="button primary" id="placePiecesButton" type="button">Colocar piezas</button>
+            <button class="button" id="resetPreviewButton" type="button">Reset preview</button>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="sectionTitle">Columna individual</p>
+          <div class="selectRow">
+            <select id="columnSelect"></select>
+            <button class="button" id="resetColumnButton" type="button">Reset</button>
+          </div>
+          <div class="control" data-column-key="width" data-min="80" data-max="240" data-step="0.5">
+            <label>Ancho</label>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="sectionTitle">Fila individual</p>
+          <div class="selectRow">
+            <select id="rowSelect"></select>
+            <button class="button" id="resetRowButton" type="button">Reset</button>
+          </div>
+          <div class="control" data-row-key="height" data-min="80" data-max="240" data-step="0.5">
+            <label>Alto</label>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="sectionTitle">Imagen tablero</p>
+          <div class="control" data-key="boardImage.offsetX" data-min="-80" data-max="80" data-step="1">
+            <label>Mover X</label>
+          </div>
+          <div class="control" data-key="boardImage.offsetY" data-min="-80" data-max="80" data-step="1">
+            <label>Mover Y</label>
+          </div>
+          <div class="control" data-key="boardImage.scaleX" data-min="0.9" data-max="1.1" data-step="0.001">
+            <label>Estirar X</label>
+          </div>
+          <div class="control" data-key="boardImage.scaleY" data-min="0.9" data-max="1.1" data-step="0.001">
+            <label>Estirar Y</label>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="sectionTitle">Blancas peones</p>
+          <div class="control" data-key="pieces.whitePawn.scale" data-min="0.85" data-max="1.55" data-step="0.01">
+            <label>Tamano</label>
+          </div>
+          <div class="control" data-key="pieces.whitePawn.scaleX" data-min="0.65" data-max="1.8" data-step="0.01">
+            <label>Ancho img</label>
+          </div>
+          <div class="control" data-key="pieces.whitePawn.scaleY" data-min="0.65" data-max="1.8" data-step="0.01">
+            <label>Alto img</label>
+          </div>
+          <div class="control" data-key="pieces.whitePawn.offsetX" data-min="-50" data-max="50" data-step="1">
+            <label>Offset X</label>
+          </div>
+          <div class="control" data-key="pieces.whitePawn.offsetY" data-min="-70" data-max="50" data-step="1">
+            <label>Offset Y</label>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="sectionTitle">Blancas piezas</p>
+          <div class="control" data-key="pieces.whiteBack.scale" data-min="0.85" data-max="1.55" data-step="0.01">
+            <label>Tamano</label>
+          </div>
+          <div class="control" data-key="pieces.whiteBack.scaleX" data-min="0.65" data-max="1.8" data-step="0.01">
+            <label>Ancho img</label>
+          </div>
+          <div class="control" data-key="pieces.whiteBack.scaleY" data-min="0.65" data-max="1.8" data-step="0.01">
+            <label>Alto img</label>
+          </div>
+          <div class="control" data-key="pieces.whiteBack.offsetX" data-min="-50" data-max="50" data-step="1">
+            <label>Offset X</label>
+          </div>
+          <div class="control" data-key="pieces.whiteBack.offsetY" data-min="-70" data-max="50" data-step="1">
+            <label>Offset Y</label>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="sectionTitle">Negras peones</p>
+          <div class="control" data-key="pieces.blackPawn.scale" data-min="0.85" data-max="1.55" data-step="0.01">
+            <label>Tamano</label>
+          </div>
+          <div class="control" data-key="pieces.blackPawn.scaleX" data-min="0.65" data-max="1.8" data-step="0.01">
+            <label>Ancho img</label>
+          </div>
+          <div class="control" data-key="pieces.blackPawn.scaleY" data-min="0.65" data-max="1.8" data-step="0.01">
+            <label>Alto img</label>
+          </div>
+          <div class="control" data-key="pieces.blackPawn.offsetX" data-min="-50" data-max="50" data-step="1">
+            <label>Offset X</label>
+          </div>
+          <div class="control" data-key="pieces.blackPawn.offsetY" data-min="-70" data-max="50" data-step="1">
+            <label>Offset Y</label>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="sectionTitle">Negras piezas</p>
+          <div class="control" data-key="pieces.blackBack.scale" data-min="0.85" data-max="1.55" data-step="0.01">
+            <label>Tamano</label>
+          </div>
+          <div class="control" data-key="pieces.blackBack.scaleX" data-min="0.65" data-max="1.8" data-step="0.01">
+            <label>Ancho img</label>
+          </div>
+          <div class="control" data-key="pieces.blackBack.scaleY" data-min="0.65" data-max="1.8" data-step="0.01">
+            <label>Alto img</label>
+          </div>
+          <div class="control" data-key="pieces.blackBack.offsetX" data-min="-50" data-max="50" data-step="1">
+            <label>Offset X</label>
+          </div>
+          <div class="control" data-key="pieces.blackBack.offsetY" data-min="-70" data-max="50" data-step="1">
+            <label>Offset Y</label>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="sectionTitle">Marcadores</p>
+          <div class="control" data-key="markers.dotSize" data-min="8" data-max="42" data-step="1">
+            <label>Puntos</label>
+          </div>
+          <div class="control" data-key="markers.highlightOpacity" data-min="0" data-max="0.8" data-step="0.01">
+            <label>Ultimo mov.</label>
+          </div>
+          <div class="control" data-key="markers.selectionFillOpacity" data-min="0" data-max="0.8" data-step="0.01">
+            <label>Selec. fill</label>
+          </div>
+          <div class="control" data-key="markers.selectionBorderOpacity" data-min="0" data-max="1" data-step="0.01">
+            <label>Selec. borde</label>
+          </div>
+          <div class="control" data-key="markers.selectionBorderWidth" data-min="0" data-max="10" data-step="1">
+            <label>Borde px</label>
+          </div>
+          <div class="toggles">
+            <label class="check"><input id="showGrid" type="checkbox" checked /> Grid</label>
+            <label class="check"><input id="showMarkers" type="checkbox" checked /> Marcadores</label>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="sectionTitle">Pieza individual</p>
+          <div class="selectRow">
+            <select id="pieceSelect"></select>
+            <button class="button" id="resetPieceButton" type="button">Reset pieza</button>
+          </div>
+          <div class="control" data-piece-key="scale" data-min="0.65" data-max="1.45" data-step="0.01">
+            <label>Tamano</label>
+          </div>
+          <div class="control" data-piece-key="scaleX" data-min="0.55" data-max="1.8" data-step="0.01">
+            <label>Ancho img</label>
+          </div>
+          <div class="control" data-piece-key="scaleY" data-min="0.55" data-max="1.8" data-step="0.01">
+            <label>Alto img</label>
+          </div>
+          <div class="control" data-piece-key="offsetX" data-min="-90" data-max="90" data-step="1">
+            <label>Offset X</label>
+          </div>
+          <div class="control" data-piece-key="offsetY" data-min="-90" data-max="90" data-step="1">
+            <label>Offset Y</label>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="sectionTitle">Export</p>
+          <textarea id="jsonOutput" spellcheck="false"></textarea>
+          <div class="toast" id="toast"></div>
+        </section>
+      </aside>
+    </main>
+
+    <script>
+      const assetsBase = "../src/assets/skin1/";
+      const storageKey = "chess-board-aligner-config-v1";
+      const boardSourceSize = 1254;
+      const stageSize = 620;
+      const viewScale = stageSize / boardSourceSize;
+      const stage = document.getElementById("stage");
+      const output = document.getElementById("jsonOutput");
+      const toast = document.getElementById("toast");
+      const boardAssetInput = document.getElementById("boardAssetInput");
+      const showGridInput = document.getElementById("showGrid");
+      const showMarkersInput = document.getElementById("showMarkers");
+      const cellSelect = document.getElementById("cellSelect");
+      const columnSelect = document.getElementById("columnSelect");
+      const pieceAssetsInput = document.getElementById("pieceAssetsInput");
+      const pieceSelect = document.getElementById("pieceSelect");
+      const rowSelect = document.getElementById("rowSelect");
+      const files = "abcdefgh";
+      const squareNames = Array.from({ length: 8 }, (_, row) =>
+        Array.from({ length: 8 }, (_, col) => `${files[col]}${8 - row}`),
+      ).flat();
+      const pieceAssetKeys = [
+        "white_bishop",
+        "white_king",
+        "white_knight",
+        "white_pawn",
+        "white_queen",
+        "white_rook",
+        "black_bishop",
+        "black_king",
+        "black_knight",
+        "black_pawn",
+        "black_queen",
+        "black_rook",
+      ];
+      let assetSources = {
+        board: `${assetsBase}board.png`,
+        pieces: {},
+      };
+
+      const initialConfig = {
+        board: {
+          sourceSize: boardSourceSize,
+          insetX: 30,
+          insetY: 30,
+          columnWidths: [149, 149, 149, 149, 149, 149, 149, 149],
+          rowHeights: [149, 149, 149, 149, 149, 149, 149, 149],
+          squareWidth: 149,
+          squareHeight: 149,
+        },
+        boardImage: {
+          offsetX: 0,
+          offsetY: 0,
+          scaleX: 1,
+          scaleY: 1,
+        },
+        pieces: {
+          whitePawn: { scale: 1.28, scaleX: 1, scaleY: 1, offsetX: 0, offsetY: -19 },
+          whiteBack: { scale: 1.21, scaleX: 1, scaleY: 1, offsetX: 0, offsetY: -13 },
+          blackPawn: { scale: 1.18, scaleX: 1, scaleY: 1, offsetX: 0, offsetY: -4 },
+          blackBack: { scale: 1.18, scaleX: 1, scaleY: 1, offsetX: 0, offsetY: -4 },
+        },
+        markers: {
+          dotSize: 22,
+          highlightOpacity: 0.42,
+          selectionBorderOpacity: 1,
+          selectionBorderWidth: 3,
+          selectionFillOpacity: 0.08,
+        },
+        pieceOverrides: {},
+        cells: {},
+        previewPositions: {},
+      };
+
+      let config = loadConfig();
+      let selectedCell = "a8";
+      let selectedColumn = 0;
+      let selectedPieceId = null;
+      let selectedRow = 0;
+      let cellDrag = null;
+      let gridDrag = null;
+      let validationIssues = new Set();
+      let pieceDrag = null;
+
+      const backRank = ["rook", "knight", "bishop", "queen", "king", "bishop", "knight", "rook"];
+      const pieceNames = {
+        bishop: "alfil",
+        king: "rey",
+        knight: "caballo",
+        pawn: "peon",
+        queen: "reina",
+        rook: "torre",
+      };
+      const pieces = [
+        ...backRank.map((type, col) => ({ color: "black", type, col, row: 0, group: "blackBack" })),
+        ...Array.from({ length: 8 }, (_, col) => ({ color: "black", type: "pawn", col, row: 1, group: "blackPawn" })),
+        ...Array.from({ length: 8 }, (_, col) => ({ color: "white", type: "pawn", col, row: 6, group: "whitePawn" })),
+        ...backRank.map((type, col) => ({ color: "white", type, col, row: 7, group: "whiteBack" })),
+      ].map(piece => ({
+        ...piece,
+        id: `${piece.color}_${piece.type}_${files[piece.col]}${8 - piece.row}`,
+        label: `${piece.color === "white" ? "Blanca" : "Negra"} ${pieceNames[piece.type]} ${files[piece.col]}${8 - piece.row}`,
+        startSquare: `${files[piece.col]}${8 - piece.row}`,
+      }));
+
+      const markerSquares = [
+        { square: "e2", type: "highlight" },
+        { square: "e4", type: "highlight" },
+        { square: "e3", type: "dot" },
+        { square: "d3", type: "dot" },
+      ];
+
+      function clone(value) {
+        return JSON.parse(JSON.stringify(value));
+      }
+
+      function clearAssetObjectUrls() {
+        if (assetSources.board.startsWith("blob:")) {
+          URL.revokeObjectURL(assetSources.board);
+        }
+        for (const source of Object.values(assetSources.pieces)) {
+          if (typeof source === "string" && source.startsWith("blob:")) {
+            URL.revokeObjectURL(source);
+          }
+        }
+      }
+
+      function getPieceAssetKey(piece) {
+        return `${piece.color}_${piece.type}`;
+      }
+
+      function getPieceAssetSource(piece) {
+        const key = getPieceAssetKey(piece);
+        return assetSources.pieces[key] || `${assetsBase}${key}.png`;
+      }
+
+      function detectPieceAssetKey(fileName) {
+        const normalized = fileName.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+        return pieceAssetKeys.find(key => normalized.includes(key)) || null;
+      }
+
+      function loadConfig() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(storageKey));
+          return mergeConfig(initialConfig, saved);
+        } catch {
+          return clone(initialConfig);
+        }
+      }
+
+      function mergeConfig(base, extra) {
+        const next = clone(base);
+        if (!extra) return next;
+        for (const section of ["board", "boardImage", "markers"]) {
+          Object.assign(next[section], extra[section] || {});
+        }
+        if (extra.board?.squareSize && !extra.board?.squareWidth) {
+          next.board.squareWidth = extra.board.squareSize;
+          next.board.squareHeight = extra.board.squareSize;
+        }
+        if (!Array.isArray(next.board.columnWidths) || next.board.columnWidths.length !== 8) {
+          next.board.columnWidths = Array(8).fill(next.board.squareWidth);
+        }
+        if (!Array.isArray(next.board.rowHeights) || next.board.rowHeights.length !== 8) {
+          next.board.rowHeights = Array(8).fill(next.board.squareHeight);
+        }
+        for (const group of Object.keys(next.pieces)) {
+          Object.assign(next.pieces[group], extra.pieces?.[group] || {});
+        }
+        next.pieceOverrides = extra.pieceOverrides || {};
+        next.cells = extra.cells && typeof extra.cells === "object" ? extra.cells : {};
+        next.previewPositions =
+          extra.previewPositions && typeof extra.previewPositions === "object"
+            ? extra.previewPositions
+            : {};
+        return next;
+      }
+
+      function getValue(path) {
+        return path.split(".").reduce((value, key) => value[key], config);
+      }
+
+      function setValue(path, value) {
+        const keys = path.split(".");
+        const last = keys.pop();
+        const target = keys.reduce((current, key) => current[key], config);
+        target[last] = Number(value);
+        if (path === "board.squareWidth") {
+          config.board.columnWidths = Array(8).fill(Number(value));
+        }
+        if (path === "board.squareHeight") {
+          config.board.rowHeights = Array(8).fill(Number(value));
+        }
+      }
+
+      function scaled(value) {
+        return `${value * viewScale}px`;
+      }
+
+      function getColumnWidth(col) {
+        return config.board.columnWidths[col] ?? config.board.squareWidth;
+      }
+
+      function getRowHeight(row) {
+        return config.board.rowHeights[row] ?? config.board.squareHeight;
+      }
+
+      function getColumnLeft(col) {
+        return config.board.insetX + config.board.columnWidths.slice(0, col).reduce((sum, width) => sum + width, 0);
+      }
+
+      function getRowTop(row) {
+        return config.board.insetY + config.board.rowHeights.slice(0, row).reduce((sum, height) => sum + height, 0);
+      }
+
+      function createCellsFromGrid(board = config.board) {
+        const cells = {};
+        let y = board.insetY;
+        for (let row = 0; row < 8; row += 1) {
+          let x = board.insetX;
+          const height = board.rowHeights[row] ?? board.squareHeight;
+          for (let col = 0; col < 8; col += 1) {
+            const width = board.columnWidths[col] ?? board.squareWidth;
+            cells[`${files[col]}${8 - row}`] = { x, y, width, height };
+            x += width;
+          }
+          y += height;
+        }
+        return cells;
+      }
+
+      function loadBoardBitmap() {
+        return new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => reject(new Error("No pude cargar board.png"));
+          image.src = assetSources.board;
+        });
+      }
+
+      function colorDiff(data, width, x1, y1, x2, y2) {
+        const indexA = (y1 * width + x1) * 4;
+        const indexB = (y2 * width + x2) * 4;
+        return (
+          Math.abs(data[indexA] - data[indexB]) +
+          Math.abs(data[indexA + 1] - data[indexB + 1]) +
+          Math.abs(data[indexA + 2] - data[indexB + 2])
+        );
+      }
+
+      function detectAxisBoundaries(imageData, axis) {
+        const { data, height, width } = imageData;
+        const size = axis === "x" ? width : height;
+        const crossSize = axis === "x" ? height : width;
+        const sampleStep = 4;
+        const scores = Array(size).fill(0);
+
+        for (let position = 1; position < size; position += 1) {
+          let score = 0;
+          let samples = 0;
+          for (let cross = 0; cross < crossSize; cross += sampleStep) {
+            const x1 = axis === "x" ? position - 1 : cross;
+            const y1 = axis === "x" ? cross : position - 1;
+            const x2 = axis === "x" ? position : cross;
+            const y2 = axis === "x" ? cross : position;
+            score += colorDiff(data, width, x1, y1, x2, y2);
+            samples += 1;
+          }
+          scores[position] = score / samples;
+        }
+
+        const smoothed = scores.map((score, index) => {
+          const previous = scores[index - 1] || 0;
+          const next = scores[index + 1] || 0;
+          return (previous + score + next) / 3;
+        });
+        const minDistance = Math.max(42, Math.round(size / 24));
+        const ranked = smoothed
+          .map((score, position) => ({ position, score }))
+          .filter(candidate => candidate.position > 4 && candidate.position < size - 4)
+          .sort((a, b) => b.score - a.score);
+        const selected = [];
+
+        for (const candidate of ranked) {
+          if (selected.some(position => Math.abs(position - candidate.position) < minDistance)) {
+            continue;
+          }
+          selected.push(candidate.position);
+          if (selected.length === 9) break;
+        }
+
+        selected.sort((a, b) => a - b);
+        return selected;
+      }
+
+      function cellsFromBoundaries(xBoundaries, yBoundaries) {
+        const cells = {};
+        for (let row = 0; row < 8; row += 1) {
+          for (let col = 0; col < 8; col += 1) {
+            const x = config.boardImage.offsetX + xBoundaries[col] * config.boardImage.scaleX;
+            const y = config.boardImage.offsetY + yBoundaries[row] * config.boardImage.scaleY;
+            const width = (xBoundaries[col + 1] - xBoundaries[col]) * config.boardImage.scaleX;
+            const height = (yBoundaries[row + 1] - yBoundaries[row]) * config.boardImage.scaleY;
+            cells[`${files[col]}${8 - row}`] = {
+              x: Math.round(x * 10) / 10,
+              y: Math.round(y * 10) / 10,
+              width: Math.round(width * 10) / 10,
+              height: Math.round(height * 10) / 10,
+            };
+          }
+        }
+        return cells;
+      }
+
+      function validateDetectedBoundaries(xBoundaries, yBoundaries) {
+        if (xBoundaries.length !== 9 || yBoundaries.length !== 9) {
+          return "No encontre las 9 lineas necesarias en X/Y.";
+        }
+        const widths = Array.from({ length: 8 }, (_, index) => xBoundaries[index + 1] - xBoundaries[index]);
+        const heights = Array.from({ length: 8 }, (_, index) => yBoundaries[index + 1] - yBoundaries[index]);
+        const badWidth = widths.find(width => width < 40 || width > 260);
+        const badHeight = heights.find(height => height < 40 || height > 260);
+        if (badWidth || badHeight) {
+          return "Detecte una celda con tamano raro; revisa el tablero o ajusta manualmente.";
+        }
+        return null;
+      }
+
+      async function autoDetectBoardCells() {
+        const image = await loadBoardBitmap();
+        const canvas = document.createElement("canvas");
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        context.drawImage(image, 0, 0);
+        const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+        const sourceScaleX = boardSourceSize / canvas.width;
+        const sourceScaleY = boardSourceSize / canvas.height;
+        const xBoundaries = detectAxisBoundaries(imageData, "x").map(value =>
+          Math.round(value * sourceScaleX * 10) / 10,
+        );
+        const yBoundaries = detectAxisBoundaries(imageData, "y").map(value =>
+          Math.round(value * sourceScaleY * 10) / 10,
+        );
+        const error = validateDetectedBoundaries(xBoundaries, yBoundaries);
+
+        if (error) {
+          output.value = JSON.stringify({ ok: false, error, xBoundaries, yBoundaries }, null, 2);
+          notify("No pude detectar el tablero");
+          return;
+        }
+
+        const widths = Array.from({ length: 8 }, (_, index) =>
+          Math.round((xBoundaries[index + 1] - xBoundaries[index]) * config.boardImage.scaleX * 10) / 10,
+        );
+        const heights = Array.from({ length: 8 }, (_, index) =>
+          Math.round((yBoundaries[index + 1] - yBoundaries[index]) * config.boardImage.scaleY * 10) / 10,
+        );
+        config.board.insetX = Math.round((config.boardImage.offsetX + xBoundaries[0] * config.boardImage.scaleX) * 10) / 10;
+        config.board.insetY = Math.round((config.boardImage.offsetY + yBoundaries[0] * config.boardImage.scaleY) * 10) / 10;
+        config.board.columnWidths = widths;
+        config.board.rowHeights = heights;
+        config.board.squareWidth = Math.round(widths.reduce((sum, width) => sum + width, 0) / widths.length);
+        config.board.squareHeight = Math.round(heights.reduce((sum, height) => sum + height, 0) / heights.length);
+        config.cells = cellsFromBoundaries(xBoundaries, yBoundaries);
+        validationIssues = new Set();
+        selectedCell = "a8";
+        showGridInput.checked = true;
+        render();
+        notify("Tablero detectado y celdas colocadas");
+      }
+
+      function createPreviewPositions() {
+        return Object.fromEntries(pieces.map(piece => [piece.id, piece.startSquare]));
+      }
+
+      function ensureConfigData() {
+        if (!config.cells || Object.keys(config.cells).length === 0) {
+          config.cells = createCellsFromGrid();
+        }
+        if (!config.previewPositions || typeof config.previewPositions !== "object") {
+          config.previewPositions = {};
+        }
+        for (const piece of pieces) {
+          if (!squareNames.includes(config.previewPositions[piece.id])) {
+            config.previewPositions[piece.id] = piece.startSquare;
+          }
+        }
+        if (!squareNames.includes(selectedCell)) {
+          selectedCell = squareNames[0];
+        }
+      }
+
+      function getCell(square) {
+        return config.cells?.[square] || null;
+      }
+
+      function getEditableCell(square) {
+        if (!config.cells[square]) {
+          config.cells[square] = createCellsFromGrid()[square] || { x: 0, y: 0, width: 120, height: 120 };
+        }
+        return config.cells[square];
+      }
+
+      function getPieceSquare(piece) {
+        return config.previewPositions?.[piece.id] || piece.startSquare;
+      }
+
+      function getCellAtSourcePoint(x, y) {
+        for (const square of squareNames) {
+          const cell = getCell(square);
+          if (!cell) continue;
+          if (x >= cell.x && x <= cell.x + cell.width && y >= cell.y && y <= cell.y + cell.height) {
+            return square;
+          }
+        }
+        return null;
+      }
+
+      function validateCells() {
+        const missing = [];
+        const invalid = [];
+        for (const square of squareNames) {
+          const cell = getCell(square);
+          if (!cell) {
+            missing.push(square);
+            continue;
+          }
+          const values = [cell.x, cell.y, cell.width, cell.height].map(Number);
+          if (values.some(value => !Number.isFinite(value)) || cell.width <= 0 || cell.height <= 0) {
+            invalid.push(square);
+          }
+        }
+        return { invalid, missing, ok: missing.length === 0 && invalid.length === 0 };
+      }
+
+      function orderedCells() {
+        return Object.fromEntries(squareNames.map(square => [square, getCell(square) || null]));
+      }
+
+      function buildExportPayload() {
+        return {
+          boardImage: config.boardImage,
+          cells: orderedCells(),
+          markers: config.markers,
+          pieces: config.pieces,
+          pieceOverrides: config.pieceOverrides,
+          previewPositions: config.previewPositions,
+        };
+      }
+
+      function getPieceOverride(pieceId, shouldCreate = false) {
+        const defaults = { scale: 1, scaleX: 1, scaleY: 1, offsetX: 0, offsetY: 0 };
+        if (!config.pieceOverrides[pieceId] && shouldCreate) {
+          config.pieceOverrides[pieceId] = { ...defaults };
+        }
+        if (config.pieceOverrides[pieceId]) {
+          Object.assign(config.pieceOverrides[pieceId], {
+            ...defaults,
+            ...config.pieceOverrides[pieceId],
+          });
+          return config.pieceOverrides[pieceId];
+        }
+        return defaults;
+      }
+
+      function getPieceSize(cell, group, override) {
+        const cellWidth = cell.width;
+        const cellHeight = cell.height;
+        return {
+          height: cellHeight * group.scale * group.scaleY * override.scale * override.scaleY,
+          width: cellWidth * group.scale * group.scaleX * override.scale * override.scaleX,
+        };
+      }
+
+      function render() {
+        ensureConfigData();
+        localStorage.setItem(storageKey, JSON.stringify(config));
+        stage.innerHTML = "";
+
+        const board = document.createElement("img");
+        board.className = "boardImage";
+        board.src = assetSources.board;
+        board.style.height = scaled(boardSourceSize * config.boardImage.scaleY);
+        board.style.left = scaled(config.boardImage.offsetX);
+        board.style.top = scaled(config.boardImage.offsetY);
+        board.style.width = scaled(boardSourceSize * config.boardImage.scaleX);
+        board.addEventListener("pointerdown", startGridDrag);
+        stage.appendChild(board);
+
+        if (showGridInput.checked) {
+          const fallbackCells = validationIssues.size ? createCellsFromGrid() : null;
+          for (const squareName of squareNames) {
+            const cell = getCell(squareName) || (validationIssues.has(squareName) ? fallbackCells?.[squareName] : null);
+            if (!cell) continue;
+            const square = document.createElement("div");
+            square.className = [
+              "square",
+              "gridSquare",
+              squareName === selectedCell ? "selectedCell" : "",
+              validationIssues.has(squareName) ? "errorCell" : "",
+            ]
+              .filter(Boolean)
+              .join(" ");
+            square.title = squareName;
+            square.addEventListener("pointerdown", event => startCellDrag(event, squareName));
+            setCellStyle(square, cell);
+            stage.appendChild(square);
+          }
+        }
+
+        if (showMarkersInput.checked) {
+          for (const marker of markerSquares) {
+            const cell = getCell(marker.square);
+            if (!cell) continue;
+            if (marker.type === "highlight") {
+              const square = document.createElement("div");
+              square.className = "square highlight";
+              square.style.background = `rgba(245, 223, 87, ${config.markers.highlightOpacity})`;
+              setCellStyle(square, cell);
+              stage.appendChild(square);
+            } else {
+              const dot = document.createElement("div");
+              dot.className = "dot";
+              const size = config.markers.dotSize;
+              dot.style.height = scaled(size);
+              dot.style.width = scaled(size);
+              dot.style.left = scaled(cell.x + cell.width / 2 - size / 2);
+              dot.style.top = scaled(cell.y + cell.height / 2 - size / 2);
+              stage.appendChild(dot);
+            }
+          }
+
+          const selectedPiece = pieces.find(piece => piece.id === selectedPieceId);
+          const selectedPieceCell = selectedPiece ? getCell(getPieceSquare(selectedPiece)) : null;
+          if (selectedPieceCell) {
+            const square = document.createElement("div");
+            square.className = "square selection";
+            square.style.background = `rgba(245, 223, 87, ${config.markers.selectionFillOpacity})`;
+            square.style.border = `${config.markers.selectionBorderWidth}px solid rgba(245, 223, 87, ${config.markers.selectionBorderOpacity})`;
+            setCellStyle(square, selectedPieceCell);
+            stage.appendChild(square);
+          }
+        }
+
+        for (const piece of pieces) {
+          const cell = getCell(getPieceSquare(piece));
+          if (!cell) continue;
+          const img = document.createElement("img");
+          const group = config.pieces[piece.group];
+          const override = getPieceOverride(piece.id);
+          const size = getPieceSize(cell, group, override);
+          img.className = `piece${piece.id === selectedPieceId ? " selected" : ""}`;
+          img.draggable = false;
+          img.src = getPieceAssetSource(piece);
+          img.title = piece.label;
+          img.style.height = scaled(size.height);
+          img.style.width = scaled(size.width);
+          img.style.left = scaled(
+            cell.x + (cell.width - size.width) / 2 + group.offsetX + override.offsetX,
+          );
+          img.style.top = scaled(
+            cell.y + (cell.height - size.height) / 2 + group.offsetY + override.offsetY,
+          );
+          img.addEventListener("pointerdown", event => startPieceDrag(event, piece, img));
+          img.addEventListener("click", event => event.stopPropagation());
+          stage.appendChild(img);
+        }
+
+        syncCellInputs();
+        syncInputs();
+        syncColumnInputs();
+        syncPieceInputs();
+        syncRowInputs();
+        output.value = JSON.stringify(buildExportPayload(), null, 2);
+      }
+
+      function setCellStyle(element, cell) {
+        element.style.height = scaled(cell.height);
+        element.style.width = scaled(cell.width);
+        element.style.left = scaled(cell.x);
+        element.style.top = scaled(cell.y);
+      }
+
+      function syncInputs() {
+        for (const control of document.querySelectorAll(".control")) {
+          const path = control.dataset.key;
+          if (!path) continue;
+          const value = getValue(path);
+          control.querySelector("input[type='range']").value = value;
+          control.querySelector("input[type='number']").value = value;
+        }
+      }
+
+      function syncCellInputs() {
+        cellSelect.value = selectedCell;
+        const fallback = createCellsFromGrid()[selectedCell] || { x: 0, y: 0, width: 120, height: 120 };
+        const cell = getCell(selectedCell) || fallback;
+        for (const control of document.querySelectorAll("[data-cell-key]")) {
+          const key = control.dataset.cellKey;
+          control.querySelector("input[type='range']").value = cell[key];
+          control.querySelector("input[type='number']").value = cell[key];
+        }
+      }
+
+      function syncColumnInputs() {
+        columnSelect.value = selectedColumn;
+        for (const control of document.querySelectorAll("[data-column-key]")) {
+          const key = control.dataset.columnKey;
+          const value = key === "width" ? getColumnWidth(selectedColumn) : 0;
+          control.querySelector("input[type='range']").value = value;
+          control.querySelector("input[type='number']").value = value;
+        }
+      }
+
+      function syncPieceInputs() {
+        if (!selectedPieceId) {
+          selectedPieceId = pieces[0].id;
+          pieceSelect.value = selectedPieceId;
+        }
+        const override = getPieceOverride(selectedPieceId, true);
+        for (const control of document.querySelectorAll("[data-piece-key]")) {
+          const key = control.dataset.pieceKey;
+          control.querySelector("input[type='range']").value = override[key];
+          control.querySelector("input[type='number']").value = override[key];
+        }
+      }
+
+      function syncRowInputs() {
+        rowSelect.value = selectedRow;
+        for (const control of document.querySelectorAll("[data-row-key]")) {
+          const key = control.dataset.rowKey;
+          const value = key === "height" ? getRowHeight(selectedRow) : 0;
+          control.querySelector("input[type='range']").value = value;
+          control.querySelector("input[type='number']").value = value;
+        }
+      }
+
+      function buildControls() {
+        for (const control of document.querySelectorAll(".control")) {
+          const cellKey = control.dataset.cellKey;
+          const columnKey = control.dataset.columnKey;
+          const path = control.dataset.key;
+          const pieceKey = control.dataset.pieceKey;
+          const rowKey = control.dataset.rowKey;
+          const range = document.createElement("input");
+          const number = document.createElement("input");
+          range.type = "range";
+          number.type = "number";
+          for (const input of [range, number]) {
+            input.min = control.dataset.min;
+            input.max = control.dataset.max;
+            input.step = control.dataset.step;
+            input.value = path ? getValue(path) : 0;
+            input.addEventListener("input", event => {
+              if (path) {
+                setValue(path, event.target.value);
+              } else if (cellKey) {
+                getEditableCell(selectedCell)[cellKey] = Number(event.target.value);
+                validationIssues.delete(selectedCell);
+              } else if (pieceKey) {
+                getPieceOverride(selectedPieceId, true)[pieceKey] = Number(event.target.value);
+              } else if (columnKey === "width") {
+                config.board.columnWidths[selectedColumn] = Number(event.target.value);
+              } else if (rowKey === "height") {
+                config.board.rowHeights[selectedRow] = Number(event.target.value);
+              }
+              render();
+            });
+          }
+          control.append(range, number);
+        }
+      }
+
+      function buildPieceSelect() {
+        for (const piece of pieces) {
+          const option = document.createElement("option");
+          option.value = piece.id;
+          option.textContent = piece.label;
+          pieceSelect.appendChild(option);
+        }
+        selectedPieceId = pieces[0].id;
+        pieceSelect.value = selectedPieceId;
+        pieceSelect.addEventListener("change", event => {
+          selectedPieceId = event.target.value;
+          render();
+        });
+      }
+
+      function buildCellSelect() {
+        for (const square of squareNames) {
+          const option = document.createElement("option");
+          option.value = square;
+          option.textContent = `Casilla ${square}`;
+          cellSelect.appendChild(option);
+        }
+        cellSelect.value = selectedCell;
+        cellSelect.addEventListener("change", event => {
+          selectedCell = event.target.value;
+          render();
+        });
+      }
+
+      function buildColumnSelect() {
+        for (let col = 0; col < 8; col += 1) {
+          const option = document.createElement("option");
+          option.value = col;
+          option.textContent = `Columna ${files[col].toUpperCase()}`;
+          columnSelect.appendChild(option);
+        }
+        columnSelect.value = selectedColumn;
+        columnSelect.addEventListener("change", event => {
+          selectedColumn = Number(event.target.value);
+          render();
+        });
+      }
+
+      function buildRowSelect() {
+        for (let row = 0; row < 8; row += 1) {
+          const option = document.createElement("option");
+          option.value = row;
+          option.textContent = `Fila ${8 - row}`;
+          rowSelect.appendChild(option);
+        }
+        rowSelect.value = selectedRow;
+        rowSelect.addEventListener("change", event => {
+          selectedRow = Number(event.target.value);
+          render();
+        });
+      }
+
+      function startCellDrag(event, squareName) {
+        if (event.button !== 0) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const cell = getEditableCell(squareName);
+        selectedCell = squareName;
+        cellDrag = {
+          pointerId: event.pointerId,
+          squareName,
+          startClientX: event.clientX,
+          startClientY: event.clientY,
+          startX: cell.x,
+          startY: cell.y,
+        };
+        stage.classList.add("draggingCell");
+        window.addEventListener("pointermove", moveCell);
+        window.addEventListener("pointerup", endCellDrag);
+        window.addEventListener("pointercancel", endCellDrag);
+        render();
+      }
+
+      function moveCell(event) {
+        if (!cellDrag || event.pointerId !== cellDrag.pointerId) return;
+        const cell = getEditableCell(cellDrag.squareName);
+        cell.x = Math.round(cellDrag.startX + (event.clientX - cellDrag.startClientX) / viewScale);
+        cell.y = Math.round(cellDrag.startY + (event.clientY - cellDrag.startClientY) / viewScale);
+        validationIssues.delete(cellDrag.squareName);
+        render();
+      }
+
+      function endCellDrag(event) {
+        if (cellDrag && event.pointerId !== cellDrag.pointerId) return;
+        cellDrag = null;
+        stage.classList.remove("draggingCell");
+        window.removeEventListener("pointermove", moveCell);
+        window.removeEventListener("pointerup", endCellDrag);
+        window.removeEventListener("pointercancel", endCellDrag);
+      }
+
+      function startGridDrag(event) {
+        if (event.button !== 0) return;
+        event.preventDefault();
+        gridDrag = {
+          pointerId: event.pointerId,
+          startClientX: event.clientX,
+          startClientY: event.clientY,
+          startInsetX: config.board.insetX,
+          startInsetY: config.board.insetY,
+          startCells: clone(config.cells || {}),
+        };
+        stage.classList.add("draggingGrid");
+        window.addEventListener("pointermove", moveGrid);
+        window.addEventListener("pointerup", endGridDrag);
+        window.addEventListener("pointercancel", endGridDrag);
+      }
+
+      function moveGrid(event) {
+        if (!gridDrag || event.pointerId !== gridDrag.pointerId) return;
+        const deltaX = Math.round((event.clientX - gridDrag.startClientX) / viewScale);
+        const deltaY = Math.round((event.clientY - gridDrag.startClientY) / viewScale);
+        config.board.insetX = gridDrag.startInsetX + deltaX;
+        config.board.insetY = gridDrag.startInsetY + deltaY;
+        for (const square of Object.keys(config.cells || {})) {
+          const startCell = gridDrag.startCells[square];
+          if (!startCell) continue;
+          config.cells[square].x = startCell.x + deltaX;
+          config.cells[square].y = startCell.y + deltaY;
+        }
+        render();
+      }
+
+      function endGridDrag(event) {
+        if (gridDrag && event.pointerId !== gridDrag.pointerId) return;
+        gridDrag = null;
+        stage.classList.remove("draggingGrid");
+        window.removeEventListener("pointermove", moveGrid);
+        window.removeEventListener("pointerup", endGridDrag);
+        window.removeEventListener("pointercancel", endGridDrag);
+      }
+
+      function startPieceDrag(event, piece, img) {
+        if (event.button !== 0) return;
+        event.preventDefault();
+        event.stopPropagation();
+        selectedPieceId = piece.id;
+        pieceSelect.value = selectedPieceId;
+        const stageRect = stage.getBoundingClientRect();
+        pieceDrag = {
+          element: img,
+          pieceId: piece.id,
+          pointerId: event.pointerId,
+          stageRect,
+          startClientX: event.clientX,
+          startClientY: event.clientY,
+          startLeft: parseFloat(img.style.left) || 0,
+          startTop: parseFloat(img.style.top) || 0,
+        };
+        stage.classList.add("draggingPiece");
+        try {
+          img.setPointerCapture(event.pointerId);
+        } catch {}
+        window.addEventListener("pointermove", movePiece);
+        window.addEventListener("pointerup", endPieceDrag);
+        window.addEventListener("pointercancel", endPieceDrag);
+      }
+
+      function movePiece(event) {
+        if (!pieceDrag || event.pointerId !== pieceDrag.pointerId) return;
+        pieceDrag.element.style.left = `${pieceDrag.startLeft + event.clientX - pieceDrag.startClientX}px`;
+        pieceDrag.element.style.top = `${pieceDrag.startTop + event.clientY - pieceDrag.startClientY}px`;
+      }
+
+      function endPieceDrag(event) {
+        if (pieceDrag && event.pointerId !== pieceDrag.pointerId) return;
+        if (pieceDrag) {
+          const sourceX = (event.clientX - pieceDrag.stageRect.left) / viewScale;
+          const sourceY = (event.clientY - pieceDrag.stageRect.top) / viewScale;
+          const targetSquare = getCellAtSourcePoint(sourceX, sourceY);
+          if (targetSquare) {
+            config.previewPositions[pieceDrag.pieceId] = targetSquare;
+            selectedCell = targetSquare;
+          }
+        }
+        pieceDrag = null;
+        stage.classList.remove("draggingPiece");
+        window.removeEventListener("pointermove", movePiece);
+        window.removeEventListener("pointerup", endPieceDrag);
+        window.removeEventListener("pointercancel", endPieceDrag);
+        render();
+      }
+
+      function notify(message) {
+        toast.textContent = message;
+        clearTimeout(notify.timer);
+        notify.timer = setTimeout(() => {
+          toast.textContent = "";
+        }, 1800);
+      }
+
+      document.getElementById("copyButton").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(output.value);
+        } catch {
+          output.focus();
+          output.select();
+          document.execCommand("copy");
+        }
+        notify("Copiado");
+      });
+
+      document.getElementById("downloadButton").addEventListener("click", () => {
+        const blob = new Blob([output.value], { type: "application/json" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "board-aligner-config.json";
+        link.click();
+        URL.revokeObjectURL(link.href);
+      });
+
+      document.getElementById("resetButton").addEventListener("click", () => {
+        config = clone(initialConfig);
+        selectedCell = squareNames[0];
+        validationIssues = new Set();
+        render();
+      });
+
+      document.getElementById("changeBoardAssetButton").addEventListener("click", () => {
+        boardAssetInput.click();
+      });
+
+      document.getElementById("changePieceAssetsButton").addEventListener("click", () => {
+        pieceAssetsInput.click();
+      });
+
+      document.getElementById("resetAssetsButton").addEventListener("click", () => {
+        clearAssetObjectUrls();
+        assetSources = {
+          board: `${assetsBase}board.png`,
+          pieces: {},
+        };
+        boardAssetInput.value = "";
+        pieceAssetsInput.value = "";
+        render();
+        notify("Assets default");
+      });
+
+      boardAssetInput.addEventListener("change", event => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        if (assetSources.board.startsWith("blob:")) {
+          URL.revokeObjectURL(assetSources.board);
+        }
+        assetSources.board = URL.createObjectURL(file);
+        render();
+        notify("Tablero cargado");
+      });
+
+      pieceAssetsInput.addEventListener("change", event => {
+        const filesToLoad = Array.from(event.target.files || []);
+        let loaded = 0;
+        for (const file of filesToLoad) {
+          const key = detectPieceAssetKey(file.name);
+          if (!key) continue;
+          const oldSource = assetSources.pieces[key];
+          if (oldSource?.startsWith("blob:")) {
+            URL.revokeObjectURL(oldSource);
+          }
+          assetSources.pieces[key] = URL.createObjectURL(file);
+          loaded += 1;
+        }
+        render();
+        notify(loaded ? `${loaded} piezas cargadas` : "No reconoci nombres de piezas");
+      });
+
+      document.getElementById("deleteCellButton").addEventListener("click", () => {
+        delete config.cells[selectedCell];
+        validationIssues.add(selectedCell);
+        showGridInput.checked = true;
+        render();
+        notify(`Falta ${selectedCell}`);
+      });
+
+      document.getElementById("autoDetectButton").addEventListener("click", async () => {
+        notify("Detectando tablero...");
+        try {
+          await autoDetectBoardCells();
+        } catch (error) {
+          output.value = JSON.stringify({ ok: false, error: error.message }, null, 2);
+          notify("Error al detectar");
+        }
+      });
+
+      document.getElementById("generateCellsButton").addEventListener("click", () => {
+        config.cells = createCellsFromGrid();
+        validationIssues = new Set();
+        render();
+        notify("Generadas las 64 casillas");
+      });
+
+      document.getElementById("validateButton").addEventListener("click", () => {
+        const result = validateCells();
+        validationIssues = new Set([...result.missing, ...result.invalid]);
+        if (!result.ok) {
+          selectedCell = result.missing[0] || result.invalid[0] || selectedCell;
+          showGridInput.checked = true;
+          render();
+          output.value = JSON.stringify(
+            {
+              ok: false,
+              error: "Hay casillas faltantes o con medidas invalidas.",
+              faltan: result.missing,
+              invalidas: result.invalid,
+              cells: orderedCells(),
+            },
+            null,
+            2,
+          );
+          notify(`Error: revisa ${selectedCell}`);
+          return;
+        }
+        render();
+        output.value = JSON.stringify({ ok: true, ...buildExportPayload() }, null, 2);
+        notify("OK: 64 casillas enumeradas");
+      });
+
+      document.getElementById("placePiecesButton").addEventListener("click", () => {
+        config.previewPositions = createPreviewPositions();
+        selectedPieceId = pieces[0].id;
+        render();
+        notify("Piezas colocadas");
+      });
+
+      document.getElementById("resetPreviewButton").addEventListener("click", () => {
+        config.previewPositions = createPreviewPositions();
+        render();
+        notify("Preview reiniciado");
+      });
+
+      document.getElementById("applyGridWidthButton").addEventListener("click", () => {
+        config.board.columnWidths = Array(8).fill(config.board.squareWidth);
+        render();
+      });
+
+      document.getElementById("applyGridHeightButton").addEventListener("click", () => {
+        config.board.rowHeights = Array(8).fill(config.board.squareHeight);
+        render();
+      });
+
+      document.getElementById("resetColumnButton").addEventListener("click", () => {
+        config.board.columnWidths[selectedColumn] = config.board.squareWidth;
+        render();
+      });
+
+      document.getElementById("resetPieceButton").addEventListener("click", () => {
+        delete config.pieceOverrides[selectedPieceId];
+        render();
+      });
+
+      document.getElementById("resetRowButton").addEventListener("click", () => {
+        config.board.rowHeights[selectedRow] = config.board.squareHeight;
+        render();
+      });
+
+      showGridInput.addEventListener("change", render);
+      showMarkersInput.addEventListener("change", render);
+      stage.addEventListener("click", () => {
+        selectedPieceId = null;
+        render();
+      });
+
+      buildCellSelect();
+      buildColumnSelect();
+      buildPieceSelect();
+      buildRowSelect();
+      buildControls();
+      render();
+    </script>
+  </body>
+</html>

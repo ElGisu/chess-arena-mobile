@@ -1,0 +1,781 @@
+{
+  "board_size": {
+    "height": 6,
+    "width": 6
+  },
+  "coordinate_system": {
+    "orientation": "y=5 arriba, y=0 abajo",
+    "x_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "y_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "difficulty": "dificil",
+  "initial_position": {
+    "black": [
+      {
+        "id": "BK",
+        "name": "Rey negro",
+        "piece": "king",
+        "position": {
+          "x": 3,
+          "y": 2
+        }
+      },
+      {
+        "id": "BB",
+        "name": "Alfil negro",
+        "piece": "bishop",
+        "position": {
+          "x": 3,
+          "y": 3
+        }
+      },
+      {
+        "id": "BQ",
+        "name": "Dama negra",
+        "piece": "queen",
+        "position": {
+          "x": 1,
+          "y": 5
+        }
+      },
+      {
+        "id": "BN",
+        "name": "Caballo negro",
+        "piece": "knight",
+        "position": {
+          "x": 2,
+          "y": 2
+        }
+      },
+      {
+        "id": "BR",
+        "name": "Torre negra",
+        "piece": "rook",
+        "position": {
+          "x": 2,
+          "y": 4
+        }
+      },
+      {
+        "id": "BB2",
+        "name": "Alfil negro",
+        "piece": "bishop",
+        "position": {
+          "x": 0,
+          "y": 5
+        }
+      },
+      {
+        "id": "BN2",
+        "name": "Caballo negro",
+        "piece": "knight",
+        "position": {
+          "x": 1,
+          "y": 2
+        }
+      }
+    ],
+    "white": [
+      {
+        "id": "WK",
+        "name": "Rey blanco",
+        "piece": "king",
+        "position": {
+          "x": 5,
+          "y": 2
+        }
+      },
+      {
+        "id": "WN",
+        "name": "Caballo blanco",
+        "piece": "knight",
+        "position": {
+          "x": 2,
+          "y": 3
+        }
+      },
+      {
+        "id": "WN2",
+        "name": "Caballo blanco",
+        "piece": "knight",
+        "position": {
+          "x": 0,
+          "y": 4
+        }
+      },
+      {
+        "id": "WN3",
+        "name": "Caballo blanco",
+        "piece": "knight",
+        "position": {
+          "x": 1,
+          "y": 0
+        }
+      },
+      {
+        "id": "WR",
+        "name": "Torre blanca",
+        "piece": "rook",
+        "position": {
+          "x": 4,
+          "y": 5
+        }
+      },
+      {
+        "id": "WN4",
+        "name": "Caballo blanco",
+        "piece": "knight",
+        "position": {
+          "x": 4,
+          "y": 1
+        }
+      }
+    ]
+  },
+  "level_id": "nivel_248_dificil_6x6_plan_profundo_248",
+  "rules": {
+    "castling": false,
+    "continue_after_wrong_move": true,
+    "en_passant": false,
+    "lose_condition": "Si el jugador no cumple el objetivo exacto dentro del limite, pierde.",
+    "max_black_moves": 5,
+    "max_player_moves": 5,
+    "objective": "Dar jaque mate en exactamente 5 movimientos de negras.",
+    "promotion": false,
+    "side_to_move": "black",
+    "wrong_move_behavior": "El rival responde con defensa maxima usando respuestas blindadas o motor defensivo.",
+    "validation_mode": "scripted_long_plan"
+  },
+  "title": "Plan profundo 248",
+  "ai_generated_responses": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": false,
+      "description": "El rival responde y obliga a continuar la secuencia exacta.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 4,
+        "y": 1
+      },
+      "generated_at": "2026-06-02T23:52:58.500Z",
+      "mode": "scripted_long_plan",
+      "notation": "... WN4 4,1 -> 5,3",
+      "player_still_forces_mate": true,
+      "piece": "knight",
+      "piece_id": "WN4",
+      "position_key": "BB2:black:bishop@0,5|BB:black:bishop@3,3|BK:black:king@3,2|BN2:black:knight@1,2|BN:black:knight@2,2|BQ:black:queen@1,5|BR:black:rook@5,4|WK:white:king@5,2|WN2:white:knight@0,4|WN3:white:knight@1,0|WN4:white:knight@4,1|WN:white:knight@2,3|WR:white:rook@4,5",
+      "reason": "Respuesta de la linea larga del rival.",
+      "score": 301306,
+      "searched_legal_responses": 1,
+      "side": "white",
+      "threats_after_move": {
+        "player_checks": 1,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 5,
+        "y": 3
+      }
+    },
+    {
+      "capture": "BR",
+      "check": false,
+      "checkmate": false,
+      "description": "El rival responde y obliga a continuar la secuencia exacta.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 5,
+        "y": 2
+      },
+      "generated_at": "2026-06-02T23:52:58.501Z",
+      "mode": "scripted_long_plan",
+      "notation": "... WK 5,2 -> 5,3",
+      "player_still_forces_mate": true,
+      "piece": "king",
+      "piece_id": "WK",
+      "position_key": "BB2:black:bishop@0,5|BB:black:bishop@3,3|BK:black:king@3,2|BN2:black:knight@1,2|BN:black:knight@2,2|BQ:black:queen@1,5|BR:black:rook@5,3|WK:white:king@5,2|WN2:white:knight@0,4|WN3:white:knight@1,0|WN:white:knight@2,3|WR:white:rook@4,5",
+      "reason": "Respuesta de la linea larga del rival.",
+      "score": 49942,
+      "searched_legal_responses": 1,
+      "side": "white",
+      "threats_after_move": {
+        "player_checks": 5,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 5,
+        "y": 3
+      }
+    },
+    {
+      "capture": "BB",
+      "check": false,
+      "checkmate": false,
+      "description": "El rival responde y obliga a continuar la secuencia exacta.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 5,
+        "y": 3
+      },
+      "generated_at": "2026-06-02T23:52:58.501Z",
+      "mode": "scripted_long_plan",
+      "notation": "... WK 5,3 -> 4,4",
+      "player_still_forces_mate": true,
+      "piece": "king",
+      "piece_id": "WK",
+      "position_key": "BB2:black:bishop@0,5|BB:black:bishop@4,4|BK:black:king@3,2|BN2:black:knight@1,2|BN:black:knight@2,2|BQ:black:queen@1,5|WK:white:king@5,3|WN2:white:knight@0,4|WN3:white:knight@1,0|WN:white:knight@2,3|WR:white:rook@4,5",
+      "reason": "Respuesta de la linea larga del rival.",
+      "score": 14984,
+      "searched_legal_responses": 5,
+      "side": "white",
+      "threats_after_move": {
+        "player_checks": 7,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 4,
+        "y": 4
+      }
+    },
+    {
+      "capture": null,
+      "check": false,
+      "checkmate": false,
+      "description": "El rival responde y obliga a continuar la secuencia exacta.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 4,
+        "y": 4
+      },
+      "generated_at": "2026-06-02T23:52:58.501Z",
+      "mode": "scripted_long_plan",
+      "notation": "... WK 4,4 -> 5,3",
+      "player_still_forces_mate": true,
+      "piece": "king",
+      "piece_id": "WK",
+      "position_key": "BB2:black:bishop@0,5|BK:black:king@3,2|BN2:black:knight@1,2|BN:black:knight@2,2|BQ:black:queen@4,5|WK:white:king@4,4|WN2:white:knight@0,4|WN3:white:knight@1,0|WN:white:knight@2,3",
+      "reason": "Respuesta de la linea larga del rival.",
+      "score": -69578,
+      "searched_legal_responses": 2,
+      "side": "white",
+      "threats_after_move": {
+        "player_checks": 9,
+        "player_mates": 2
+      },
+      "to": {
+        "x": 5,
+        "y": 3
+      }
+    }
+  ],
+  "finalPieces": [
+    {
+      "id": "WK",
+      "name": "Rey blanco",
+      "piece": "king",
+      "side": "white",
+      "x": 5,
+      "y": 3
+    },
+    {
+      "id": "BK",
+      "name": "Rey negro",
+      "piece": "king",
+      "side": "black",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "id": "BQ",
+      "name": "Dama negra",
+      "piece": "queen",
+      "side": "black",
+      "x": 4,
+      "y": 3
+    },
+    {
+      "id": "BN",
+      "name": "Caballo negro",
+      "piece": "knight",
+      "side": "black",
+      "x": 2,
+      "y": 2
+    },
+    {
+      "id": "BB2",
+      "name": "Alfil negro",
+      "piece": "bishop",
+      "side": "black",
+      "x": 0,
+      "y": 5
+    },
+    {
+      "id": "BN2",
+      "name": "Caballo negro",
+      "piece": "knight",
+      "side": "black",
+      "x": 1,
+      "y": 2
+    },
+    {
+      "id": "WN",
+      "name": "Caballo blanco",
+      "piece": "knight",
+      "side": "white",
+      "x": 2,
+      "y": 3
+    },
+    {
+      "id": "WN2",
+      "name": "Caballo blanco",
+      "piece": "knight",
+      "side": "white",
+      "x": 0,
+      "y": 4
+    },
+    {
+      "id": "WN3",
+      "name": "Caballo blanco",
+      "piece": "knight",
+      "side": "white",
+      "x": 1,
+      "y": 0
+    }
+  ],
+  "hint_route": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": false,
+      "description": "Paso largo: mejora la red y prepara la siguiente restriccion.",
+      "from": {
+        "x": 2,
+        "y": 4
+      },
+      "hint": "Paso 1: no busques mate todavia, prepara la red.",
+      "notation": "1. BR 2,4 -> 5,4",
+      "player_move": 1,
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 5,
+        "y": 4
+      }
+    },
+    {
+      "capture": "WN4",
+      "check": true,
+      "checkmate": false,
+      "description": "Paso largo: mejora la red y prepara la siguiente restriccion.",
+      "from": {
+        "x": 5,
+        "y": 4
+      },
+      "hint": "Paso 2: no busques mate todavia, prepara la red.",
+      "notation": "2. BR 5,4 -> 5,3",
+      "player_move": 2,
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 5,
+        "y": 3
+      }
+    },
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": false,
+      "description": "Paso largo: mejora la red y prepara la siguiente restriccion.",
+      "from": {
+        "x": 3,
+        "y": 3
+      },
+      "hint": "Paso 3: no busques mate todavia, prepara la red.",
+      "notation": "3. BB 3,3 -> 4,4",
+      "player_move": 3,
+      "piece": "bishop",
+      "piece_id": "BB",
+      "side": "black",
+      "to": {
+        "x": 4,
+        "y": 4
+      }
+    },
+    {
+      "capture": "WR",
+      "check": true,
+      "checkmate": false,
+      "description": "Paso largo: mejora la red y prepara la siguiente restriccion.",
+      "from": {
+        "x": 1,
+        "y": 5
+      },
+      "hint": "Paso 4: no busques mate todavia, prepara la red.",
+      "notation": "4. BQ 1,5 -> 4,5",
+      "player_move": 4,
+      "piece": "queen",
+      "piece_id": "BQ",
+      "side": "black",
+      "to": {
+        "x": 4,
+        "y": 5
+      }
+    },
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "description": "El ultimo paso remata la red de mate larga.",
+      "from": {
+        "x": 4,
+        "y": 5
+      },
+      "hint": "Remata ahora: la red ya esta cerrada.",
+      "notation": "5. BQ 4,5 -> 4,3",
+      "player_move": 5,
+      "piece": "queen",
+      "piece_id": "BQ",
+      "side": "black",
+      "to": {
+        "x": 4,
+        "y": 3
+      }
+    }
+  ],
+  "main_line": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": false,
+      "description": "Paso largo: mejora la red y prepara la siguiente restriccion.",
+      "from": {
+        "x": 2,
+        "y": 4
+      },
+      "hint": "Paso 1: no busques mate todavia, prepara la red.",
+      "notation": "1. BR 2,4 -> 5,4",
+      "player_move": 1,
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 5,
+        "y": 4
+      }
+    },
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": false,
+      "description": "El rival responde y obliga a continuar la secuencia exacta.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 4,
+        "y": 1
+      },
+      "generated_at": "2026-06-02T23:52:58.500Z",
+      "mode": "scripted_long_plan",
+      "notation": "... WN4 4,1 -> 5,3",
+      "player_still_forces_mate": true,
+      "piece": "knight",
+      "piece_id": "WN4",
+      "position_key": "BB2:black:bishop@0,5|BB:black:bishop@3,3|BK:black:king@3,2|BN2:black:knight@1,2|BN:black:knight@2,2|BQ:black:queen@1,5|BR:black:rook@5,4|WK:white:king@5,2|WN2:white:knight@0,4|WN3:white:knight@1,0|WN4:white:knight@4,1|WN:white:knight@2,3|WR:white:rook@4,5",
+      "reason": "Respuesta de la linea larga del rival.",
+      "score": 301306,
+      "searched_legal_responses": 1,
+      "side": "white",
+      "threats_after_move": {
+        "player_checks": 1,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 5,
+        "y": 3
+      }
+    },
+    {
+      "capture": "WN4",
+      "check": true,
+      "checkmate": false,
+      "description": "Paso largo: mejora la red y prepara la siguiente restriccion.",
+      "from": {
+        "x": 5,
+        "y": 4
+      },
+      "hint": "Paso 2: no busques mate todavia, prepara la red.",
+      "notation": "2. BR 5,4 -> 5,3",
+      "player_move": 2,
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 5,
+        "y": 3
+      }
+    },
+    {
+      "capture": "BR",
+      "check": false,
+      "checkmate": false,
+      "description": "El rival responde y obliga a continuar la secuencia exacta.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 5,
+        "y": 2
+      },
+      "generated_at": "2026-06-02T23:52:58.501Z",
+      "mode": "scripted_long_plan",
+      "notation": "... WK 5,2 -> 5,3",
+      "player_still_forces_mate": true,
+      "piece": "king",
+      "piece_id": "WK",
+      "position_key": "BB2:black:bishop@0,5|BB:black:bishop@3,3|BK:black:king@3,2|BN2:black:knight@1,2|BN:black:knight@2,2|BQ:black:queen@1,5|BR:black:rook@5,3|WK:white:king@5,2|WN2:white:knight@0,4|WN3:white:knight@1,0|WN:white:knight@2,3|WR:white:rook@4,5",
+      "reason": "Respuesta de la linea larga del rival.",
+      "score": 49942,
+      "searched_legal_responses": 1,
+      "side": "white",
+      "threats_after_move": {
+        "player_checks": 5,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 5,
+        "y": 3
+      }
+    },
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": false,
+      "description": "Paso largo: mejora la red y prepara la siguiente restriccion.",
+      "from": {
+        "x": 3,
+        "y": 3
+      },
+      "hint": "Paso 3: no busques mate todavia, prepara la red.",
+      "notation": "3. BB 3,3 -> 4,4",
+      "player_move": 3,
+      "piece": "bishop",
+      "piece_id": "BB",
+      "side": "black",
+      "to": {
+        "x": 4,
+        "y": 4
+      }
+    },
+    {
+      "capture": "BB",
+      "check": false,
+      "checkmate": false,
+      "description": "El rival responde y obliga a continuar la secuencia exacta.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 5,
+        "y": 3
+      },
+      "generated_at": "2026-06-02T23:52:58.501Z",
+      "mode": "scripted_long_plan",
+      "notation": "... WK 5,3 -> 4,4",
+      "player_still_forces_mate": true,
+      "piece": "king",
+      "piece_id": "WK",
+      "position_key": "BB2:black:bishop@0,5|BB:black:bishop@4,4|BK:black:king@3,2|BN2:black:knight@1,2|BN:black:knight@2,2|BQ:black:queen@1,5|WK:white:king@5,3|WN2:white:knight@0,4|WN3:white:knight@1,0|WN:white:knight@2,3|WR:white:rook@4,5",
+      "reason": "Respuesta de la linea larga del rival.",
+      "score": 14984,
+      "searched_legal_responses": 5,
+      "side": "white",
+      "threats_after_move": {
+        "player_checks": 7,
+        "player_mates": 0
+      },
+      "to": {
+        "x": 4,
+        "y": 4
+      }
+    },
+    {
+      "capture": "WR",
+      "check": true,
+      "checkmate": false,
+      "description": "Paso largo: mejora la red y prepara la siguiente restriccion.",
+      "from": {
+        "x": 1,
+        "y": 5
+      },
+      "hint": "Paso 4: no busques mate todavia, prepara la red.",
+      "notation": "4. BQ 1,5 -> 4,5",
+      "player_move": 4,
+      "piece": "queen",
+      "piece_id": "BQ",
+      "side": "black",
+      "to": {
+        "x": 4,
+        "y": 5
+      }
+    },
+    {
+      "capture": null,
+      "check": false,
+      "checkmate": false,
+      "description": "El rival responde y obliga a continuar la secuencia exacta.",
+      "forced_mate_distance": null,
+      "from": {
+        "x": 4,
+        "y": 4
+      },
+      "generated_at": "2026-06-02T23:52:58.501Z",
+      "mode": "scripted_long_plan",
+      "notation": "... WK 4,4 -> 5,3",
+      "player_still_forces_mate": true,
+      "piece": "king",
+      "piece_id": "WK",
+      "position_key": "BB2:black:bishop@0,5|BK:black:king@3,2|BN2:black:knight@1,2|BN:black:knight@2,2|BQ:black:queen@4,5|WK:white:king@4,4|WN2:white:knight@0,4|WN3:white:knight@1,0|WN:white:knight@2,3",
+      "reason": "Respuesta de la linea larga del rival.",
+      "score": -69578,
+      "searched_legal_responses": 2,
+      "side": "white",
+      "threats_after_move": {
+        "player_checks": 9,
+        "player_mates": 2
+      },
+      "to": {
+        "x": 5,
+        "y": 3
+      }
+    },
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "description": "El ultimo paso remata la red de mate larga.",
+      "from": {
+        "x": 4,
+        "y": 5
+      },
+      "hint": "Remata ahora: la red ya esta cerrada.",
+      "notation": "5. BQ 4,5 -> 4,3",
+      "player_move": 5,
+      "piece": "queen",
+      "piece_id": "BQ",
+      "side": "black",
+      "to": {
+        "x": 4,
+        "y": 3
+      }
+    }
+  ],
+  "winning_moves_only": [
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": false,
+      "from": {
+        "x": 2,
+        "y": 4
+      },
+      "player_move": 1,
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 5,
+        "y": 4
+      }
+    },
+    {
+      "capture": "WN4",
+      "check": true,
+      "checkmate": false,
+      "from": {
+        "x": 5,
+        "y": 4
+      },
+      "player_move": 2,
+      "piece": "rook",
+      "piece_id": "BR",
+      "side": "black",
+      "to": {
+        "x": 5,
+        "y": 3
+      }
+    },
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": false,
+      "from": {
+        "x": 3,
+        "y": 3
+      },
+      "player_move": 3,
+      "piece": "bishop",
+      "piece_id": "BB",
+      "side": "black",
+      "to": {
+        "x": 4,
+        "y": 4
+      }
+    },
+    {
+      "capture": "WR",
+      "check": true,
+      "checkmate": false,
+      "from": {
+        "x": 1,
+        "y": 5
+      },
+      "player_move": 4,
+      "piece": "queen",
+      "piece_id": "BQ",
+      "side": "black",
+      "to": {
+        "x": 4,
+        "y": 5
+      }
+    },
+    {
+      "capture": null,
+      "check": true,
+      "checkmate": true,
+      "from": {
+        "x": 4,
+        "y": 5
+      },
+      "player_move": 5,
+      "piece": "queen",
+      "piece_id": "BQ",
+      "side": "black",
+      "to": {
+        "x": 4,
+        "y": 3
+      }
+    }
+  ],
+  "theme": "plan_largo",
+  "export_metadata": {
+    "catalog_order": 301,
+    "generated_by": "tools/generate-pocket-level-pack.js",
+    "generated_pack": "pack_30_curva_inicial",
+    "saved_at": "2026-06-02T23:52:58.502Z",
+    "verified": true,
+    "curve_reordered_at": "2026-06-16T04:52:17.914Z",
+    "curve_reordered_pattern": "opener_ffmd_then_hard_with_relief"
+  }
+}
